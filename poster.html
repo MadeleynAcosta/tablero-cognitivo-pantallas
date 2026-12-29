@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Póster Editorial: Pantallas, Videojuegos y Cognición</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --p-canvas: #4B2862;
+      --p-panel: #532D6D;
+      --p-card: #5F367B;
+      --p-card-hi: #6C3F8B;
+      --p-line: rgba(233, 213, 255, 0.22);
+      --p-line-strong: rgba(233, 213, 255, 0.42);
+      --p-ink: #FAF5FF;
+      --p-lilac: #E9D5FF;
+      --p-accent: #C084FC;
+      --p-muted: #C4A7E7;
+      --p-deep: #3B1E4F;
+    }
+    body {
+      background-color: #E9D5FF;
+      color: var(--p-ink);
+    }
+    .poster-shell {
+      background-color: var(--p-canvas);
+      box-shadow: 0 24px 60px rgba(36, 14, 53, 0.45);
+    }
+    .p-border-b { border-bottom: 1px solid var(--p-line); }
+    .p-border-t { border-top: 1px solid var(--p-line); }
+    .p-border-r { border-right: 1px solid var(--p-line); }
+    .p-border { border: 1px solid var(--p-line); }
+    .p-card {
+      background-color: var(--p-card);
+      border: 1px solid var(--p-line);
+    }
+    .p-subcard {
+      background-color: var(--p-panel);
+      border: 1px solid var(--p-line);
+    }
+    .p-pill {
+      background-color: rgba(233, 213, 255, 0.14);
+      border: 1px solid rgba(233, 213, 255, 0.28);
+    }
+    .p-pill-active {
+      background-color: #F3E8FF;
+      color: #3B1E4F;
+      font-weight: 700;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="p-2 sm:p-5 m-0 antialiased selection:bg-purple-200 selection:text-purple-950">
+
+  <!-- LIENZO EDITORIAL ESTILO PÓSTER PERIODISMO DE DATOS -->
+  <div class="poster-shell max-w-[1440px] mx-auto rounded-2xl overflow-hidden border border-purple-200/30">
+
+    <!-- BARRA SUPERIOR DE CONTROLES RÁPIDOS Y EXPORTACIÓN BI -->
+    <div class="px-4 py-2.5 bg-[#3D1F52] p-border-b flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="uppercase tracking-widest font-mono text-[var(--p-lilac)] font-semibold">EDICIÓN MONOGRÁFICA · ARQUITECTURA DE 2 NIVELES</span>
+        <span class="opacity-40">|</span>
+        <span class="text-[var(--p-muted)]">Filtrar dominio en póster:</span>
+        <div class="inline-flex flex-wrap gap-1" id="domain-pills">
+          <button data-dom="ALL" class="dom-btn px-2 py-0.5 rounded text-xs p-pill-active cursor-pointer transition">Todos (13)</button>
+          <button data-dom="Atención sostenida" class="dom-btn px-2 py-0.5 rounded text-xs p-pill text-[var(--p-lilac)] hover:bg-purple-200/20 cursor-pointer transition">Atención (6)</button>
+          <button data-dom="Memoria prospectiva" class="dom-btn px-2 py-0.5 rounded text-xs p-pill text-[var(--p-lilac)] hover:bg-purple-200/20 cursor-pointer transition">Memoria (3)</button>
+          <button data-dom="Bienestar/Salud mental" class="dom-btn px-2 py-0.5 rounded text-xs p-pill text-[var(--p-lilac)] hover:bg-purple-200/20 cursor-pointer transition">Salud Mental (3)</button>
+          <button data-dom="CI" class="dom-btn px-2 py-0.5 rounded text-xs p-pill text-[var(--p-lilac)] hover:bg-purple-200/20 cursor-pointer transition">CI Infantil (2)</button>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="https://lookerstudio.google.com/reporting/create?c.mode=edit&r.reportName=Tablero%20Cognitivo%3A%20Pantallas%20y%20Videojuegos&ds.connector=googleSheets&ds.spreadsheetId=15RkFfMRtkxRCVnJ9QdJB9Xtu2u8e-0rMIS56d7k5II8&ds.worksheetId=0&ds.datasourceName=1_estudios_cruce_maestro&ds.hasHeader=true" target="_blank" rel="noopener" class="px-2.5 py-1 rounded bg-[#F3E8FF] text-[#3B1E4F] font-bold hover:opacity-90 transition">
+          Abrir en Looker Studio ↗
+        </a>
+        <button id="btn-dl-zip" class="px-2.5 py-1 rounded p-pill text-[var(--p-ink)] font-semibold hover:bg-purple-200/25 cursor-pointer transition">
+          Descargar .ZIP (6 CSV BI)
+        </button>
+      </div>
+    </div>
+
+    <!-- RETÍCULA PRINCIPAL DE 4 BLOQUES VERTICALES + FRANJA DERECHA DE MICRODATOS -->
+    <div class="grid grid-cols-1 xl:grid-cols-12">
+
+      <!-- ===================================================================== -->
+      <!-- ZONA PRINCIPAL IZQUIERDA/CENTRAL (11 COLUMNAS EN XL: 3 MACRO-COLUMNAS) -->
+      <!-- ===================================================================== -->
+      <div class="xl:col-span-10 grid grid-cols-1 lg:grid-cols-12">
+
+        <!-- =============================================================== -->
+        <!-- COLUMNA EDITORIAL 1 (4/12): TÍTULO + DUMBBELL/FOREST + DISPERSIÓN + RIDGELINES -->
+        <!-- =============================================================== -->
+        <div class="lg:col-span-4 p-border-r flex flex-col">
+
+          <!-- 1A. CABECERA EDITORIAL Y BARRAS DE METADATOS -->
+          <div class="p-4 p-border-b space-y-3">
+            <div class="text-xs font-mono uppercase tracking-widest text-[var(--p-muted)]">CRUCE META-ANALÍTICO · 4 ESTUDIOS · N = 10,517</div>
+            <h1 class="text-lg sm:text-xl font-bold leading-snug text-white">
+              «El móvil te fríe el cerebro ¿Y si jugar lo cura?» — Impacto cognitivo comparado
+            </h1>
+            <p class="text-xs text-[var(--p-lilac)]/85 leading-relaxed">
+              Estandarización sin <code>JOIN</code> fila por fila entre poblaciones incompatibles: cada intervención se convierte a tamaño del efecto sin unidades (<span class="font-mono text-white">Cohen's d / dz / β</span>, donde <strong>+ = mejora</strong> y <strong>− = deterioro</strong>) y se cruza con microdatos reales de <em>Castelo (2025)</em>, <em>Becker (2024)</em>, <em>Chiossi (2023)</em> y <em>Sauce (2022)</em>.
+            </p>
+
+            <!-- Barras horizontales de alcance muestral (estilo esquina sup-izq de la imagen) -->
+            <div class="space-y-1.5 pt-1 text-xs">
+              <div>
+                <div class="flex justify-between text-[var(--p-lilac)]"><span>Cohorte longitudinal infantil (ABCD · Sauce 2022)</span><span class="font-mono font-bold">9,855</span></div>
+                <div class="h-1.5 bg-purple-950/60 rounded overflow-hidden mt-0.5"><div class="h-full bg-[#E9D5FF]" style="width:94%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[var(--p-lilac)]"><span>ECA bloqueo internet móvil 14 días (Castelo 2025)</span><span class="font-mono font-bold">467</span></div>
+                <div class="h-1.5 bg-purple-950/60 rounded overflow-hidden mt-0.5"><div class="h-full bg-[#C084FC]" style="width:42%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[var(--p-lilac)]"><span>Entrenamiento Mario 3D/2D vs. Kindle + fMRI (Becker 2024)</span><span class="font-mono font-bold">135</span></div>
+                <div class="h-1.5 bg-purple-950/60 rounded overflow-hidden mt-0.5"><div class="h-full bg-[#A855F7]" style="width:24%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-[var(--p-lilac)]"><span>Laboratorio pausa TikTok 10 min · 21,480 ensayos (Chiossi 2023)</span><span class="font-mono font-bold">60</span></div>
+                <div class="h-1.5 bg-purple-950/60 rounded overflow-hidden mt-0.5"><div class="h-full bg-[#9333EA]" style="width:14%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1B. FOREST PLOT VERTICAL + RANKING LATERAL (ESTILO BLOQUE SUP-IZQ DE LA IMAGEN) -->
+          <div class="p-4 p-border-b space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-bold text-white">Tamaño del efecto e IC 95% por condición</h2>
+              <span class="text-xs font-mono text-[var(--p-muted)]">d / dz / β</span>
+            </div>
+            <p class="text-xs text-[var(--p-muted)] leading-snug">
+              Puntos blancos indican la estimación puntual; barras verticales muestran el intervalo de confianza al 95% respecto al umbral neutro (<code>0.0</code>).
+            </p>
+            <div id="svg-vertical-forest" class="w-full overflow-x-auto"></div>
+          </div>
+
+          <!-- 1C. DISPERSIÓN SUJETO A SUJETO: PRE vs. POST ATENCIÓN CPT (N = 128 · BECKER fMRI) -->
+          <div class="p-4 p-border-b space-y-2">
+            <h2 class="text-sm font-bold text-white">Atención sostenida Pre vs. Post por participante</h2>
+            <p class="text-xs text-[var(--p-muted)] leading-snug">
+              Microdatos reales (<code>N = 128</code>, <em>Becker et al., 2024</em>). Por encima de la diagonal punteada: sujetos que mejoraron tras 8 semanas de entrenamiento (30 min/día).
+            </p>
+            <div id="svg-scatter-prepost" class="w-full"></div>
+          </div>
+
+          <!-- 1D. DISPERSIÓN CONECTIVIDAD NEURONAL HC-PFC vs. CAMBIO ATENCIONAL -->
+          <div class="p-4 p-border-b space-y-2">
+            <h2 class="text-sm font-bold text-white">Plasticidad funcional Hipocampo-Prefrontal (fMRI)</h2>
+            <p class="text-xs text-[var(--p-muted)] leading-snug">
+              Cambio en conectividad en reposo <code>ΔFC (HC–rRPFC)</code> frente a cambio en atención <code>ΔCPT</code>: Mario 2D (<code>+0.026</code>) y Mario 3D (<code>+0.017</code>) superan a Kindle (<code>−0.001</code>).
+            </p>
+            <div id="svg-scatter-fmri" class="w-full"></div>
+          </div>
+
+          <!-- 1E. CURVAS DE DENSIDAD APILADAS (RIDGELINES DE TIEMPOS DE REACCIÓN · 21,480 ENSAYOS) -->
+          <div class="p-4 space-y-2.5 flex-1 flex flex-col justify-between">
+            <div class="space-y-1">
+              <h2 class="text-sm font-bold text-white">Distribución de tiempos de reacción tras 10 min de pausa</h2>
+              <p class="text-xs text-[var(--p-muted)] leading-snug">
+                Curvas de densidad Post-interrupción en Memoria Prospectiva (<em>Chiossi et al., 2023</em> · <code>data/rt.csv</code>). TikTok desplaza la cola de indecisión y desploma el acierto a <strong>48.7%</strong>.
+              </p>
+            </div>
+            <div id="svg-ridgelines" class="w-full"></div>
+
+            <!-- Tabla compacta inferior + 2 mini gráficos circulares (estilo esq. inf-izq de la imagen) -->
+            <div class="pt-2 p-border-t space-y-2">
+              <div class="text-xs font-bold text-white">Resumen por plataforma en pausa (Chiossi et al.)</div>
+              <table class="w-full text-xs tabular border-collapse">
+                <thead>
+                  <tr class="text-[var(--p-muted)] p-border-b">
+                    <th class="py-1 text-left">Condición</th>
+                    <th class="py-1 text-right">Pre %</th>
+                    <th class="py-1 text-right">Post %</th>
+                    <th class="py-1 text-right">RT ms</th>
+                    <th class="py-1 text-right">Efecto d</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-purple-200/10 text-[var(--p-lilac)]">
+                  <tr><td class="py-1 font-semibold text-white">TikTok (Scroll)</td><td class="text-right">80.1%</td><td class="text-right font-bold text-purple-200">48.7%</td><td class="text-right">1,168</td><td class="text-right font-mono">-1.62</td></tr>
+                  <tr><td class="py-1">YouTube (1 video)</td><td class="text-right">82.9%</td><td class="text-right">82.9%</td><td class="text-right">1,144</td><td class="text-right font-mono">0.00</td></tr>
+                  <tr><td class="py-1">Twitter (Texto)</td><td class="text-right">86.6%</td><td class="text-right">97.6%</td><td class="text-right">1,165</td><td class="text-right font-mono">+2.27</td></tr>
+                  <tr><td class="py-1">Descanso (Sin red)</td><td class="text-right">89.6%</td><td class="text-right">94.3%</td><td class="text-right">1,223</td><td class="text-right font-mono">+0.33</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- COLUMNA EDITORIAL 2 (4/12): LOLLIPOP + DONUT ADHERENCIA + BARRAS + SLOPE + FICHAS -->
+        <!-- =============================================================== -->
+        <div class="lg:col-span-4 p-border-r flex flex-col">
+
+          <!-- 2A. LOLLIPOP SUPERIOR DE CAMBIO PORCENTUAL RELATIVO -->
+          <div class="p-4 p-border-b space-y-2">
+            <div class="text-xs font-mono uppercase tracking-wider text-[var(--p-muted)]">IMPACTO RELATIVO FRENTE A CONTROL (Δ%)</div>
+            <div id="svg-top-lollipop" class="w-full"></div>
+          </div>
+
+          <!-- 2B. GRAN ANILLO CENTRAL: EL EMBUDO DE LA ADICCIÓN (CASTELO ET AL. 2025) -->
+          <div class="p-4 p-border-b space-y-3">
+            <h2 class="text-base font-bold text-white leading-snug">
+              El embudo de la desconexión: solo 1 de cada 4 logra sostener 2 semanas sin internet móvil
+            </h2>
+            <p class="text-xs text-[var(--p-lilac)]/85 leading-relaxed">
+              De los <strong>467 adultos</strong> inscritos en <em>Castelo et al. (2025, PNAS Nexus)</em>, 266 instalaron y activaron la app Freedom y únicamente <strong>119 (25.5%)</strong> mantuvieron el bloqueo estricto ≥10 de los 14 días. Aun así, el <strong>91% mejoró</strong> en al menos un indicador.
+            </p>
+            <div id="svg-donut-adherence" class="w-full flex justify-center"></div>
+            <div class="p-subcard rounded-lg p-2.5 text-xs text-[var(--p-lilac)] leading-relaxed">
+              <strong class="text-white">Verificación clave del paper [06:00]:</strong> El video menciona recuperar atención equivalente a «2 años» de TikTok, pero el estudio original demuestra que la ganancia en atención sostenida (<code>gradCPT dz = +0.23</code>) equivale a <strong>revertir ~10 años de declive cognitivo asociado a la edad</strong>.
+            </div>
+          </div>
+
+          <!-- 2C. BARRAS COMPARATIVAS DE PUNTAJE CPT PRE/POST (MARIO 3D, MARIO 2D, KINDLE) -->
+          <div class="p-4 p-border-b space-y-2">
+            <h2 class="text-sm font-bold text-white">Videojuegos activos vs. Lectura en Kindle (8 semanas)</h2>
+            <p class="text-xs text-[var(--p-muted)] leading-snug">
+              Diferencia neta Pre → Post en atención sostenida (<code>MCCB CPT T-score</code>) segmentada por Controles Sanos (<code>N = 76</code>) y Pacientes con Esquizofrenia (<code>N = 59</code>).
+            </p>
+            <div id="svg-bars-becker" class="w-full"></div>
+          </div>
+
+          <!-- 2D. CURVAS CRUZADAS T1 -> T2 -> T3 (CASTELO CROSSOVER + TIEMPO DE PANTALLA) -->
+          <div class="p-4 p-border-b space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold text-white">Curva cruzada de recuperación y rebote (T1 → T2 → T3)</h2>
+              <span class="text-xs font-mono text-[var(--p-muted)]">4 semanas</span>
+            </div>
+            <div id="svg-crossover-lines" class="w-full"></div>
+            <div id="svg-screentime-lines" class="w-full pt-1"></div>
+          </div>
+
+          <!-- 2E. RESUMEN DE TENDENCIAS + TARJETAS MODULARES DE INDICADORES (ESTILO CENTRO-INF DE LA IMAGEN) -->
+          <div class="p-4 space-y-3 flex-1">
+            <div class="space-y-1.5">
+              <h2 class="text-sm font-bold text-white">Resumen de hallazgos verificados</h2>
+              <ul class="text-xs text-[var(--p-lilac)] space-y-1 font-mono">
+                <li>▲ +0.56 dz · Mejora salud mental (supera meta-análisis antidepresivos)</li>
+                <li>▲ +0.36 d  · Ventaja Mario Bros 2D sobre Kindle en atención CPT</li>
+                <li>▲ +2.55 CI · Ganancia en niños jugadores a 2 años (β = +0.17, N=9,855)</li>
+                <li>▲ -153 min · Caída diaria de pantalla móvil (314 → 161 min/día)</li>
+                <li>▼ -31.4 pp · Desplome de memoria prospectiva tras 10 min de TikTok</li>
+                <li>● -0.07 β  · Efecto nulo de redes sociales sobre CI infantil (p = 0.12)</li>
+              </ul>
+            </div>
+
+            <!-- 3 Tarjetas modulares estilo "Resumen de los indicadores" de la imagen -->
+            <div class="space-y-2.5 pt-1">
+              <div class="p-card rounded-lg p-3 space-y-2">
+                <div class="flex justify-between items-baseline">
+                  <span class="text-xs font-bold text-white">1. Mecanismos mediadores (Castelo et al., 2025)</span>
+                  <span class="text-xs font-mono text-[var(--p-lilac)]">Efecto dz intra-sujeto</span>
+                </div>
+                <div class="grid grid-cols-5 gap-1.5 text-center text-xs">
+                  <div class="p-subcard rounded p-1.5"><div class="font-mono font-bold text-white">+0.70</div><div class="text-[11px] text-[var(--p-muted)]">Mundo offline</div></div>
+                  <div class="p-subcard rounded p-1.5"><div class="font-mono font-bold text-white">+0.66</div><div class="text-[11px] text-[var(--p-muted)]">Autocontrol</div></div>
+                  <div class="p-subcard rounded p-1.5"><div class="font-mono font-bold text-white">-0.41</div><div class="text-[11px] text-[var(--p-muted)]">Consumo media</div></div>
+                  <div class="p-subcard rounded p-1.5"><div class="font-mono font-bold text-white">+0.29</div><div class="text-[11px] text-[var(--p-muted)]">Conexión social</div></div>
+                  <div class="p-subcard rounded p-1.5"><div class="font-mono font-bold text-white">+0.14</div><div class="text-[11px] text-[var(--p-muted)]">Horas sueño</div></div>
+                </div>
+              </div>
+
+              <div class="p-card rounded-lg p-3 space-y-2">
+                <div class="flex justify-between items-baseline">
+                  <span class="text-xs font-bold text-white">2. Evolución clínica en Esquizofrenia (Becker et al., Sem 0→16)</span>
+                  <span class="text-xs font-mono text-[var(--p-lilac)]">PANSS Total ↓</span>
+                </div>
+                <div id="svg-mini-panss" class="w-full"></div>
+              </div>
+
+              <div class="p-card rounded-lg p-3 space-y-2">
+                <div class="flex justify-between items-baseline">
+                  <span class="text-xs font-bold text-white">3. Medios digitales e Inteligencia Infantil (Sauce et al., ABCD)</span>
+                  <span class="text-xs font-mono text-[var(--p-lilac)]">N = 9,855</span>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-xs">
+                  <div class="p-subcard rounded p-2">
+                    <div class="text-[var(--p-muted)]">Videojuegos (2a)</div>
+                    <div class="text-sm font-mono font-bold text-white">β = +0.17</div>
+                    <div class="text-[11px] text-[var(--p-lilac)]">+2.55 pts CI (p&lt;0.001)</div>
+                  </div>
+                  <div class="p-subcard rounded p-2">
+                    <div class="text-[var(--p-muted)]">Videos / TV (2a)</div>
+                    <div class="text-sm font-mono font-bold text-white">β = +0.12</div>
+                    <div class="text-[11px] text-[var(--p-lilac)]">n.s. tras educ. padres</div>
+                  </div>
+                  <div class="p-subcard rounded p-2">
+                    <div class="text-[var(--p-muted)]">Redes sociales</div>
+                    <div class="text-sm font-mono font-bold text-white">β = −0.07</div>
+                    <div class="text-[11px] text-[var(--p-lilac)]">Sin efecto (p = 0.12)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- COLUMNA EDITORIAL 3 (4/12): PERFILES + BUBBLE DOSIS + DUMBBELL + MATRIZ + 24 MINI-DONAS -->
+        <!-- =============================================================== -->
+        <div class="lg:col-span-4 flex flex-col">
+
+          <!-- 3A. PERFILES MULTIDOMINIO + BARRAS AGRUPADAS -->
+          <div class="p-4 p-border-b space-y-2.5">
+            <div class="text-xs font-mono uppercase tracking-wider text-[var(--p-muted)]">PERFIL DE IMPACTO POR ESTÍMULO Y DOMINIO</div>
+            <div id="svg-profile-waves" class="w-full"></div>
+            <div id="svg-grouped-domains" class="w-full pt-1"></div>
+          </div>
+
+          <!-- 3B. FICHA EDITORIAL METODOLÓGICA + GRÁFICO DE BURBUJAS (DOSIS vs EFECTO) -->
+          <div class="p-4 p-border-b space-y-3">
+            <div class="space-y-1">
+              <h2 class="text-base font-bold text-white">Regla metodológica del cruce (Estándar BI)</h2>
+              <p class="text-xs text-[var(--p-lilac)]/85 leading-relaxed">
+                Cruzar adultos generales (<code>gradCPT</code>), pacientes clínicos (<code>MCCB</code>), universitarios (<code>PM%</code>) y niños de 9–10 años (<code>CI</code>) exige estandarizar mediante <span class="font-mono text-white">d = (X̄_post − X̄_pre) / SD_comb</span> o diferencia de diferencias frente al control activo.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-subcard rounded p-2.5">
+                <div class="text-[var(--p-muted)]">Nivel 1 · Meta-tabla</div>
+                <div class="font-bold text-white mt-0.5">13 condiciones × 16 cols</div>
+                <div class="text-[var(--p-lilac)]/80 mt-0.5">Unificadas en escala <code>d / β</code> con IC 95%</div>
+              </div>
+              <div class="p-subcard rounded p-2.5">
+                <div class="text-[var(--p-muted)]">Nivel 2 · Microdatos</div>
+                <div class="font-bold text-white mt-0.5">OSF + 2 repos GitHub</div>
+                <div class="text-[var(--p-lilac)]/80 mt-0.5">Sujetos reales enlazados por <code>study_id</code></div>
+              </div>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white mb-1">Dosis temporal (duración) vs. Magnitud del efecto (burbuja = log N)</div>
+              <div id="svg-bubble-dose" class="w-full"></div>
+            </div>
+          </div>
+
+          <!-- 3C. DUMBBELL DETALLADO SANOS vs CLÍNICA + RED CONECTIVIDAD CEREBRAL HC-PFC -->
+          <div class="p-4 p-border-b space-y-3">
+            <h2 class="text-sm font-bold text-white">Topografía HC–PFC y Mancuernas Pre/Post (Becker 2024)</h2>
+            <p class="text-xs text-[var(--p-muted)] leading-snug">
+              Nodos corticales cuya conectividad con el Hipocampo (<code>HC</code>) aumentó significativamente (<code>Mass = 94.47, p-FDR = 0.033</code>) en <code>3D &gt; 2D &gt; Kindle</code>.
+            </p>
+            <div id="svg-brain-network" class="w-full"></div>
+            <div id="svg-dumbbell-compact" class="w-full"></div>
+          </div>
+
+          <!-- 3D. MATRIZ DE CONDICIONES + CUADRÍCULA DE 24 MINI-DONAS (ESTILO ESQ. INF-DER DE LA IMAGEN) -->
+          <div class="p-4 space-y-3 flex-1 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-bold text-white">Matriz normalizada (estudios_cruce.csv)</h2>
+                <span class="text-xs font-mono text-[var(--p-muted)]">Top impactos</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs tabular border-collapse" id="compact-matrix-table"></table>
+              </div>
+            </div>
+
+            <div class="pt-2 p-border-t space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">Tasas clave de respuesta, retención y precisión (%)</span>
+                <span class="text-xs font-mono text-[var(--p-muted)]">24 indicadores</span>
+              </div>
+              <div id="svg-mini-donuts" class="w-full"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- FRANJA VERTICAL DERECHA (2 COLUMNAS EN XL): TIRILLA DENSA DE SUJETOS  -->
+      <!-- ===================================================================== -->
+      <aside class="xl:col-span-2 bg-[#432359] border-t xl:border-t-0 xl:border-l border-purple-200/20 p-3 flex flex-col justify-between">
+        <div class="space-y-2">
+          <div class="pb-2 p-border-b">
+            <div class="text-xs font-mono uppercase tracking-wider text-[var(--p-lilac)] font-bold">MICRODATOS · SUJETOS</div>
+            <div class="text-xs text-[var(--p-muted)]">Registros individuales Pre/Post extraídos de GitHub (Becker &amp; Chiossi)</div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs font-mono tabular border-collapse">
+              <thead>
+                <tr class="text-[var(--p-muted)] p-border-b">
+                  <th class="py-1 text-left">ID</th>
+                  <th class="py-1 text-left">RAMA</th>
+                  <th class="py-1 text-right">PRE</th>
+                  <th class="py-1 text-right">POST</th>
+                  <th class="py-1 text-right">Δ</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-tbody" class="divide-y divide-purple-200/10"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 p-border-t text-xs text-[var(--p-muted)] space-y-1.5 leading-relaxed">
+          <div class="font-bold text-white uppercase tracking-wider">Límites de interpretación</div>
+          <p>• Diseños distintos (ECA cruzado, ECA fMRI, lab 10m y cohorte 2a): no hacer JOIN por persona.</p>
+          <p>• Ponderar siempre por muestra (<code>N=9,855</code> vs <code>N=60</code>).</p>
+          <p>• Becker et al. evalúa atención CPT y red HC-PFC, no vocabulario ni comprensión lectora.</p>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATOS VERIFICADOS DE LOS 4 ESTUDIOS + MICRODATOS REALES (BECKER & CHIOSSI)
+    // =========================================================================
+    const MASTER = [
+      { id: "C1", short: "Salud mental (Móvil)", full: "Bloqueo móvil 2 sem · Salud mental (ITT)", study: "Castelo 2025", stim: "Desconexión", dom: "Bienestar/Salud mental", n: 313, d: 0.560, lo: 0.442, hi: 0.678, pct: 24.0, days: 14 },
+      { id: "C2", short: "Bienestar SWB (Móvil)", full: "Bloqueo móvil 2 sem · Bienestar SWB (ITT)", study: "Castelo 2025", stim: "Desconexión", dom: "Bienestar/Salud mental", n: 313, d: 0.450, lo: 0.335, hi: 0.565, pct: 18.5, days: 14 },
+      { id: "B1", short: "Mario 2D vs Kindle", full: "New Super Mario Bros 2D (8 sem vs Kindle)", study: "Becker 2024", stim: "Videojuego activo", dom: "Atención sostenida", n: 40, d: 0.363, lo: 0.065, hi: 0.661, pct: 8.2, days: 56 },
+      { id: "H1", short: "Pausa Descanso 10m", full: "Pausa Descanso 10 min (Control sin móvil)", study: "Chiossi 2023", stim: "Control", dom: "Memoria prospectiva", n: 15, d: 0.334, lo: -0.190, hi: 0.858, pct: 5.2, days: 0.01 },
+      { id: "B2", short: "Mario 2D/3D (PANSS)", full: "Videojuegos Mario · Mejora clínica PANSS", study: "Becker 2024", stim: "Videojuego activo", dom: "Bienestar/Salud mental", n: 59, d: 0.300, lo: 0.080, hi: 0.510, pct: 20.0, days: 56 },
+      { id: "C3", short: "Atención TOT (≥10d)", full: "Bloqueo móvil ≥10 días · Atención (TOT)", study: "Castelo 2025", stim: "Desconexión", dom: "Atención sostenida", n: 119, d: 0.260, lo: 0.078, hi: 0.442, pct: 13.8, days: 14 },
+      { id: "B3", short: "Mario 3D vs Kindle", full: "Super Mario 64 3D (8 sem vs Kindle)", study: "Becker 2024", stim: "Videojuego activo", dom: "Atención sostenida", n: 43, d: 0.252, lo: 0.005, hi: 0.499, pct: 6.1, days: 56 },
+      { id: "C4", short: "Atención ITT (-10a)", full: "Bloqueo móvil 2 sem · Atención (-10 años edad)", study: "Castelo 2025", stim: "Desconexión", dom: "Atención sostenida", n: 313, d: 0.230, lo: 0.118, hi: 0.342, pct: 11.5, days: 14 },
+      { id: "S1", short: "Juegos Niños (+2.5 CI)", full: "Jugar videojuegos en niños (2 años, +2.55 CI)", study: "Sauce 2022", stim: "Videojuego activo", dom: "CI", n: 9855, d: 0.170, lo: 0.110, hi: 0.230, pct: 2.6, days: 730 },
+      { id: "H2", short: "YouTube 10m (1 video)", full: "Pausa YouTube 10 min (Video largo sin scroll)", study: "Chiossi 2023", stim: "Control", dom: "Memoria prospectiva", n: 15, d: -0.002, lo: -0.510, hi: 0.506, pct: -0.1, days: 0.01 },
+      { id: "S2", short: "Redes Niños (CI n.s.)", full: "Socializar en redes en niños (2 años, n.s.)", study: "Sauce 2022", stim: "Scroll corto", dom: "CI", n: 9855, d: -0.070, lo: -0.150, hi: 0.010, pct: -1.1, days: 730 },
+      { id: "B4", short: "Kindle 13 libros", full: "Lectura Kindle 8 sem (Control activo Pre/Post)", study: "Becker 2024", stim: "Lectura", dom: "Atención sostenida", n: 44, d: -0.108, lo: -0.405, hi: 0.189, pct: -2.6, days: 56 },
+      { id: "H3", short: "TikTok 10m (Scroll)", full: "Pausa TikTok 10 min (Degrada memoria prospectiva)", study: "Chiossi 2023", stim: "Scroll corto", dom: "Memoria prospectiva", n: 15, d: -1.622, lo: -2.350, hi: -0.894, pct: -45.1, days: 0.01 }
+    ];
+
+    // 128 sujetos reales [Pre_CPT, Post_CPT, Delta_FC_rRPFC, 'K'=Kindle | 'M'=Mario]
+    const PTS_128 = [[44.0,38.0,-0.067,"K"],[50.0,48.0,-0.394,"K"],[35.0,38.0,-0.1,"K"],[38.0,45.0,0.57,"K"],[55.0,55.0,-0.107,"K"],[55.0,48.0,-0.042,"K"],[52.0,54.0,-0.374,"K"],[45.0,35.0,-0.253,"K"],[47.0,60.0,0.072,"K"],[48.0,46.0,-0.323,"K"],[63.0,59.0,0.378,"K"],[38.0,41.0,0.242,"K"],[51.0,60.0,-0.069,"K"],[52.0,61.0,0.135,"K"],[61.0,67.0,-0.231,"K"],[41.0,42.0,-0.066,"K"],[67.0,52.0,0.007,"K"],[46.0,33.0,-0.073,"K"],[30.0,25.0,0.011,"K"],[68.0,65.0,-0.016,"K"],[55.0,50.0,-0.012,"K"],[53.0,47.0,-0.133,"K"],[48.0,45.0,0.045,"K"],[47.0,40.0,-0.09,"K"],[56.0,60.0,-0.023,"K"],[57.0,62.0,-0.303,"K"],[54.0,60.0,-0.308,"M"],[42.0,39.0,0.095,"M"],[41.0,43.0,0.2,"M"],[29.0,33.0,0.21,"M"],[42.0,46.0,0.071,"M"],[47.0,48.0,0.273,"M"],[51.0,56.0,0.117,"M"],[47.0,57.0,0.224,"M"],[50.0,59.0,0.153,"M"],[46.0,54.0,0.334,"M"],[60.0,53.0,0.333,"M"],[47.0,47.0,0.109,"M"],[48.0,51.0,0.022,"M"],[56.0,58.0,-0.198,"M"],[40.0,42.0,0.134,"M"],[52.0,60.0,0.414,"M"],[29.0,49.0,0.105,"M"],[58.0,61.0,0.208,"M"],[50.0,58.0,0.211,"M"],[57.0,54.0,-0.001,"M"],[61.0,61.0,-0.066,"M"],[53.0,62.0,-0.292,"M"],[42.0,49.0,0.131,"M"],[66.0,62.0,0.228,"M"],[40.0,37.0,-0.084,"M"],[24.0,32.0,0.084,"M"],[43.0,43.0,0.227,"M"],[57.0,53.0,0.431,"M"],[56.0,56.0,0.053,"M"],[60.0,66.0,0.283,"M"],[32.0,49.0,0.077,"M"],[68.0,67.0,0.13,"M"],[49.0,48.0,-0.192,"M"],[67.0,68.0,-0.317,"M"],[44.0,43.0,0.372,"M"],[47.0,34.0,-0.115,"M"],[28.0,42.0,-0.071,"M"],[42.0,42.0,-0.097,"M"],[58.0,61.0,0.468,"M"],[53.0,51.0,-0.147,"M"],[51.0,60.0,-0.297,"M"],[59.0,51.0,0.091,"M"],[70.0,70.0,-0.018,"M"],[46.0,54.0,0.396,"M"],[53.0,62.0,-0.063,"M"],[62.0,71.0,0.171,"M"],[45.0,51.0,-0.041,"M"],[44.0,38.0,-0.032,"M"],[50.0,60.0,0.014,"M"],[56.0,58.0,-0.115,"M"],[38.0,32.0,0.023,"M"],[40.0,40.0,0.206,"M"],[24.0,38.0,-0.113,"M"],[60.0,53.0,0.275,"M"],[39.0,36.0,-0.379,"M"],[51.0,50.0,-0.17,"M"],[45.0,42.0,0.374,"M"],[34.0,28.0,-0.109,"K"],[42.0,40.0,-0.12,"K"],[38.0,28.0,0.223,"M"],[37.0,43.0,0.436,"M"],[41.0,57.0,0.17,"M"],[48.0,51.0,0.442,"M"],[58.0,54.0,0.486,"K"],[39.0,38.0,-0.407,"M"],[38.0,39.0,0.172,"K"],[44.0,44.0,0.075,"M"],[25.0,39.0,0.456,"M"],[38.0,36.0,-0.23,"K"],[51.0,42.0,0.176,"M"],[38.0,35.0,-0.209,"M"],[46.0,36.0,0.129,"K"],[44.0,35.0,-0.099,"M"],[40.0,38.0,-0.283,"M"],[46.0,45.0,0.112,"K"],[38.0,43.0,-0.021,"M"],[22.0,24.0,0.082,"K"],[43.0,28.0,-0.351,"M"],[41.0,44.0,0.136,"K"],[67.0,67.0,0.079,"M"],[35.0,30.0,-0.144,"M"],[31.0,41.0,0.314,"M"],[32.0,33.0,0.041,"K"],[27.0,37.0,0.141,"M"],[38.0,43.0,0.043,"K"],[28.0,23.0,0.163,"K"],[42.0,46.0,0.46,"M"],[33.0,20.0,-0.128,"M"],[52.0,58.0,-0.019,"M"],[55.0,61.0,-0.446,"M"],[17.0,25.0,0.194,"M"],[58.0,60.0,-0.022,"M"],[38.0,46.0,0.101,"M"],[41.0,47.0,-0.093,"M"],[67.0,62.0,-0.456,"M"],[21.0,25.0,0.172,"M"],[62.0,64.0,-0.497,"M"],[46.0,40.0,-0.09,"M"],[49.0,49.0,0.13,"K"],[39.0,35.0,-0.21,"K"],[47.0,51.0,-0.034,"M"],[47.0,44.0,-0.043,"M"]];
+
+    const RIDGES = {
+      bins: [0.34,0.41,0.49,0.56,0.64,0.71,0.79,0.86,0.94,1.01,1.09,1.16,1.24,1.31,1.39,1.46,1.54,1.61,1.69,1.76,1.84,1.91,1.99,2.06],
+      curves: [
+        { name: "TikTok Post (48.7%)", fill: "#F3E8FF", op: 0.48, d: [0,0,0.02,0.03,0.03,0.2,0.7,1.3,1.53,1.5,1.45,1.42,1.33,1.03,0.8,0.6,0.37,0.23,0.15,0.15,0.17,0.17,0.12,0.03] },
+        { name: "YouTube Post (82.9%)", fill: "#D8B4FE", op: 0.36, d: [0,0,0,0.05,0.28,0.67,1.06,1.35,1.46,1.4,1.37,1.42,1.19,0.76,0.47,0.26,0.18,0.21,0.23,0.24,0.24,0.2,0.16,0.11] },
+        { name: "Twitter Post (97.6%)", fill: "#C084FC", op: 0.32, d: [0,0,0,0,0.05,0.33,0.69,1.08,1.67,1.94,1.83,1.52,1.01,0.67,0.46,0.31,0.33,0.28,0.2,0.23,0.23,0.2,0.18,0.11] },
+        { name: "Descanso Post (94.3%)", fill: "#A855F7", op: 0.28, d: [0,0,0,0,0.02,0.2,0.61,1.11,1.41,1.46,1.59,1.58,1.19,0.83,0.61,0.48,0.37,0.27,0.27,0.37,0.4,0.27,0.15,0.12] }
+      ]
+    };
+
+    const STRIP = [{"id":"B-1308","grp":"M-2D·SANO","pre":32.0,"post":49.0,"delta":"+17.0"},{"id":"B-2130","grp":"M-2D·CLÍN","pre":40.0,"post":56.0,"delta":"+16.0"},{"id":"B-2128","grp":"M-3D·CLÍN","pre":41.0,"post":57.0,"delta":"+16.0"},{"id":"B-2107","grp":"M-3D·CLÍN","pre":24.0,"post":38.0,"delta":"+14.0"},{"id":"B-2143","grp":"M-3D·CLÍN","pre":25.0,"post":39.0,"delta":"+14.0"},{"id":"B-1109","grp":"KNDL·SANO","pre":47.0,"post":60.0,"delta":"+13.0"},{"id":"B-1214","grp":"M-2D·SANO","pre":46.0,"post":56.0,"delta":"+10.0"},{"id":"B-1331","grp":"M-3D·SANO","pre":50.0,"post":60.0,"delta":"+10.0"},{"id":"B-2170","grp":"M-2D·CLÍN","pre":27.0,"post":37.0,"delta":"+10.0"},{"id":"B-2167","grp":"M-3D·CLÍN","pre":31.0,"post":41.0,"delta":"+10.0"},{"id":"B-1327","grp":"M-3D·SANO","pre":62.0,"post":71.0,"delta":"+9.0"},{"id":"B-1113","grp":"KNDL·SANO","pre":51.0,"post":60.0,"delta":"+9.0"},{"id":"B-1211","grp":"M-2D·SANO","pre":50.0,"post":59.0,"delta":"+9.0"},{"id":"B-1226","grp":"M-2D·SANO","pre":53.0,"post":62.0,"delta":"+9.0"},{"id":"B-1114","grp":"KNDL·SANO","pre":52.0,"post":61.0,"delta":"+9.0"},{"id":"B-1320","grp":"M-3D·SANO","pre":51.0,"post":60.0,"delta":"+9.0"},{"id":"B-1326","grp":"M-3D·SANO","pre":53.0,"post":62.0,"delta":"+9.0"},{"id":"B-1212","grp":"M-2D·SANO","pre":46.0,"post":54.0,"delta":"+8.0"},{"id":"B-1303","grp":"M-3D·SANO","pre":24.0,"post":32.0,"delta":"+8.0"},{"id":"B-1222","grp":"M-2D·SANO","pre":50.0,"post":58.0,"delta":"+8.0"},{"id":"B-1324","grp":"M-3D·SANO","pre":46.0,"post":54.0,"delta":"+8.0"},{"id":"B-2181","grp":"M-2D·CLÍN","pre":17.0,"post":25.0,"delta":"+8.0"},{"id":"B-2186","grp":"M-3D·CLÍN","pre":38.0,"post":46.0,"delta":"+8.0"},{"id":"B-1219","grp":"M-2D·SANO","pre":52.0,"post":60.0,"delta":"+8.0"},{"id":"B-1104","grp":"KNDL·SANO","pre":38.0,"post":45.0,"delta":"+7.0"},{"id":"B-1227","grp":"M-2D·SANO","pre":42.0,"post":49.0,"delta":"+7.0"},{"id":"C-210","grp":"TKTK·PM%","pre":92.9,"post":28.6,"delta":"-64.3"},{"id":"C-209","grp":"TKTK·PM%","pre":92.9,"post":28.6,"delta":"-64.3"},{"id":"C-303","grp":"YTUB·PM%","pre":84.6,"post":21.4,"delta":"-63.2"},{"id":"C-308","grp":"YTUB·PM%","pre":92.9,"post":35.7,"delta":"-57.2"},{"id":"C-211","grp":"TKTK·PM%","pre":83.3,"post":27.3,"delta":"-56.1"},{"id":"C-213","grp":"TKTK·PM%","pre":76.9,"post":28.6,"delta":"-48.4"},{"id":"C-205","grp":"TKTK·PM%","pre":92.9,"post":50.0,"delta":"-42.9"},{"id":"C-201","grp":"TKTK·PM%","pre":85.7,"post":42.9,"delta":"-42.8"},{"id":"C-203","grp":"TKTK·PM%","pre":92.9,"post":53.9,"delta":"-39.0"},{"id":"C-208","grp":"TKTK·PM%","pre":91.7,"post":57.1,"delta":"-34.5"},{"id":"C-212","grp":"TKTK·PM%","pre":85.7,"post":53.9,"delta":"-31.9"},{"id":"C-204","grp":"TKTK·PM%","pre":92.9,"post":64.3,"delta":"-28.6"},{"id":"C-207","grp":"TKTK·PM%","pre":92.9,"post":64.3,"delta":"-28.6"},{"id":"C-302","grp":"YTUB·PM%","pre":75.0,"post":64.3,"delta":"-10.7"},{"id":"C-114","grp":"DESC·PM%","pre":46.1,"post":38.5,"delta":"-7.7"},{"id":"C-206","grp":"TKTK·PM%","pre":35.7,"post":28.6,"delta":"-7.1"},{"id":"C-202","grp":"TKTK·PM%","pre":71.4,"post":71.4,"delta":"+0.0"},{"id":"C-112","grp":"DESC·PM%","pre":92.9,"post":92.9,"delta":"+0.0"}];
+
+    let activeDomain = "ALL";
+
+    // 1. VERTICAL FOREST PLOT + MINI BAR RANKING (TOP-LEFT OF REFERENCE IMAGE)
+    function drawVerticalForest() {
+      const rows = MASTER.filter(r => activeDomain === "ALL" || r.dom === activeDomain);
+      const w = 380, h = 230;
+      const padL = 30, padR = 112, padT = 16, padB = 64;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const yMin = -2.4, yMax = 0.9;
+      const yScale = v => padT + ((yMax - Math.max(yMin, Math.min(yMax, v))) / (yMax - yMin)) * plotH;
+      const yZero = yScale(0);
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full">`;
+      [-2.0, -1.0, 0, 0.5].forEach(t => {
+        const y = yScale(t);
+        svg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#E9D5FF" stroke-opacity="${t===0 ? 0.55 : 0.14}" stroke-width="${t===0 ? 1.4 : 0.8}" ${t===0?'':'stroke-dasharray="2,2"'}/>`;
+        svg += `<text x="${padL - 4}" y="${y + 4}" text-anchor="end" fill="#C4A7E7" font-size="12" font-family="monospace">${t.toFixed(1)}</text>`;
+      });
+
+      const step = plotW / Math.max(1, rows.length);
+      rows.forEach((r, i) => {
+        const cx = padL + step * (i + 0.5);
+        const cy = yScale(r.d);
+        const yLo = yScale(r.lo), yHi = yScale(r.hi);
+        const tone = r.d >= 0 ? "#F3E8FF" : "#C084FC";
+
+        svg += `<line x1="${cx}" y1="${yHi}" x2="${cx}" y2="${yLo}" stroke="${tone}" stroke-width="1.8" stroke-opacity="0.85"/>`;
+        svg += `<line x1="${cx-3}" y1="${yHi}" x2="${cx+3}" y2="${yHi}" stroke="${tone}" stroke-width="1.4"/>`;
+        svg += `<line x1="${cx-3}" y1="${yLo}" x2="${cx+3}" y2="${yLo}" stroke="${tone}" stroke-width="1.4"/>`;
+        svg += `<circle cx="${cx}" cy="${cy}" r="3.8" fill="${r.d >= 0 ? '#FFFFFF' : '#A855F7'}" stroke="#3B1E4F" stroke-width="1.2"><title>${r.full}: d=${r.d}</title></circle>`;
+        svg += `<text transform="translate(${cx + 3},${h - padB + 8}) rotate(52)" fill="#E9D5FF" font-size="12">${r.short.slice(0, 12)}</text>`;
+      });
+
+      // Side horizontal mini-bars of |d| (matching top-left side bars in reference image)
+      const sideX = w - padR + 10;
+      rows.slice(0, 11).forEach((r, i) => {
+        const by = padT + i * 14.5;
+        const bw = Math.min(54, Math.abs(r.d) * 32);
+        svg += `<rect x="${sideX}" y="${by}" width="${bw}" height="7" rx="1.5" fill="${r.d >= 0 ? '#E9D5FF' : '#A855F7'}" fill-opacity="0.85"/>`;
+        svg += `<text x="${sideX + bw + 4}" y="${by + 7}" fill="#FAF5FF" font-size="12" font-family="monospace">${r.d > 0 ? '+' : ''}${r.d.toFixed(2)}</text>`;
+      });
+
+      svg += `</svg>`;
+      document.getElementById("svg-vertical-forest").innerHTML = svg;
+    }
+
+    // 2. SCATTER PRE vs POST CPT (128 SUBJECTS)
+    function drawScatterPrePost() {
+      const w = 360, h = 175;
+      const padL = 34, padR = 16, padT = 12, padB = 26;
+      const xScale = v => padL + ((v - 15) / 60) * (w - padL - padR);
+      const yScale = v => padT + ((75 - v) / 60) * (h - padT - padB);
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full">`;
+      [20, 35, 50, 65].forEach(t => {
+        svg += `<line x1="${padL}" y1="${yScale(t)}" x2="${w-padR}" y2="${yScale(t)}" stroke="#E9D5FF" stroke-opacity="0.12"/>`;
+        svg += `<text x="${padL-4}" y="${yScale(t)+4}" text-anchor="end" fill="#C4A7E7" font-size="12" font-family="monospace">${t}</text>`;
+        svg += `<text x="${xScale(t)}" y="${h-6}" text-anchor="middle" fill="#C4A7E7" font-size="12" font-family="monospace">${t}</text>`;
+      });
+      // Identity diagonal Post = Pre
+      svg += `<line x1="${xScale(16)}" y1="${yScale(16)}" x2="${xScale(73)}" y2="${yScale(73)}" stroke="#F3E8FF" stroke-opacity="0.5" stroke-dasharray="3,3" stroke-width="1.3"/>`;
+
+      PTS_128.forEach(p => {
+        const isMario = p[3] === "M";
+        svg += `<circle cx="${xScale(p[0])}" cy="${yScale(p[1])}" r="${isMario ? 2.6 : 2.1}" fill="${isMario ? '#FAF5FF' : '#C084FC'}" fill-opacity="${isMario ? 0.88 : 0.45}"/>`;
+      });
+      svg += `<text x="${w-padR-4}" y="${padT+12}" text-anchor="end" fill="#E9D5FF" font-size="12">● Mario 2D/3D  ○ Kindle</text>`;
+      svg += `</svg>`;
+      document.getElementById("svg-scatter-prepost").innerHTML = svg;
+    }
+
+    // 3. SCATTER fMRI CONNECTIVITY vs DELTA CPT
+    function drawScatterFMRI() {
+      const w = 360, h = 155;
+      const padL = 36, padR = 16, padT = 12, padB = 26;
+      const xScale = v => padL + ((v + 0.55) / 1.2) * (w - padL - padR);
+      const yScale = v => padT + ((22 - Math.max(-18, Math.min(22, v))) / 40) * (h - padT - padB);
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full">`;
+      [-10, 0, 10, 20].forEach(t => {
+        const y = yScale(t);
+        svg += `<line x1="${padL}" y1="${y}" x2="${w-padR}" y2="${y}" stroke="#E9D5FF" stroke-opacity="${t===0?0.4:0.12}" ${t===0?'stroke-dasharray="2,2"':''}/>`;
+        svg += `<text x="${padL-4}" y="${y+4}" text-anchor="end" fill="#C4A7E7" font-size="12" font-family="monospace">${t>0?'+'+t:t}</text>`;
+      });
+      [-0.4, 0, 0.4].forEach(t => {
+        svg += `<text x="${xScale(t)}" y="${h-6}" text-anchor="middle" fill="#C4A7E7" font-size="12" font-family="monospace">${t.toFixed(1)}</text>`;
+      });
+      // Positive trend line (r = +0.12, p-FDR = 0.011)
+      svg += `<line x1="${xScale(-0.45)}" y1="${yScale(-1.2)}" x2="${xScale(0.55)}" y2="${yScale(4.8)}" stroke="#F3E8FF" stroke-width="1.6" stroke-opacity="0.75"/>`;
+
+      PTS_128.forEach(p => {
+        const delta = p[1] - p[0];
+        const isMario = p[3] === "M";
+        svg += `<circle cx="${xScale(p[2])}" cy="${yScale(delta)}" r="${isMario ? 2.5 : 2.0}" fill="${isMario ? '#F3E8FF' : '#A855F7'}" fill-opacity="${isMario ? 0.85 : 0.5}"/>`;
+      });
+      svg += `</svg>`;
+      document.getElementById("svg-scatter-fmri").innerHTML = svg;
+    }
+
+    // 4. RIDGELINE DENSITY CURVES (BOTTOM-LEFT OF REFERENCE IMAGE)
+    function drawRidgelines() {
+      const w = 360, h = 195;
+      const padL = 12, padR = 12, baseTop = 44, rowGap = 36;
+      const plotW = w - padL - padR;
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full">`;
+      RIDGES.curves.forEach((c, idx) => {
+        const baseY = baseTop + idx * rowGap + 24;
+        let path = `M ${padL} ${baseY} `;
+        c.d.forEach((val, i) => {
+          const x = padL + (i / (c.d.length - 1)) * plotW;
+          const y = baseY - val * 22;
+          path += `L ${x.toFixed(1)} ${y.toFixed(1)} `;
+        });
+        path += `L ${padL + plotW} ${baseY} Z`;
+        svg += `<path d="${path}" fill="${c.fill}" fill-opacity="${c.op}" stroke="#FAF5FF" stroke-width="1.3"/>`;
+        svg += `<text x="${padL + 4}" y="${baseY - 4}" fill="#FAF5FF" font-size="12" font-weight="600">${c.name}</text>`;
+      });
+
+      ["0.4s", "0.8s", "1.2s", "1.6s", "2.0s"].forEach((lbl, i) => {
+        const x = padL + (i / 4) * plotW;
+        svg += `<text x="${x}" y="${h - 4}" text-anchor="${i===0?'start':(i===4?'end':'middle')}" fill="#C4A7E7" font-size="12" font-family="monospace">${lbl}</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById("svg-ridgelines").innerHTML = svg;
+    }
+
+    // 5. TOP CENTER LOLLIPOP (RELATIVE % CHANGE)
+    function drawTopLollipop() {
+      const rows = MASTER.filter(r => activeDomain === "ALL" || r.dom === activeDomain);
+      const w = 380, h = 145;
+      const padL = 32, padR = 10, padT = 14, padB = 52;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const yMin = -48, yMax = 28;
+      const yScale = v => padT + ((yMax - v) / (yMax - yMin)) * plotH;
+      const y0 = yScale(0);
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full">`;
+      [-40, 0, 20].forEach(t => {
+        const y = yScale(t);
+        svg += `<line x1="${padL}" y1="${y}" x2="${w-padR}" y2="${y}" stroke="#E9D5FF" stroke-opacity="${t===0?0.5:0.14}"/>`;
+        svg += `<text x="${padL-4}" y="${y+4}" text-anchor="end" fill="#C4A7E7" font-size="12" font-family="monospace">${t}%</text>`;
+      });
+      const step = plotW / Math.max(1, rows.length);
+      rows.forEach((r, i) => {
+        const cx = padL + step * (i + 0.5);
+        const cy = yScale(r.pct);
+        svg += `<line x1="${cx}" y1="${y0}" x2="${cx}" y2="${cy}" stroke="#E9D5FF" stroke-width="1.6" stroke-opacity="0.75"/>`;
+        svg += `<circle cx="${cx}" cy="${cy}" r="3.2" fill="${r.pct >= 0 ? '#FAF5FF' : '#C084FC'}"/>`;
+        svg += `<text transform="translate(${cx+2},${h-padB+8}) rotate(48)" fill="#C4A7E7" font-size="12">${r.id}</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById("svg-top-lollipop").innerHTML = svg;
+    }
+
+    // 6. CENTER DONUT RING (ADHERENCE FUNNEL CASTELO 2025: 467 TOTAL)
+    function drawDonutAdherence() {
+      // Segments of 467: 119 strict (25.5%), 147 installed <10d (31.5%), 61 survey only (13.0%), 140 early drop (30.0%)
+      const segs = [
+        { label: "Bloqueo ≥10d (119)", pct: 25.5, color: "#FAF5FF" },
+        { label: "App <10d (147)", pct: 31.5, color: "#D8B4FE" },
+        { label: "Solo encuestas (61)", pct: 13.1, color: "#A855F7" },
+        { label: "Sin activar (140)", pct: 29.9, color: "#6B21A8" }
+      ];
+      const w = 360, h = 185, cx = 120, cy = 92, r = 62, circ = 2 * Math.PI * r;
+      let offset = 0;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full">`;
+      segs.forEach((s, idx) => {
+        const dash = (s.pct / 100) * circ;
+        svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="18" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})"/>`;
+        offset += dash;
+
+        const ly = 36 + idx * 34;
+        svg += `<rect x="208" y="${ly - 9}" width="10" height="10" rx="2" fill="${s.color}"/>`;
+        svg += `<text x="224" y="${ly}" fill="#FAF5FF" font-size="12" font-weight="600">${s.label}</text>`;
+        svg += `<text x="224" y="${ly + 13}" fill="#C4A7E7" font-size="12" font-family="monospace">${s.pct.toFixed(1)}% de N=467</text>`;
+      });
+      svg += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="#FAF5FF" font-size="18" font-weight="800" font-family="monospace">25.5%</text>`;
+      svg += `<text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="#E9D5FF" font-size="12">119 / 467 TOT</text>`;
+      svg += `</svg>`;
+      document.getElementById("svg-donut-adherence").innerHTML = svg;
+    }
+
+    // 7. CENTER BARS: BECKER DELTA CPT BY COHORT & GROUP
+    function drawBarsBecker() {
+      const items = [
+        { lbl: "Mario 2D (Sanos)", v: 52.5, pre: 47.4 },
+        { lbl: "Mario 3D (Sanos)", v: 53.2, pre: 52.1 },
+        { lbl: "Kindle (Sanos)", v: 49.1, pre: 50.1 },
+        { lbl: "Mario 3D (Clín.)", v: 43.7, pre: 41.4 },
+        { lbl: "Mario 2D (Clín.)", v: 43.8, pre: 43.9 },
+        { lbl: "Kindle (Clín.)", v: 38.2, pre: 39.7 }
+      ];
+      const w = 360, h = 148, padL = 32, padR = 10, padT = 14, padB = 34;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const yScale = v => padT + ((60 - v) / 30) * plotH;
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full">`;
+      [35, 45, 55].forEach(t => {
+        svg += `<line x1="${padL}" y1="${yScale(t)}" x2="${w-padR}" y2="${yScale(t)}" stroke="#E9D5FF" stroke-opacity="0.14"/>`;
+        svg += `<text x="${padL-4}" y="${yScale(t)+4}" text-anchor="end" fill="#C4A7E7" font-size="12" font-family="monospace">${t}</text>`;
+      });
+      const step = plotW / items.length;
+      items.forEach((it, i) => {
+        const bx = padL + i * step + 6;
+        const bw = (step - 14) / 2;
+        const yPre = yScale(it.pre), yPost = yScale(it.v);
+        const base = h - padB;
+        svg += `<rect x="${bx}" y="${yPre}" width="${bw}" height="${base - yPre}" fill="#A855F7" fill-opacity="0.45" rx="1.5"/>`;
+        svg += `<rect x="${bx + bw + 2}" y="${yPost}" width="${bw}" height="${base - yPost}" fill="#FAF5FF" fill-opacity="0.9" rx="1.5"/>`;
+        svg += `<text x="${bx + bw}" y="${h - 18}" text-anchor="middle" fill="#E9D5FF" font-size="12">${it.lbl.split(" ")[0]}</text>`;
+        svg += `<text x="${bx + bw}" y="${h - 5}" text-anchor="middle" fill="#C4A7E7" font-size="12">${it.lbl.includes("Sanos") ? "Sano" : "Clín"}</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById("svg-bars-becker").innerHTML = svg;
+    }
+
+    // 8. CROSSOVER LINES T1 -> T2 -> T3 (ATTENTION & SCREEN TIME)
+    function drawCrossoverLines() {
+      const w = 360, h = 115, padL = 36, padR = 20, padT = 16, padB = 24;
+      const xs = [padL + 16, w / 2, w - padR - 16];
+      const yScale = v => padT + ((0.30 - v) / 0.34) * (h - padT - padB);
+      const imm = [0.00, 0.23, 0.19], del = [0.00, 0.01, 0.24];
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full">`;
+      svg += `<text x="${padL}" y="11" fill="#E9D5FF" font-size="12" font-weight="600">Atención gradCPT (dz): Bloqueo T1–T2 vs. Diferido T2–T3</text>`;
+      ["T1 Base", "T2 Sem 2", "T3 Sem 4"].forEach((l, i) => {
+        svg += `<line x1="${xs[i]}" y1="${padT}" x2="${xs[i]}" y2="${h-padB}" stroke="#E9D5FF" stroke-opacity="0.16" stroke-dasharray="2,2"/>`;
+        svg += `<text x="${xs[i]}" y="${h-6}" text-anchor="middle" fill="#C4A7E7" font-size="12">${l}</text>`;
+      });
+      svg += `<polyline fill="none" stroke="#FAF5FF" stroke-width="2.2" points="${imm.map((v,i)=>`${xs[i]},${yScale(v)}`).join(' ')}"/>`;
+      svg += `<polyline fill="none" stroke="#C084FC" stroke-width="2" stroke-dasharray="4,3" points="${del.map((v,i)=>`${xs[i]},${yScale(v)}`).join(' ')}"/>`;
+      imm.forEach((v,i) => {
+        svg += `<circle cx="${xs[i]}" cy="${yScale(v)}" r="3.5" fill="#FAF5FF"/>`;
+        svg += `<text x="${xs[i]}" y="${yScale(v)-6}" text-anchor="middle" fill="#FAF5FF" font-size="12" font-family="monospace">+${v.toFixed(2)}</text>`;
+      });
+      del.forEach((v,i) => {
+        svg += `<circle cx="${xs[i]}" cy="${yScale(v)}" r="3" fill="#C084FC"/>`;
+      });
+      svg += `</svg>`;
+      document.getElementById("svg-crossover-lines").innerHTML = svg;
+
+      // Screen time line chart (314 -> 161 -> 265 vs 336 -> 322 -> 190)
+      const ySc2 = v => padT + ((360 - v) / 220) * (h - padT - padB);
+      const sImm = [314, 161, 265], sDel = [336, 322, 190];
+      let svg2 = `<svg viewBox="0 0 ${w} ${h}" class="w-full">`;
+      svg2 += `<text x="${padL}" y="11" fill="#E9D5FF" font-size="12" font-weight="600">Uso diario de pantalla móvil (minutos/día)</text>`;
+      svg2 += `<polyline fill="none" stroke="#FAF5FF" stroke-width="2.2" points="${sImm.map((v,i)=>`${xs[i]},${ySc2(v)}`).join(' ')}"/>`;
+      svg2 += `<polyline fill="none" stroke="#C084FC" stroke-width="2" stroke-dasharray="4,3" points="${sDel.map((v,i)=>`${xs[i]},${ySc2(v)}`).join(' ')}"/>`;
+      sImm.forEach((v,i) => {
+        svg2 += `<circle cx="${xs[i]}" cy="${ySc2(v)}" r="3.5" fill="#FAF5FF"/>`;
+        svg2 += `<text x="${xs[i]}" y="${ySc2(v)+13}" text-anchor="middle" fill="#FAF5FF" font-size="12" font-family="monospace">${v}m</text>`;
+      });
+      sDel.forEach((v,i) => {
+        svg2 += `<circle cx="${xs[i]}" cy="${ySc2(v)}" r="3" fill="#C084FC"/>`;
+        svg2 += `<text x="${xs[i]}" y="${ySc2(v)-6}" text-anchor="middle" fill="#D8B4FE" font-size="12" font-family="monospace">${v}m</text>`;
+      });
+      svg2 += `</svg>`;
+      document.getElementById("svg-screentime-lines").innerHTML = svg2;
+    }
+
+    // 9. MINI PANSS TRAJECTORY (WEEKS 0, 4, 8, 16)
+    function drawMiniPanss() {
+      const w = 320, h = 76, xs = [24, 108, 192, 290];
+      const yS = v => 10 + ((65 - v) / 20) * 46;
+      const m3d = [60.6, 55.9, 52.8, 48.3], m2d = [62.9, 54.7, 53.3, 53.9], knd = [61.3, 58.1, 58.6, 54.4];
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full">`;
+      ["Sem 0", "Sem 4", "Sem 8", "Sem 16"].forEach((l, i) => {
+        svg += `<text x="${xs[i]}" y="${h-3}" text-anchor="middle" fill="#C4A7E7" font-size="12" font-family="monospace">${l}</text>`;
+      });
+      svg += `<polyline fill="none" stroke="#A855F7" stroke-width="1.6" stroke-dasharray="3,2" points="${knd.map((v,i)=>`${xs[i]},${yS(v)}`).join(' ')}"/>`;
+      svg += `<polyline fill="none" stroke="#D8B4FE" stroke-width="1.8" points="${m2d.map((v,i)=>`${xs[i]},${yS(v)}`).join(' ')}"/>`;
+      svg += `<polyline fill="none" stroke="#FAF5FF" stroke-width="2.2" points="${m3d.map((v,i)=>`${xs[i]},${yS(v)}`).join(' ')}"/>`;
+      svg += `<text x="${xs[3]-4}" y="${yS(48.3)+11}" text-anchor="end" fill="#FAF5FF" font-size="12" font-family="monospace">Mario 3D: 48.3</text>`;
+      svg += `</svg>`;
+      document.getElementById("svg-mini-panss").innerHTML = svg;
+    }
+
+    // 10. TOP-RIGHT PROFILE WAVES + GROUPED BARS BY DOMAIN
+    function drawProfileAndDomains() {
+      const w = 360, h = 110, padL = 30, padR = 14, padT = 14, padB = 24;
+      const xs = [padL+10, padL+105, padL+200, w-padR-10];
+      const doms = ["Atención", "Memoria", "Bienestar", "CI"];
+      const yS = v => padT + ((0.7 - v) / 2.4) * (h - padT - padB);
+
+      const sDesc = [0.26, 0.33, 0.56, 0.00];
+      const sGame = [0.36, 0.00, 0.30, 0.17];
+      const sScrl = [0.00, -1.62, 0.00, -0.07];
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full">`;
+      svg += `<line x1="${padL}" y1="${yS(0)}" x2="${w-padR}" y2="${yS(0)}" stroke="#E9D5FF" stroke-opacity="0.35" stroke-dasharray="2,2"/>`;
+      doms.forEach((d, i) => {
+        svg += `<text x="${xs[i]}" y="${h-5}" text-anchor="middle" fill="#C4A7E7" font-size="12">${d}</text>`;
+      });
+      svg += `<polyline fill="none" stroke="#FAF5FF" stroke-width="2.2" points="${sDesc.map((v,i)=>`${xs[i]},${yS(v)}`).join(' ')}"/>`;
+      svg += `<polyline fill="none" stroke="#D8B4FE" stroke-width="2" points="${sGame.map((v,i)=>`${xs[i]},${yS(v)}`).join(' ')}"/>`;
+      svg += `<polyline fill="none" stroke="#A855F7" stroke-width="1.8" stroke-dasharray="3,2" points="${sScrl.map((v,i)=>`${xs[i]},${yS(v)}`).join(' ')}"/>`;
+      svg += `<text x="${padL}" y="11" fill="#FAF5FF" font-size="12">─ Desconexión  ─ Videojuegos  -- Scroll corto</text>`;
+      svg += `</svg>`;
+      document.getElementById("svg-profile-waves").innerHTML = svg;
+
+      // Grouped vertical bars of effect magnitudes across all 13 rows
+      const h2 = 105;
+      let svg2 = `<svg viewBox="0 0 ${w} ${h2}" class="w-full">`;
+      const bStep = (w - 20) / MASTER.length;
+      const y0 = 48;
+      svg2 += `<line x1="10" y1="${y0}" x2="${w-10}" y2="${y0}" stroke="#E9D5FF" stroke-opacity="0.4"/>`;
+      MASTER.forEach((r, i) => {
+        const bx = 12 + i * bStep;
+        const bh = Math.min(42, Math.abs(r.d) * 36);
+        const by = r.d >= 0 ? y0 - bh : y0;
+        svg2 += `<rect x="${bx}" y="${by}" width="${bStep - 5}" height="${Math.max(2, bh)}" rx="1.5" fill="${r.d >= 0 ? '#FAF5FF' : '#C084FC'}" fill-opacity="${r.d >= 0 ? 0.88 : 0.7}"/>`;
+        svg2 += `<text x="${bx + (bStep-5)/2}" y="${h2 - 4}" text-anchor="middle" fill="#C4A7E7" font-size="12" font-family="monospace">${r.id}</text>`;
+      });
+      svg2 += `</svg>`;
+      document.getElementById("svg-grouped-domains").innerHTML = svg2;
+    }
+
+    // 11. BUBBLE CHART: LOG DURATION vs EFFECT SIZE (SIZE = LOG N)
+    function drawBubbleDose() {
+      const w = 360, h = 145, padL = 36, padR = 18, padT = 14, padB = 26;
+      const xS = days => padL + ((Math.log10(days + 0.005) + 2.3) / 5.3) * (w - padL - padR);
+      const yS = d => padT + ((0.75 - d) / 2.55) * (h - padT - padB);
+
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full">`;
+      svg += `<line x1="${padL}" y1="${yS(0)}" x2="${w-padR}" y2="${yS(0)}" stroke="#E9D5FF" stroke-opacity="0.4" stroke-dasharray="2,2"/>`;
+      [[0.01, "10m"], [14, "2 sem"], [56, "8 sem"], [730, "2 años"]].forEach(([d, lbl]) => {
+        svg += `<text x="${xS(d)}" y="${h-6}" text-anchor="middle" fill="#C4A7E7" font-size="12">${lbl}</text>`;
+      });
+      [-1.5, 0, 0.5].forEach(t => {
+        svg += `<text x="${padL-4}" y="${yS(t)+4}" text-anchor="end" fill="#C4A7E7" font-size="12" font-family="monospace">${t.toFixed(1)}</text>`;
+      });
+
+      MASTER.forEach(r => {
+        const rad = 3.5 + Math.log10(r.n) * 2.4;
+        svg += `<circle cx="${xS(r.days)}" cy="${yS(r.d)}" r="${rad.toFixed(1)}" fill="${r.d >= 0 ? '#FAF5FF' : '#C084FC'}" fill-opacity="0.65" stroke="#FAF5FF" stroke-width="1"><title>${r.full} (N=${r.n})</title></circle>`;
+      });
+      svg += `</svg>`;
+      document.getElementById("svg-bubble-dose").innerHTML = svg;
+    }
+
+    // 12. BRAIN HC-PFC NETWORK TOPOLOGY + COMPACT DUMBBELL (REPLACEMENT FOR CHOROPLETH MAP SLOT)
+    function drawBrainAndDumbbell() {
+      const w = 360, h = 128;
+      // Twin brain connectivity diagrams: Videojuegos (3D/2D) vs Control Kindle
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full">`;
+      [
+        { cx: 90, title: "Red HC–PFC: Mario 3D/2D", active: true },
+        { cx: 270, title: "Red HC–PFC: Kindle Control", active: false }
+      ].forEach(panel => {
+        const ox = panel.cx;
+        svg += `<text x="${ox}" y="14" text-anchor="middle" fill="#FAF5FF" font-size="12" font-weight="700">${panel.title}</text>`;
+        // Stylized axial brain silhouette
+        svg += `<ellipse cx="${ox}" cy="72" rx="64" ry="46" fill="#3B1E4F" stroke="#E9D5FF" stroke-opacity="0.45" stroke-width="1.4"/>`;
+        svg += `<line x1="${ox}" y1="26" x2="${ox}" y2="118" stroke="#E9D5FF" stroke-opacity="0.2"/>`;
+
+        const nodes = [
+          { x: ox - 24, y: 42, l: "lRPFC" }, { x: ox + 24, y: 42, l: "rRPFC" },
+          { x: ox, y: 52, l: "ACC" }, { x: ox - 36, y: 60, l: "FEF" },
+          { x: ox - 18, y: 92, l: "lHC" }, { x: ox + 18, y: 92, l: "rHC" }
+        ];
+        const links = [[4,0],[4,1],[4,2],[4,3],[5,0],[5,1],[5,2]];
+        links.forEach(([a, b]) => {
+          svg += `<line x1="${nodes[a].x}" y1="${nodes[a].y}" x2="${nodes[b].x}" y2="${nodes[b].y}" stroke="${panel.active ? '#FAF5FF' : '#C084FC'}" stroke-width="${panel.active ? 2.1 : 0.8}" stroke-opacity="${panel.active ? 0.88 : 0.28}"/>`;
+        });
+        nodes.forEach(n => {
+          svg += `<circle cx="${n.x}" cy="${n.y}" r="${panel.active ? 4.2 : 3.2}" fill="${panel.active ? '#FAF5FF' : '#A855F7'}"/>`;
+          svg += `<text x="${n.x}" y="${n.y - 6}" text-anchor="middle" fill="#E9D5FF" font-size="12">${n.l}</text>`;
+        });
+      });
+      svg += `</svg>`;
+      document.getElementById("svg-brain-network").innerHTML = svg;
+
+      // Compact Dumbbell Pre -> Post
+      const dRows = [
+        { l: "Sanos · Mario 2D", pre: 47.35, post: 52.50 },
+        { l: "Sanos · Mario 3D", pre: 52.09, post: 53.22 },
+        { l: "Sanos · Kindle", pre: 50.08, post: 49.08 },
+        { l: "Clínica · Mario 3D", pre: 41.40, post: 43.70 },
+        { l: "Clínica · Mario 2D", pre: 43.85, post: 43.80 },
+        { l: "Clínica · Kindle", pre: 39.72, post: 38.22 }
+      ];
+      const h2 = 148, leftW = 118, rightW = 48;
+      const xS = v => leftW + ((v - 35) / 21) * (w - leftW - rightW);
+      let svg2 = `<svg viewBox="0 0 ${w} ${h2}" class="w-full">`;
+      dRows.forEach((r, i) => {
+        const y = 18 + i * 22;
+        const up = r.post >= r.pre;
+        svg2 += `<text x="2" y="${y + 4}" fill="#E9D5FF" font-size="12">${r.l}</text>`;
+        svg2 += `<line x1="${xS(r.pre)}" y1="${y}" x2="${xS(r.post)}" y2="${y}" stroke="${up ? '#FAF5FF' : '#A855F7'}" stroke-width="2.2"/>`;
+        svg2 += `<circle cx="${xS(r.pre)}" cy="${y}" r="3.5" fill="#4B2862" stroke="#E9D5FF" stroke-width="1.6"/>`;
+        svg2 += `<circle cx="${xS(r.post)}" cy="${y}" r="4.2" fill="${up ? '#FAF5FF' : '#A855F7'}"/>`;
+        const diff = (r.post - r.pre).toFixed(1);
+        svg2 += `<text x="${w - 2}" y="${y + 4}" text-anchor="end" fill="${up ? '#FAF5FF' : '#C4A7E7'}" font-size="12" font-family="monospace">${diff > 0 ? '+' + diff : diff}</text>`;
+      });
+      svg2 += `</svg>`;
+      document.getElementById("svg-dumbbell-compact").innerHTML = svg2;
+    }
+
+    // 13. COMPACT MATRIX TABLE + 24 MINI-DONUTS GRID (BOTTOM-RIGHT OF REFERENCE IMAGE)
+    function drawMatrixAndMiniDonuts() {
+      const rows = MASTER.filter(r => activeDomain === "ALL" || r.dom === activeDomain).slice(0, 8);
+      const tbl = document.getElementById("compact-matrix-table");
+      tbl.innerHTML = `
+        <thead>
+          <tr class="text-[var(--p-muted)] p-border-b">
+            <th class="py-1 text-left">Condición</th>
+            <th class="py-1 text-right">N</th>
+            <th class="py-1 text-right">Efecto</th>
+            <th class="py-1 text-right">IC 95%</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-purple-200/10">
+          ${rows.map(r => `
+            <tr>
+              <td class="py-1 pr-2 text-white font-medium">${r.short}</td>
+              <td class="py-1 pr-2 text-right font-mono text-[var(--p-lilac)]">${r.n.toLocaleString()}</td>
+              <td class="py-1 pr-2 text-right font-mono font-bold text-white">${r.d > 0 ? '+' : ''}${r.d.toFixed(2)}</td>
+              <td class="py-1 text-right font-mono text-[var(--p-muted)]">[${r.lo.toFixed(2)}, ${r.hi.toFixed(2)}]</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      `;
+
+      // 24 Mini-donuts (6 cols x 4 rows) matching bottom-right corner of reference image!
+      const metrics24 = [
+        ["Mejora ≥1", 91], ["Retenc. T2", 70], ["Retenc. T3", 67], ["App activa", 57], ["TOT ≥10d", 26], ["Deseo ↓móv", 83],
+        ["Cut móvil", 49], ["PANSS 3D", 75], ["PANSS 2D", 70], ["PANSS Knd", 55], ["Adh. Sanos", 93], ["Adh. Clín", 86],
+        ["TikTok Pre", 80], ["TikTok Post", 49], ["Rest Pre", 90], ["Rest Post", 94], ["Twit Pre", 87], ["Twit Post", 98],
+        ["YouT Pre", 83], ["YouT Post", 83], ["LD TikTok", 98], ["LD Rest", 98], ["ABCD Seg.", 55], ["Pctil +CI", 57]
+      ];
+      const w = 360, h = 196, cols = 6;
+      const cellW = w / cols, cellH = 48, r = 13, circ = 2 * Math.PI * r;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full">`;
+      metrics24.forEach(([lbl, pct], idx) => {
+        const c = idx % cols, row = Math.floor(idx / cols);
+        const cx = c * cellW + cellW / 2, cy = row * cellH + 19;
+        const dash = (pct / 100) * circ;
+        svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#3B1E4F" stroke-width="4.5"/>`;
+        svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#FAF5FF" stroke-width="4.5" stroke-dasharray="${dash} ${circ - dash}" transform="rotate(-90 ${cx} ${cy})"/>`;
+        svg += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="#FAF5FF" font-size="12" font-family="monospace" font-weight="700">${pct}</text>`;
+        svg += `<text x="${cx}" y="${cy + 25}" text-anchor="middle" fill="#C4A7E7" font-size="12">${lbl.slice(0,8)}</text>`;
+      });
+      svg += `</svg>`;
+      document.getElementById("svg-mini-donuts").innerHTML = svg;
+    }
+
+    // 14. RIGHT-HAND SUBJECT LEDGER STRIP
+    function drawLedgerStrip() {
+      const tbody = document.getElementById("ledger-tbody");
+      tbody.innerHTML = STRIP.map(r => {
+        const pos = r.delta.startsWith("+");
+        return `
+          <tr class="hover:bg-purple-200/10">
+            <td class="py-0.5 text-[var(--p-lilac)]">${r.id}</td>
+            <td class="py-0.5 text-[var(--p-muted)]">${r.grp}</td>
+            <td class="py-0.5 text-right text-[var(--p-lilac)]">${r.pre.toFixed(1)}</td>
+            <td class="py-0.5 text-right text-white font-semibold">${r.post.toFixed(1)}</td>
+            <td class="py-0.5 text-right font-bold ${pos ? 'text-white' : 'text-purple-300'}">${r.delta}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // PAQUETE BI (.ZIP) EN BASE64 PARA DESCARGA DIRECTA
+    const BI_ZIP_B64 = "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";
+
+    document.getElementById("btn-dl-zip").addEventListener("click", () => {
+      const binStr = atob(BI_ZIP_B64);
+      const bytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+      const blob = new Blob([bytes], { type: "application/zip" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "paquete_bi_pantallas_cognicion.zip";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    document.querySelectorAll(".dom-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeDomain = btn.dataset.dom;
+        document.querySelectorAll(".dom-btn").forEach(b => {
+          b.className = "dom-btn px-2 py-0.5 rounded text-xs p-pill text-[var(--p-lilac)] hover:bg-purple-200/20 cursor-pointer transition";
+        });
+        btn.className = "dom-btn px-2 py-0.5 rounded text-xs p-pill-active cursor-pointer transition";
+        drawVerticalForest();
+        drawTopLollipop();
+        drawMatrixAndMiniDonuts();
+      });
+    });
+
+    // RENDER INICIAL DEL PÓSTER COMPLETO
+    drawVerticalForest();
+    drawScatterPrePost();
+    drawScatterFMRI();
+    drawRidgelines();
+    drawTopLollipop();
+    drawDonutAdherence();
+    drawBarsBecker();
+    drawCrossoverLines();
+    drawMiniPanss();
+    drawProfileAndDomains();
+    drawBubbleDose();
+    drawBrainAndDumbbell();
+    drawMatrixAndMiniDonuts();
+    drawLedgerStrip();
+  </script>
+</body>
+</html>
