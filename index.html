@@ -3,311 +3,889 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>¿Importa el tiempo de pantalla o el tipo de estímulo?</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <title>Pantallas y Cognición · Tablero Editorial Interactivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --p-canvas: #4B2862;
-      --p-panel: #532D6D;
-      --p-card: #5F367B;
-      --p-deep: #3B1E4F;
-      --p-line: rgba(233, 213, 255, 0.24);
-      --p-ink: #FAF5FF;
-      --p-lilac: #E9D5FF;
-      --p-muted: #D8B4FE;
-      --c-pos: #2DD4BF;
-      --c-neg: #FB923C;
-      --c-ctrl: #C084FC;
+      --bg-main: #4B2862;
+      --bg-deep: #3B1E4F;
+      --bg-panel: #532D6D;
+      --bg-panel-hover: #5E357B;
+      --border: rgba(233, 213, 255, 0.24);
+      --border-strong: rgba(250, 245, 255, 0.55);
+      --ink: #FAF5FF;
+      --ink-muted: #D8C7E8;
+      --teal: #2DD4BF;
+      --coral: #FB923C;
+      --lavender: #C084FC;
+      --slate: #CBD5E1;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background-color: #E9D5FF;
-      color: var(--p-ink);
+      background: var(--bg-main);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
-    .shell {
-      background-color: var(--p-canvas);
-      box-shadow: 0 28px 70px rgba(36, 14, 53, 0.48);
-    }
-    .panel {
-      background-color: var(--p-panel);
-      border: 1px solid var(--p-line);
-      transition: border-color 220ms ease, box-shadow 220ms ease;
-    }
-    .panel:hover {
-      border-color: rgba(233, 213, 255, 0.4);
-    }
-    .card {
-      background-color: var(--p-card);
-      border: 1px solid var(--p-line);
-    }
-    .art-card {
-      background-color: #3B1E4F;
-      border: 1px solid rgba(233, 213, 255, 0.22);
-      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 220ms ease;
-    }
-    .art-card:hover {
-      transform: translateY(-5px) scale(1.02);
-      border-color: rgba(250, 245, 255, 0.85);
-      box-shadow: 0 14px 28px rgba(24, 9, 36, 0.55);
-    }
-    .art-card:hover img {
-      transform: scale(1.08);
-    }
-    .art-card img {
-      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .art-card.active {
-      border-color: #FAF5FF;
-      box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.5), 0 14px 28px rgba(24, 9, 36, 0.6);
-      transform: translateY(-4px);
-    }
-    .pill-btn {
-      background-color: rgba(59, 30, 79, 0.85);
-      border: 1px solid rgba(233, 213, 255, 0.24);
-      color: var(--p-lilac);
-      transition: all 180ms ease;
-    }
-    .pill-btn:hover {
-      border-color: #FAF5FF;
-      color: #FFFFFF;
-    }
-    .pill-btn.active {
-      background-color: #FAF5FF;
-      color: #3B1E4F;
-      border-color: #FAF5FF;
-      font-weight: 700;
-    }
-    .bar-anim {
-      transition: width 650ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, filter 180ms ease;
-    }
-    .bar-hoverable:hover .bar-anim {
-      filter: brightness(1.16);
-    }
-    .hatched-bar {
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(148, 163, 184, 0.55),
-        rgba(148, 163, 184, 0.55) 5px,
-        rgba(250, 245, 255, 0.28) 5px,
-        rgba(250, 245, 255, 0.28) 10px
-      );
-    }
-    /* Floating glassmorphic tooltip */
-    #floating-tooltip {
-      position: fixed;
-      z-index: 9999;
-      pointer-events: none;
-      opacity: 0;
-      transform: translate3d(0, 6px, 0) scale(0.97);
-      transition: opacity 140ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
-      background: rgba(45, 20, 64, 0.96);
+
+    /* Top Folio bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(59, 30, 79, 0.92);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(233, 213, 255, 0.38);
-      box-shadow: 0 18px 40px rgba(15, 5, 26, 0.65);
-      max-width: 310px;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
     }
-    #floating-tooltip.visible {
+    .topbar-brand {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .topbar-brand span {
+      font-weight: 400;
+      color: var(--ink-muted);
+      margin-left: 8px;
+      padding-left: 10px;
+      border-left: 1px solid var(--border);
+    }
+    .topbar-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px 80px;
+    }
+
+    /* Editorial Section Spread */
+    .spread {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .spread-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .spread-grid.reverse {
+      grid-template-columns: 1.35fr 1fr;
+    }
+    .spread-full {
+      display: block;
+    }
+    @media (max-width: 960px) {
+      .spread-grid, .spread-grid.reverse { grid-template-columns: 1fr; gap: 28px; }
+    }
+
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--lavender);
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .sec-title {
+      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+    .hairline {
+      height: 1px;
+      background: var(--border-strong);
+      margin: 18px 0;
+    }
+    .lead {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      max-width: 56ch;
+    }
+    .lead strong { color: var(--ink); }
+
+    /* Dynamic Spotlight Card in Hero */
+    .spotlight-box {
+      margin-top: 22px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border-strong);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .spotlight-img-wrap {
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 2px solid var(--teal);
+      background: #2C153B;
+      transition: border-color 0.25s ease;
+    }
+    .spotlight-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .spotlight-img-wrap.pop img {
+      transform: scale(1.1);
+    }
+    .spotlight-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal);
+      margin-bottom: 2px;
+    }
+    .spotlight-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .spotlight-stat {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* KPI Strip (like Folio's 412 | 64 | $1.84tn | 14.1%) */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border);
+      margin-top: 36px;
+    }
+    @media (max-width: 780px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi-cell {
+      padding: 20px 18px;
+      border-right: 1px solid var(--border);
+      transition: background 0.2s ease;
+    }
+    .kpi-cell:last-child { border-right: none; }
+    .kpi-cell:hover { background: rgba(255, 255, 255, 0.04); }
+    .kpi-num {
+      font-size: clamp(1.9rem, 3vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-lbl {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    /* Folio Segmented Controls */
+    .seg-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-deep);
+      margin-bottom: 18px;
+    }
+    .seg-btn {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .seg-btn:last-child { border-right: none; }
+    .seg-btn:hover { background: rgba(255, 255, 255, 0.08); color: var(--ink); }
+    .seg-btn.active {
+      background: var(--ink);
+      color: var(--bg-deep);
+    }
+
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    /* Chart Panel */
+    .chart-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 22px 24px;
+    }
+    .chart-heading {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .chart-sub {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Figure Caption & Data Table Toggle (Folio signature) */
+    .fig-footer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .fig-id {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      color: var(--lavender);
+      margin-bottom: 4px;
+    }
+    .fig-cap {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .table-toggle {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .table-toggle:hover {
+      background: var(--ink);
+      color: var(--bg-deep);
+    }
+    .data-table-wrap {
+      display: none;
+      margin-top: 12px;
+      overflow-x: auto;
+    }
+    .data-table-wrap.open { display: block; }
+
+    /* Folio Sortable Table */
+    table.folio-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    table.folio-table th {
+      text-align: left;
+      padding: 9px 10px;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    table.folio-table th:hover { color: var(--ink); }
+    table.folio-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+    table.folio-table tbody tr {
+      transition: background 0.15s ease;
+      cursor: pointer;
+    }
+    table.folio-table tbody tr:hover,
+    table.folio-table tbody tr.highlighted {
+      background: rgba(250, 245, 255, 0.1);
+    }
+
+    /* Stimulus Gallery Grid (9 visual cards) */
+    .stimulus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .stimulus-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stim-card {
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+    .stim-card:hover, .stim-card.active {
+      transform: translateY(-2px);
+      border-color: var(--ink);
+      background: var(--bg-panel-hover);
+    }
+    .stim-card.muted { opacity: 0.35; }
+    .stim-thumb {
+      width: 46px;
+      height: 46px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      transition: transform 0.25s ease;
+    }
+    .stim-card:hover .stim-thumb { transform: scale(1.08); }
+    .stim-title { font-size: 0.8rem; font-weight: 700; line-height: 1.2; }
+    .stim-metric {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    /* Forest Plot SVG rows */
+    .forest-row {
+      cursor: pointer;
+      transition: opacity 0.22s ease;
+    }
+    .forest-row.muted { opacity: 0.25; }
+    .forest-row:hover .forest-bg { fill: rgba(250, 245, 255, 0.08); }
+    .forest-dot { transition: r 0.18s ease; }
+    .forest-row:hover .forest-dot { r: 8; }
+
+    /* Waffle 10x10 Grid (Folio Fig 08A inspired) */
+    .waffle-layout {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 640px) {
+      .waffle-layout { grid-template-columns: 1fr; }
+    }
+    .waffle-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 20px);
+      gap: 4px;
+    }
+    .waffle-cell {
+      width: 20px;
+      height: 20px;
+      border: 1px solid rgba(250, 245, 255, 0.25);
+      transition: transform 0.18s ease, opacity 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+    }
+    .waffle-cell:hover { transform: scale(1.22); z-index: 2; }
+    .waffle-cell.completed { background: var(--teal); border-color: var(--teal); }
+    .waffle-cell.installed {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(192, 132, 252, 0.75),
+        rgba(192, 132, 252, 0.75) 3px,
+        transparent 3px,
+        transparent 6px
+      );
+      border-color: var(--lavender);
+    }
+    .waffle-cell.dropped { background: rgba(250, 245, 255, 0.06); }
+    .waffle-cell.dim { opacity: 0.2; }
+
+    .waffle-kpi-big {
+      font-size: clamp(3.2rem, 5vw, 4.6rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      color: var(--teal);
+      transition: color 0.2s ease;
+    }
+    .waffle-kpi-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-top: 10px;
+      max-width: 28ch;
+    }
+
+    /* Animated Dumbbell Rows */
+    .dumbbell-row {
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+    .dumbbell-row:hover .db-bg { fill: rgba(250, 245, 255, 0.08); }
+
+    /* Bar entrance animation */
+    @keyframes growX {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .anim-bar {
+      transform-origin: left center;
+      animation: growX 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Sharp Folio-style Floating Tooltip */
+    #folio-tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      transform: translate3d(0, 6px, 0);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      background: #231130;
+      border: 1px solid var(--ink);
+      box-shadow: 0 14px 32px rgba(15, 6, 24, 0.55);
+      padding: 12px 14px;
+      max-width: 300px;
+      color: var(--ink);
+    }
+    #folio-tooltip.visible {
       opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
+      transform: translate3d(0, 0, 0);
     }
-    @keyframes popSwap {
-      0% { opacity: 0.4; transform: scale(0.92); }
-      100% { opacity: 1; transform: scale(1); }
+    .tt-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
     }
-    .swap-anim {
-      animation: popSwap 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    .tt-img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+    .tt-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .tt-big {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .tt-body {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+      margin-top: 4px;
+    }
+
+    .legend-inline {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 10px; height: 10px; display: inline-block; }
+
+    .note-box {
+      margin-top: 28px;
+      padding: 14px 18px;
+      border-left: 3px solid var(--lavender);
+      background: rgba(59, 30, 79, 0.7);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
     }
   </style>
 </head>
-<body class="p-3 sm:p-6 m-0 antialiased">
+<body>
 
-  <!-- TOOLTIP FLOTANTE GLOBAL -->
-  <div id="floating-tooltip" class="rounded-xl p-3 text-xs text-white"></div>
+  <!-- Top Editorial Bar -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      folio <span>Pantallas y Cognición · Tablero Interactivo</span>
+    </div>
+    <div class="topbar-meta">
+      4 ESTUDIOS · 9 ESTÍMULOS · COMPARACIÓN VISUAL (NO META-ANÁLISIS)
+    </div>
+  </header>
 
-  <div class="shell max-w-5xl mx-auto rounded-2xl overflow-hidden border border-purple-200/30">
+  <main class="container">
 
-    <!-- ENCABEZADO EDITORIAL + VISOR DINÁMICO DE ICONO ACTIVO -->
-    <header class="px-6 py-6 bg-[#3B1E4F] border-b border-purple-200/20 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <div class="space-y-1.5 max-w-2xl">
-          <h1 class="text-xl sm:text-2xl font-bold text-white leading-tight tracking-tight">
-            ¿Importa el tiempo de pantalla o el tipo de estímulo?
-          </h1>
-          <p class="text-xs sm:text-sm text-[var(--p-muted)] leading-relaxed">
-            Comparación visual de tamaños del efecto reportados (estudios independientes) (<span class="font-mono text-white">Cohen's d</span> e IC 95%), adherencia al bloqueo y trayectoria Pre/Post — con aclaración de dominios y significancia.
+    <!-- 01 — OVERVIEW & STIMULUS MATRIX -->
+    <section class="spread" id="sec-01">
+      <div class="spread-grid">
+        <div>
+          <div class="sec-kicker">01 — Resumen y estímulos</div>
+          <h1 class="hero-title">¿Importa el tiempo de pantalla o el tipo de estímulo?</h1>
+          <div class="hairline"></div>
+          <p class="lead">
+            <strong>Comparación visual de tamaños del efecto reportados (estudios independientes)</strong>.
+            Pasa el cursor o haz clic en cualquier estímulo o gráfico para cambiar el icono destacado,
+            inspeccionar intervalos de confianza y filtrar los datos en vivo.
+          </p>
+
+          <!-- Dynamic Icon Spotlight -->
+          <div class="spotlight-box" id="hero-spotlight">
+            <div class="spotlight-img-wrap" id="spot-img-wrap">
+              <img id="spot-img" src="assets/img/mario_2d.jpg" alt="Super Mario 2D" />
+            </div>
+            <div>
+              <div class="spotlight-tag" id="spot-tag">MEJORA (+) · BECKER 2024</div>
+              <div class="spotlight-name" id="spot-name">Super Mario 2D (8 sem)</div>
+              <div class="spotlight-stat" id="spot-stat">d = +0.36 [0.07, 0.66] · n = 40 · Atención CPT</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-heading">Galería interactiva de estímulos (pasa el cursor o filtra)</div>
+          <div class="chart-sub">Cada tarjeta actualiza el icono principal y resalta su estudio correspondiente</div>
+          <div class="seg-bar" id="filter-type-bar">
+            <button class="seg-btn active" data-filter="all">Todos (9)</button>
+            <button class="seg-btn" data-filter="Mejora">Mejora (+)</button>
+            <button class="seg-btn" data-filter="Control/Neutro">Control / Neutro</button>
+            <button class="seg-btn" data-filter="Deterioro">Deterioro (−)</button>
+          </div>
+          <div class="stimulus-grid" id="stimulus-grid"></div>
+          <div class="fig-footer">
+            <div class="fig-id">FIG. 01</div>
+            <div class="fig-cap">Los 9 estímulos analizados entre ensayos experimentales (Cohen's d) y cohorte longitudinal ABCD (β).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="kpi-strip">
+        <div class="kpi-cell">
+          <div class="kpi-num" style="color: var(--teal);">+0.36</div>
+          <div class="kpi-lbl">Mayor mejora experimental (Super Mario 2D · Atención CPT)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num" style="color: var(--coral);">−1.62</div>
+          <div class="kpi-lbl">Mayor deterioro agudo (TikTok 10 min · Memoria prospectiva)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num" style="color: var(--lavender);">25.5%</div>
+          <div class="kpi-lbl">Adherencia real ≥10/14 días al bloqueo móvil (119 de 467)</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-num">9,855</div>
+          <div class="kpi-lbl">Participantes en cohorte longitudinal ABCD a 2 años</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 — FOREST PLOT & SORTABLE TABLE -->
+    <section class="spread" id="sec-02">
+      <div class="spread-grid reverse">
+        <div class="chart-panel">
+          <div class="controls-row">
+            <div>
+              <div class="chart-heading">1. Comparación visual de tamaños del efecto reportados (estudios independientes)</div>
+              <div class="chart-sub">Cohen's d e IC 95% · Sin promedio global ni diamante (no es un meta-análisis)</div>
+            </div>
+            <div class="seg-bar" id="forest-sort-bar">
+              <button class="seg-btn active" data-sort="d_desc">Por efecto (d)</button>
+              <button class="seg-btn" data-sort="n_desc">Por muestra (n)</button>
+              <button class="seg-btn" data-sort="estudio">Por estudio</button>
+            </div>
+          </div>
+
+          <div class="legend-inline">
+            <span class="legend-item"><span class="swatch" style="background:var(--teal)"></span>Mejora (+)</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--lavender)"></span>Control / Neutro</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--coral)"></span>Deterioro (−)</span>
+          </div>
+
+          <svg id="forest-svg" viewBox="0 0 740 310" width="100%" style="display:block; overflow:visible;"></svg>
+
+          <div class="fig-footer">
+            <div class="fig-id">FIG. 02A</div>
+            <div class="fig-cap">Nota: TikTok y YouTube (Chiossi 2023) miden memoria prospectiva; Becker 2024 y Castelo 2025 miden atención.</div>
+            <button class="table-toggle" data-target="tbl-forest">Mostrar tabla de datos ↓</button>
+            <div class="data-table-wrap" id="tbl-forest"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec-kicker">02 — Cruce experimental y tabla ordenable</div>
+          <h2 class="sec-title">El tipo de estímulo separa mejora, control y deterioro.</h2>
+          <div class="hairline"></div>
+          <p class="lead">
+            Haz clic en los encabezados de la tabla para reordenar los estudios o pasa el cursor sobre cualquier fila
+            para resaltar su intervalo en el gráfico de la izquierda y actualizar el icono principal.
+          </p>
+          <div style="margin-top: 18px;" id="sortable-summary-container"></div>
+          <div class="fig-footer">
+            <div class="fig-id">FIG. 02B</div>
+            <div class="fig-cap">Tabla interactiva sincronizada con el Forest Plot (pasa el cursor sobre las filas).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — WAFFLE 10x10 & FUNNEL (CASTELO 2025) -->
+    <section class="spread" id="sec-03">
+      <div class="spread-grid">
+        <div>
+          <div class="sec-kicker">03 — Fricción real del bloqueo móvil</div>
+          <h2 class="sec-title">Bloquear internet móvil mejora la atención, pero 3 de cada 4 abandonan.</h2>
+          <div class="hairline"></div>
+          <p class="lead">
+            En <strong>Castelo et al. (2025)</strong>, 467 personas se inscribieron al reto de 2 semanas sin internet móvil,
+            266 instalaron el bloqueo (57.0%) y solo <strong>119 cumplieron ≥10 de 14 días (25.5%)</strong>.
+            Selecciona una categoría en la matriz 10×10 para aislar cada grupo.
+          </p>
+          <div class="fig-footer" style="border-top:none; margin-top:20px;">
+            <button class="table-toggle" data-target="tbl-waffle">Mostrar tabla de datos ↓</button>
+            <div class="data-table-wrap" id="tbl-waffle"></div>
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <div class="controls-row">
+            <div>
+              <div class="chart-heading">2. Matriz de adherencia 10×10 (Castelo et al., 2025)</div>
+              <div class="chart-sub">Cada cuadro representa 1% de los 467 inscritos al reto</div>
+            </div>
+            <div class="seg-bar" id="waffle-filter-bar">
+              <button class="seg-btn active" data-waffle="all">Todos</button>
+              <button class="seg-btn" data-waffle="completed">≥10 días (25.5%)</button>
+              <button class="seg-btn" data-waffle="installed">Instaló &lt;10d (31.5%)</button>
+              <button class="seg-btn" data-waffle="dropped">No instaló (43.0%)</button>
+            </div>
+          </div>
+
+          <div class="waffle-layout">
+            <div class="waffle-grid" id="waffle-grid"></div>
+            <div>
+              <div class="waffle-kpi-big" id="waffle-kpi">25.5%</div>
+              <div class="waffle-kpi-desc" id="waffle-desc">
+                <strong>119 de 467</strong> inscritos completaron al menos 10 de los 14 días de bloqueo móvil (n analítico total = 313).
+              </div>
+              <div class="legend-inline" style="margin-top:16px;">
+                <span class="legend-item"><span class="swatch" style="background:var(--teal)"></span>≥10 días (26 cuadros)</span>
+                <span class="legend-item"><span class="swatch" style="background:var(--lavender)"></span>Instaló &lt;10d (31)</span>
+                <span class="legend-item"><span class="swatch" style="background:rgba(250,245,255,0.18)"></span>No instaló (43)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="fig-footer">
+            <div class="fig-id">FIG. 03</div>
+            <div class="fig-cap">Fuente: Castelo et al. (2025), PNAS Nexus. Pasa el cursor sobre cualquier cuadro para ver el detalle.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 — ANIMATED REORDERABLE DUMBBELL (BECKER 2024) -->
+    <section class="spread" id="sec-04">
+      <div class="spread-grid reverse">
+        <div class="chart-panel">
+          <div class="controls-row">
+            <div>
+              <div class="chart-heading">3. Trayectoria Pre vs. Post · 8 semanas (Becker et al., 2024)</div>
+              <div class="chart-sub">Puntaje MCCB CPT (mayor = mejor atención) · Reordena o filtra por cohorte</div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <div class="seg-bar" id="db-sort-bar" style="margin-bottom:0;">
+                <button class="seg-btn active" data-dbsort="delta">Por cambio (Δ)</button>
+                <button class="seg-btn" data-dbsort="post">Por Post (Sem 8)</button>
+                <button class="seg-btn" data-dbsort="pre">Por Pre (Sem 0)</button>
+              </div>
+              <div class="seg-bar" id="db-cohort-bar" style="margin-bottom:0;">
+                <button class="seg-btn active" data-cohort="all">Todos</button>
+                <button class="seg-btn" data-cohort="Sanos">Sanos</button>
+                <button class="seg-btn" data-cohort="Clínicos">Clínicos</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend-inline">
+            <span class="legend-item"><span class="swatch" style="border:2px solid var(--ink); border-radius:50%;"></span>Pre (Sem 0)</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--teal); border-radius:50%;"></span>Post (Sem 8) · Mejora</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--coral); border-radius:50%;"></span>Post (Sem 8) · Descenso</span>
+          </div>
+
+          <svg id="dumbbell-svg" viewBox="0 0 700 280" width="100%" style="display:block; overflow:visible;"></svg>
+
+          <div class="fig-footer">
+            <div class="fig-id">FIG. 04</div>
+            <div class="fig-cap">Gráfico dumbbell interactivo con reordenamiento en vivo. Pasa el cursor sobre cada fila para inspeccionar Pre → Post.</div>
+            <button class="table-toggle" data-target="tbl-dumbbell">Mostrar tabla de datos ↓</button>
+            <div class="data-table-wrap" id="tbl-dumbbell"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec-kicker">04 — Videojuegos vs. lectura activa</div>
+          <h2 class="sec-title">Super Mario 2D y 3D superan al control de lectura en Kindle.</h2>
+          <div class="hairline"></div>
+          <p class="lead">
+            En el ensayo de 8 semanas de <strong>Becker et al. (2024)</strong>, los participantes sanos que jugaron
+            <strong>Super Mario 2D</strong> ganaron <strong>+5.1 puntos</strong> en atención sostenida (MCCB CPT),
+            mientras que el grupo control de lectura en Kindle retrocedió ligeramente tanto en sanos (−1.0) como en clínicos (−1.5).
           </p>
         </div>
+      </div>
+    </section>
 
-        <!-- TARJETA DINÁMICA QUE CAMBIA DE ICONO Y MÉTRICA AL PASAR EL CURSOR O SELECCIONAR -->
-        <div id="hero-spotlight" class="bg-[#532D6D] border border-purple-200/30 rounded-xl p-2.5 pr-4 flex items-center gap-3 min-w-[240px]">
-          <img id="spot-img" src="assets/img/mario_2d.jpg" alt="Estímulo activo" class="w-12 h-12 rounded-lg object-cover border border-teal-300/60 shrink-0" />
-          <div class="min-w-0">
-            <div id="spot-tag" class="text-[11px] font-mono uppercase tracking-wider text-teal-300">Estímulo destacado</div>
-            <div id="spot-title" class="text-xs font-bold text-white truncate">Super Mario 2D (8 sem)</div>
-            <div id="spot-metric" class="text-xs font-mono text-[var(--p-lilac)]">d = +0.36 · n = 40</div>
+    <!-- 05 — LONGITUDINAL CONTEXT (SAUCE 2022) -->
+    <section class="spread" id="sec-05" style="border-bottom:none;">
+      <div class="spread-grid">
+        <div>
+          <div class="sec-kicker">05 — Contexto observacional longitudinal</div>
+          <h2 class="sec-title">A 2 años, solo los videojuegos mantienen asociación positiva significativa.</h2>
+          <div class="hairline"></div>
+          <p class="lead">
+            En la cohorte <strong>ABCD (N = 9,855; Sauce et al., 2022)</strong>, los videojuegos muestran un efecto estandarizado
+            de <strong>β = +0.17</strong> en inteligencia tras 2 años. Videos/TV (+0.12) deja de ser significativo al ajustar
+            por educación parental, y redes sociales (−0.07) no es significativo.
+          </p>
+          <div class="note-box">
+            <strong>Nota metodológica:</strong> Este tablero no es un meta-análisis conjunto; cada estudio emplea distinta población,
+            escala e intervalo temporal. Los datos observacionales (ABCD) contextualizan pero no sustituyen los ensayos experimentales.
+          </div>
+        </div>
+
+        <div class="chart-panel">
+          <div class="chart-heading">4. Efecto estandarizado (β) a 2 años en inteligencia (Cohorte ABCD)</div>
+          <div class="chart-sub">Pasa el cursor sobre cada barra para ver significancia estadística y detalles</div>
+
+          <svg id="abcd-svg" viewBox="0 0 640 210" width="100%" style="display:block; overflow:visible;"></svg>
+
+          <div class="fig-footer">
+            <div class="fig-id">FIG. 05</div>
+            <div class="fig-cap">*Videos/TV (trama diagonal) deja de ser significativo al controlar por educación parental.</div>
+            <button class="table-toggle" data-target="tbl-abcd">Mostrar tabla de datos ↓</button>
+            <div class="data-table-wrap" id="tbl-abcd"></div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- GALERÍA VISUAL INTERACTIVA (CLIC PARA FILTRAR / HOVER PARA CAMBIAR ICONO Y VER DETALLE) -->
-      <div class="space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="font-mono uppercase tracking-wider text-[var(--p-muted)] mr-1">Filtrar:</span>
-            <button data-type="ALL" class="type-btn pill-btn active px-2.5 py-1 rounded-full cursor-pointer">Todos (6)</button>
-            <button data-type="Mejora" class="type-btn pill-btn px-2.5 py-1 rounded-full cursor-pointer">Mejora (+)</button>
-            <button data-type="Control/Neutro" class="type-btn pill-btn px-2.5 py-1 rounded-full cursor-pointer">Control / Neutro</button>
-            <button data-type="Deterioro" class="type-btn pill-btn px-2.5 py-1 rounded-full cursor-pointer">Deterioro (−)</button>
-          </div>
-          <button id="btn-reset-stim" class="hidden text-xs font-semibold text-teal-300 underline cursor-pointer">Quitar selección</button>
-        </div>
-        <div id="stimulus-gallery" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+  </main>
+
+  <!-- Floating Folio Tooltip -->
+  <div id="folio-tooltip" role="tooltip" aria-hidden="true">
+    <div class="tt-head">
+      <img id="tt-img" class="tt-img" src="" alt="" style="display:none;" />
+      <div>
+        <div class="tt-kicker" id="tt-kicker"></div>
+        <div class="tt-big" id="tt-big"></div>
       </div>
-    </header>
-
-    <main class="p-5 sm:p-6 space-y-5">
-
-      <!-- =============================================================== -->
-      <!-- 1. FOREST PLOT INTERACTIVO (ANCHO COMPLETO + TOOLTIPS)          -->
-      <!-- =============================================================== -->
-      <section class="panel rounded-xl p-5 space-y-3">
-        <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-purple-200/15">
-          <h2 class="text-sm sm:text-base font-bold text-white">
-            1. Cruce principal por tipo de estímulo <span class="font-normal text-[var(--p-muted)]">(nota: TikTok mide memoria prospectiva; el resto mide atención)</span>
-          </h2>
-          <div class="flex flex-wrap gap-3 text-xs text-[var(--p-ink)]">
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#2DD4BF"></span>Mejora (+)</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#C084FC"></span>Control / Neutro</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#FB923C"></span>Deterioro (−)</span>
-          </div>
-        </div>
-
-        <div id="chart-forest" class="w-full overflow-x-auto"></div>
-
-        <div id="forest-inspector" class="card rounded-lg px-4 py-3 text-xs text-[var(--p-lilac)] leading-relaxed flex items-center gap-3">
-          <span>Pasa el cursor sobre cualquier barra, punto o ilustración para ver información detallada en tiempo real.</span>
-        </div>
-      </section>
-
-      <!-- =============================================================== -->
-      <!-- 2. EMBUDO DE ADHERENCIA + 3. DUMBBELL PRE VS POST               -->
-      <!-- =============================================================== -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-
-        <!-- 2. EMBUDO DE ADHERENCIA (CASTELO ET AL., 2025) -->
-        <section class="lg:col-span-5 panel rounded-xl p-5 flex flex-col justify-between space-y-4">
-          <div class="flex items-center justify-between gap-3 pb-2 border-b border-purple-200/15">
-            <div class="space-y-1">
-              <h2 class="text-sm sm:text-base font-bold text-white">2. Fricción real del bloqueo móvil (Castelo et al., 2025)</h2>
-              <p class="text-xs text-[var(--p-muted)]">% respecto a inscritos (n analítico total = 313)</p>
-            </div>
-            <img src="assets/img/movil_bloqueo.jpg" alt="Bloqueo móvil" class="w-12 h-12 rounded-lg object-cover border border-teal-300/40 shrink-0" />
-          </div>
-
-          <div id="funnel-bars" class="space-y-4 py-1"></div>
-
-          <div class="card rounded-lg p-3 text-xs text-[var(--p-lilac)] leading-relaxed">
-            Solo <strong>25.5%</strong> sostuvo el bloqueo estricto ≥10 días, pero el <strong>91%</strong> mejoró en al menos un indicador y redujo su pantalla de <span class="font-mono text-white">314 → 161 min/día</span>.
-          </div>
-        </section>
-
-        <!-- 3. DUMBBELL PRE VS POST (BECKER ET AL., 2024) CON SELECTOR DE COHORTE -->
-        <section class="lg:col-span-7 panel rounded-xl p-5 flex flex-col justify-between space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-purple-200/15">
-            <div class="space-y-1">
-              <h2 class="text-sm sm:text-base font-bold text-white">3. Videojuegos vs. Lectura · 8 semanas (Becker et al., 2024)</h2>
-              <p class="text-xs text-[var(--p-muted)]">Puntaje MCCB CPT (mayor = mejor atención) · Pre (Sem 0) vs. Post (Sem 8)</p>
-            </div>
-            <div class="flex items-center gap-1 text-xs">
-              <button data-cohort="ALL" class="cohort-btn pill-btn active px-2 py-0.5 rounded-md cursor-pointer">Todos</button>
-              <button data-cohort="Sanos" class="cohort-btn pill-btn px-2 py-0.5 rounded-md cursor-pointer">Sanos</button>
-              <button data-cohort="Clínicos" class="cohort-btn pill-btn px-2 py-0.5 rounded-md cursor-pointer">Clínicos</button>
-            </div>
-          </div>
-
-          <div id="chart-dumbbell" class="w-full overflow-x-auto"></div>
-        </section>
-
-      </div>
-
-      <!-- =============================================================== -->
-      <!-- 4. CONTEXTO OBSERVACIONAL LONGITUDINAL (CON TOOLTIPS E ICONOS)  -->
-      <!-- =============================================================== -->
-      <section class="panel rounded-xl p-5 space-y-4">
-        <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-purple-200/15">
-          <h2 class="text-sm sm:text-base font-bold text-white">
-            4. Contexto observacional longitudinal <span class="font-normal text-[var(--p-muted)]">(no sustituye el cruce experimental)</span>
-          </h2>
-          <span class="text-xs font-mono text-[var(--p-muted)]">Cohorte ABCD · N = 9,855 · Sauce et al. (2022)</span>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-          <div id="abcd-bars" class="lg:col-span-8 space-y-3 text-xs"></div>
-
-          <div class="lg:col-span-4 card rounded-lg p-4 text-xs space-y-1.5">
-            <div class="font-mono uppercase text-[11px] text-[var(--p-muted)]">Efecto a 2 años en inteligencia</div>
-            <div class="text-sm font-bold text-white">+2.55 pts CI (Percentil 50° → 57°)</div>
-            <p class="text-[var(--p-lilac)]/90 leading-relaxed">
-              Estudio observacional controlado por genética y nivel socioeconómico. *Videos/TV deja de ser significativo al ajustar por educación parental.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- PIE METODOLÓGICO -->
-      <footer class="text-xs text-[var(--p-muted)] px-1 leading-relaxed">
-        <strong>Nota metodológica:</strong> No es un meta-análisis conjunto; cada estudio usa distinta población, escala e intervalo. *Videos/TV deja de ser significativo al ajustar por educación parental.
-      </footer>
-
-    </main>
+    </div>
+    <div class="tt-body" id="tt-body"></div>
   </div>
 
   <script>
-    const COLOR_POS = "#2DD4BF";
-    const COLOR_NEG = "#FB923C";
-    const COLOR_CTRL = "#C084FC";
-    const COLOR_MAP = { "Mejora": COLOR_POS, "Control/Neutro": COLOR_CTRL, "Deterioro": COLOR_NEG };
-
+    // === DATASETS (Exact verified numbers) ===
     const FOREST_DATA = [
-      { id: "mario2d", short: "Super Mario 2D", label: "Super Mario 2D (8 sem)", sub: "Becker 2024 · Atención CPT", d: 0.36, lo: 0.07, hi: 0.66, n: 40, p: "0.008", tipo: "Mejora", img: "assets/img/mario_2d.jpg", detail: "New Super Mario Bros (30 min/día, 8 sem) superó al control activo de lectura en atención sostenida y conectividad hipocampo-prefrontal." },
-      { id: "mario3d", short: "Super Mario 3D", label: "Super Mario 3D (8 sem)", sub: "Becker 2024 · Atención CPT", d: 0.25, lo: 0.01, hi: 0.50, n: 43, p: "0.047", tipo: "Mejora", img: "assets/img/mario_3d.jpg", detail: "Super Mario 64 3D (30 min/día, 8 sem) mejoró la atención sostenida frente a Kindle y mostró la mayor reducción clínica en pacientes." },
-      { id: "movil", short: "Bloqueo Móvil", label: "Bloqueo internet móvil (2 sem)", sub: "Castelo 2025 · Atención sostenida", d: 0.23, lo: 0.12, hi: 0.34, n: 313, p: "< 0.001", tipo: "Mejora", img: "assets/img/movil_bloqueo.jpg", detail: "Bloquear internet móvil 14 días mejoró la atención sostenida (gradCPT) en una magnitud equivalente a revertir ~10 años de declive por edad." },
-      { id: "youtube", short: "YouTube 10m", label: "YouTube 10 min (video largo)", sub: "Chiossi 2023 · Memoria prospectiva", d: 0.00, lo: -0.51, hi: 0.51, n: 15, p: "0.648", tipo: "Control/Neutro", img: "assets/img/youtube.jpg", detail: "Ver un solo video de 10 min sin cambiar de contexto mantuvo intacta la precisión en memoria prospectiva (82.9% Pre → 82.9% Post)." },
-      { id: "kindle", short: "Lectura Kindle", label: "Lectura Kindle (control activo)", sub: "Becker 2024 · Atención CPT", d: -0.11, lo: -0.41, hi: 0.19, n: 44, p: "0.480", tipo: "Control/Neutro", img: "assets/img/kindle.jpg", detail: "Leer 13 libros en Kindle (30 min/día, 8 sem) sirvió como control activo; no generó ganancia en atención CPT (no evalúa comprensión lectora)." },
-      { id: "tiktok", short: "TikTok 10m", label: "TikTok 10 min (scroll corto)", sub: "Chiossi 2023 · Memoria prospectiva", d: -1.62, lo: -2.35, hi: -0.89, n: 15, p: "< 0.001", tipo: "Deterioro", img: "assets/img/tiktok.jpg", detail: "10 min de scroll corto en TikTok desplomaron la memoria prospectiva de 80.1% a 48.7% por cambio rápido de contexto (muestra n = 15)." }
-    ];
-
-    const FUNNEL_DATA = [
-      { step: "Inscritos al reto", n: 467, pct: 100.0, col: "#C084FC", tip: "467 adultos (iPhone, edad media 32 años) aceptaron bloquear el internet móvil por 14 días." },
-      { step: "Instalaron bloqueo", n: 266, pct: 57.0, col: "#A855F7", tip: "Solo el 57% llegó a instalar y activar la app Freedom; el 43% abandonó antes de activar el bloqueo." },
-      { step: "≥10 días de 14", n: 119, pct: 25.5, col: "#2DD4BF", tip: "Únicamente 119 (25.5%) sostuvieron el bloqueo estricto ≥10 días. En ellos el efecto en atención subió a d = +0.26 y salud mental a +0.68." }
-    ];
-
-    const DUMBBELL_ROWS = [
-      { cohort: "Sanos", lbl: "Sanos · Mario 2D", pre: 47.4, post: 52.5, delta: "+5.1", col: COLOR_POS, img: "assets/img/mario_2d.jpg", tip: "Adultos sanos (n=20): mayor salto de todo el ensayo (+5.1 pts en CPT tras 8 semanas jugando Mario 2D)." },
-      { cohort: "Sanos", lbl: "Sanos · Mario 3D", pre: 50.8, post: 51.9, delta: "+1.1", col: COLOR_POS, img: "assets/img/mario_3d.jpg", tip: "Adultos sanos (n=23): mejora moderada (+1.1 pts) partiendo de la línea base más alta." },
-      { cohort: "Sanos", lbl: "Sanos · Kindle (Ctrl)", pre: 49.8, post: 48.8, delta: "-1.0", col: COLOR_CTRL, img: "assets/img/kindle.jpg", tip: "Adultos sanos control activo (n=26): leve descenso de −1.0 pt en atención sostenida CPT." },
-      { cohort: "Clínicos", lbl: "Clínicos · Mario 3D", pre: 41.7, post: 44.0, delta: "+2.3", col: COLOR_POS, img: "assets/img/mario_3d.jpg", tip: "Pacientes con esquizofrenia (n=20): mejora clínica y atencional (+2.3 pts CPT) ligada a conectividad HC–PFC." },
-      { cohort: "Clínicos", lbl: "Clínicos · Mario 2D", pre: 44.1, post: 44.0, delta: "-0.1", col: COLOR_CTRL, img: "assets/img/mario_2d.jpg", tip: "Pacientes con esquizofrenia (n=20): puntaje CPT estable (−0.1), pero con reducción significativa de síntomas PANSS." },
-      { cohort: "Clínicos", lbl: "Clínicos · Kindle (Ctrl)", pre: 38.7, post: 37.2, delta: "-1.5", col: COLOR_NEG, img: "assets/img/kindle.jpg", tip: "Pacientes control activo (n=18): descenso de −1.5 pts en atención sostenida durante las 8 semanas." }
+      { id: "mario2d", label: "Super Mario 2D (8 sem)", estudio: "Becker 2024", dominio: "Atención CPT", d: 0.36, low: 0.07, high: 0.66, n: 40, tipo: "Mejora", img: "assets/img/mario_2d.jpg", note: "Mejora estadísticamente significativa en atención sostenida tras 8 semanas." },
+      { id: "mario3d", label: "Super Mario 3D (8 sem)", estudio: "Becker 2024", dominio: "Atención CPT", d: 0.25, low: 0.01, high: 0.50, n: 43, tipo: "Mejora", img: "assets/img/mario_3d.jpg", note: "Mejora moderada en atención CPT en cohortes sana y clínica." },
+      { id: "movil", label: "Bloqueo internet móvil (2 sem)", estudio: "Castelo 2025", dominio: "Atención sostenida", d: 0.23, low: 0.12, high: 0.34, n: 313, tipo: "Mejora", img: "assets/img/movil_bloqueo.jpg", note: "Mejora sostenida al bloquear datos móviles durante 2 semanas (n analítico = 313)." },
+      { id: "youtube", label: "YouTube 10 min (video largo)", estudio: "Chiossi 2023", dominio: "Memoria prospectiva", d: 0.00, low: -0.51, high: 0.51, n: 15, tipo: "Control/Neutro", img: "assets/img/youtube.jpg", note: "Sin deterioro en memoria prospectiva tras 10 min de video continuo." },
+      { id: "kindle", label: "Lectura Kindle (control activo)", estudio: "Becker 2024", dominio: "Atención CPT", d: -0.11, low: -0.41, high: 0.19, n: 44, tipo: "Control/Neutro", img: "assets/img/kindle.jpg", note: "Grupo control activo sin cambio significativo en atención CPT." },
+      { id: "tiktok", label: "TikTok 10 min (scroll corto)", estudio: "Chiossi 2023", dominio: "Memoria prospectiva", d: -1.62, low: -2.35, high: -0.89, n: 15, tipo: "Deterioro", img: "assets/img/tiktok.jpg", note: "Fuerte deterioro agudo en memoria prospectiva tras 10 min de scroll rápido." }
     ];
 
     const ABCD_DATA = [
-      { label: "Videojuegos", beta: 0.17, pctW: 78, pos: true, hatched: false, col: "#2DD4BF", img: "assets/img/videojuegos.jpg", tip: "β = +0.17 (p < 0.001): +2.55 puntos de CI tras 2 años (percentil 50° → 57°), controlando por genética y SES." },
-      { label: "Videos / TV (n.s.*)", beta: 0.12, pctW: 55, pos: true, hatched: true, col: "#94A3B8", img: "assets/img/videos_tv.jpg", tip: "β = +0.12: deja de ser estadísticamente significativo al ajustar por educación parental." },
-      { label: "Redes sociales (n.s.)", beta: -0.07, pctW: 52, pos: false, hatched: false, col: "#C084FC", img: "assets/img/redes_sociales.jpg", tip: "β = −0.07 (p = 0.12): sin efecto estadísticamente significativo sobre el cambio en inteligencia a 2 años." }
+      { id: "videojuegos", label: "Videojuegos", estudio: "Sauce 2022 (ABCD)", dominio: "Inteligencia (2 años)", beta: 0.17, sig: "Significativo", tipo: "Mejora", n: 9855, img: "assets/img/videojuegos.jpg", note: "Asociación positiva significativa (+0.17 DE) tras controlar por nivel socioeconómico y genética." },
+      { id: "videos_tv", label: "Videos / TV (n.s.*)", estudio: "Sauce 2022 (ABCD)", dominio: "Inteligencia (2 años)", beta: 0.12, sig: "No sig. tras ajuste*", tipo: "Control/Neutro", n: 9855, img: "assets/img/videos_tv.jpg", note: "*Deja de ser estadísticamente significativo al ajustar por educación parental." },
+      { id: "redes", label: "Redes sociales (n.s.)", estudio: "Sauce 2022 (ABCD)", dominio: "Inteligencia (2 años)", beta: -0.07, sig: "No significativo", tipo: "Control/Neutro", n: 9855, img: "assets/img/redes_sociales.jpg", note: "Sin efecto estadísticamente significativo a 2 años en la cohorte ABCD." }
     ];
 
-    let selectedId = null;
-    let activeType = "ALL";
-    let activeCohort = "ALL";
+    const DUMBBELL_DATA = [
+      { id: "s_m2d", label: "Sanos · Mario 2D", cohorte: "Sanos", pre: 47.4, post: 52.5, delta: 5.1, tipo: "Mejora", img: "assets/img/mario_2d.jpg" },
+      { id: "s_m3d", label: "Sanos · Mario 3D", cohorte: "Sanos", pre: 50.8, post: 51.9, delta: 1.1, tipo: "Mejora", img: "assets/img/mario_3d.jpg" },
+      { id: "s_kdl", label: "Sanos · Kindle (Ctrl)", cohorte: "Sanos", pre: 49.8, post: 48.8, delta: -1.0, tipo: "Control/Neutro", img: "assets/img/kindle.jpg" },
+      { id: "c_m3d", label: "Clínicos · Mario 3D", cohorte: "Clínicos", pre: 41.7, post: 44.0, delta: 2.3, tipo: "Mejora", img: "assets/img/mario_3d.jpg" },
+      { id: "c_m2d", label: "Clínicos · Mario 2D", cohorte: "Clínicos", pre: 44.1, post: 44.0, delta: -0.1, tipo: "Control/Neutro", img: "assets/img/mario_2d.jpg" },
+      { id: "c_kdl", label: "Clínicos · Kindle (Ctrl)", cohorte: "Clínicos", pre: 38.7, post: 37.2, delta: -1.5, tipo: "Deterioro", img: "assets/img/kindle.jpg" }
+    ];
 
-    // === TOOLTIP FLOTANTE ===
-    const tooltip = document.getElementById("floating-tooltip");
-    function showTooltip(e, html) {
-      tooltip.innerHTML = html;
+    const ALL_STIMULI = [
+      ...FOREST_DATA.map(r => ({ ...r, metricText: `d = ${r.d >= 0 ? '+' : ''}${r.d.toFixed(2)}`, fullStat: `d = ${r.d >= 0 ? '+' : ''}${r.d.toFixed(2)} [${r.low.toFixed(2)}, ${r.high.toFixed(2)}] · n = ${r.n} · ${r.dominio}` })),
+      ...ABCD_DATA.map(r => ({ ...r, metricText: `β = ${r.beta >= 0 ? '+' : ''}${r.beta.toFixed(2)}`, fullStat: `β = ${r.beta >= 0 ? '+' : ''}${r.beta.toFixed(2)} (${r.sig}) · N = 9,855 · ${r.dominio}` }))
+    ];
+
+    const COLOR_MAP = {
+      "Mejora": "#2DD4BF",
+      "Control/Neutro": "#C084FC",
+      "Deterioro": "#FB923C"
+    };
+
+    // === STATE ===
+    let activeFilter = "all";
+    let forestSort = "d_desc";
+    let tableSort = { key: "d", asc: false };
+    let waffleFilter = "all";
+    let dbSort = "delta";
+    let dbCohort = "all";
+
+    // === TOOLTIP ENGINE ===
+    const tooltip = document.getElementById("folio-tooltip");
+    const ttImg = document.getElementById("tt-img");
+    const ttKicker = document.getElementById("tt-kicker");
+    const ttBig = document.getElementById("tt-big");
+    const ttBody = document.getElementById("tt-body");
+
+    function showTooltip(e, { img, kicker, big, body, color }) {
+      if (img) {
+        ttImg.src = img;
+        ttImg.style.display = "block";
+        ttImg.style.borderColor = color || "#FAF5FF";
+      } else {
+        ttImg.style.display = "none";
+      }
+      ttKicker.textContent = kicker;
+      ttBig.textContent = big;
+      ttBig.style.color = color || "#FAF5FF";
+      ttBody.textContent = body;
       tooltip.classList.add("visible");
+      tooltip.setAttribute("aria-hidden", "false");
       moveTooltip(e);
     }
+
     function moveTooltip(e) {
       const pad = 16;
       const rect = tooltip.getBoundingClientRect();
@@ -315,347 +893,447 @@
       let y = e.clientY + pad;
       if (x + rect.width > window.innerWidth - 12) x = e.clientX - rect.width - pad;
       if (y + rect.height > window.innerHeight - 12) y = e.clientY - rect.height - pad;
-      tooltip.style.left = x + "px";
-      tooltip.style.top = y + "px";
+      tooltip.style.left = `${x}px`;
+      tooltip.style.top = `${y}px`;
     }
+
     function hideTooltip() {
       tooltip.classList.remove("visible");
+      tooltip.setAttribute("aria-hidden", "true");
     }
 
-    // === CAMBIO DINÁMICO DE ICONO EN EL HEADER SPOTLIGHT ===
+    // === DYNAMIC HERO SPOTLIGHT ===
     function updateSpotlight(item) {
-      const spot = document.getElementById("hero-spotlight");
+      const col = COLOR_MAP[item.tipo] || "#2DD4BF";
+      const wrap = document.getElementById("spot-img-wrap");
       const img = document.getElementById("spot-img");
-      const tag = document.getElementById("spot-tag");
-      const title = document.getElementById("spot-title");
-      const metric = document.getElementById("spot-metric");
-      const col = COLOR_MAP[item.tipo] || COLOR_POS;
-      const sgn = item.d > 0 ? "+" : "";
-
       img.src = item.img;
-      img.style.borderColor = col;
-      tag.textContent = item.tipo;
-      tag.style.color = col;
-      title.textContent = item.label;
-      metric.textContent = `d = ${sgn}${item.d.toFixed(2)} · n = ${item.n} · p = ${item.p}`;
-
-      spot.classList.remove("swap-anim");
-      void spot.offsetWidth;
-      spot.classList.add("swap-anim");
+      img.alt = item.label;
+      wrap.style.borderColor = col;
+      wrap.classList.remove("pop");
+      void wrap.offsetWidth;
+      wrap.classList.add("pop");
+      document.getElementById("spot-tag").textContent = `${item.tipo.toUpperCase()} · ${item.estudio.toUpperCase()}`;
+      document.getElementById("spot-tag").style.color = col;
+      document.getElementById("spot-name").textContent = item.label;
+      document.getElementById("spot-stat").textContent = item.fullStat || item.note;
     }
 
-    // === GALERÍA SUPERIOR ===
+    // === 1. RENDER STIMULUS GALLERY ===
     function renderGallery() {
-      const wrap = document.getElementById("stimulus-gallery");
-      const filtered = FOREST_DATA.filter(r => activeType === "ALL" || r.tipo === activeType);
-
-      wrap.innerHTML = filtered.map(r => {
-        const col = COLOR_MAP[r.tipo];
-        const sgn = r.d > 0 ? "+" : "";
-        const isActive = selectedId === r.id;
-        return `
-          <button data-id="${r.id}" class="art-card ${isActive ? 'active' : ''} rounded-xl overflow-hidden text-left cursor-pointer flex flex-col">
-            <div class="relative aspect-square w-full overflow-hidden bg-[#3B1E4F]">
-              <img src="${r.img}" alt="${r.short}" class="w-full h-full object-cover" />
-              <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded text-[11px] font-mono font-bold bg-[#3B1E4F]/90 border border-purple-200/30" style="color:${col}">
-                ${sgn}${r.d.toFixed(2)}
-              </span>
-            </div>
-            <div class="px-2.5 py-2 space-y-0.5">
-              <div class="text-xs font-bold text-white truncate">${r.short}</div>
-              <div class="text-[11px] text-[var(--p-muted)] truncate">n = ${r.n}</div>
-            </div>
-          </button>
+      const grid = document.getElementById("stimulus-grid");
+      grid.innerHTML = "";
+      ALL_STIMULI.forEach(item => {
+        const col = COLOR_MAP[item.tipo];
+        const muted = activeFilter !== "all" && item.tipo !== activeFilter;
+        const card = document.createElement("div");
+        card.className = `stim-card ${muted ? "muted" : ""}`;
+        card.dataset.id = item.id;
+        card.innerHTML = `
+          <img class="stim-thumb" src="${item.img}" alt="${item.label}" />
+          <div>
+            <div class="stim-title">${item.label}</div>
+            <div class="stim-metric" style="color:${col}">${item.metricText}</div>
+          </div>
         `;
-      }).join("");
-
-      document.getElementById("btn-reset-stim").classList.toggle("hidden", !selectedId && activeType === "ALL");
-
-      wrap.querySelectorAll("button").forEach(btn => {
-        const item = FOREST_DATA.find(x => x.id === btn.dataset.id);
-        btn.addEventListener("mouseenter", e => {
+        card.addEventListener("mouseenter", e => {
           updateSpotlight(item);
-          showTooltip(e, `
-            <div class="flex items-start gap-2.5">
-              <img src="${item.img}" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-purple-200/30"/>
-              <div class="space-y-1">
-                <div class="font-bold text-white">${item.label}</div>
-                <div class="font-mono text-[11px]" style="color:${COLOR_MAP[item.tipo]}">d = ${item.d > 0 ? '+' : ''}${item.d.toFixed(2)} [${item.lo.toFixed(2)}, ${item.hi.toFixed(2)}] · p = ${item.p}</div>
-                <div class="text-[var(--p-lilac)] leading-snug">${item.detail}</div>
-              </div>
-            </div>
-          `);
+          highlightStudy(item.id);
+          showTooltip(e, {
+            img: item.img,
+            kicker: `${item.estudio} · ${item.dominio}`,
+            big: item.metricText,
+            body: item.note,
+            color: col
+          });
         });
-        btn.addEventListener("mousemove", moveTooltip);
-        btn.addEventListener("mouseleave", hideTooltip);
-        btn.addEventListener("click", () => {
-          selectedId = selectedId === item.id ? null : item.id;
-          updateSpotlight(item);
-          renderGallery();
-          renderForest();
-          updateInspector();
+        card.addEventListener("mousemove", moveTooltip);
+        card.addEventListener("mouseleave", () => {
+          clearHighlight();
+          hideTooltip();
         });
+        card.addEventListener("click", () => updateSpotlight(item));
+        grid.appendChild(card);
       });
     }
 
-    function updateInspector() {
-      const box = document.getElementById("forest-inspector");
-      if (!selectedId) {
-        box.innerHTML = `<span>Pasa el cursor sobre cualquier barra, punto o ilustración para ver información detallada en tiempo real.</span>`;
-        return;
-      }
-      const r = FOREST_DATA.find(x => x.id === selectedId);
-      const sgn = r.d > 0 ? "+" : "";
-      box.innerHTML = `
-        <img src="${r.img}" alt="${r.short}" class="w-11 h-11 rounded-lg object-cover border border-purple-200/40 shrink-0 swap-anim" />
-        <div>
-          <strong class="text-white">${r.label} (d = ${sgn}${r.d.toFixed(2)}, n = ${r.n}, p = ${r.p}):</strong> ${r.detail}
-        </div>
-      `;
-    }
-
-    // === 1. FOREST PLOT INTERACTIVO ===
+    // === 2. RENDER FOREST PLOT (NO POOLED DIAMOND) ===
     function renderForest() {
-      const rows = FOREST_DATA.filter(r => activeType === "ALL" || r.tipo === activeType);
-      const w = 880, rowH = 52, topP = 28, botP = 30, leftW = 316, rightW = 165;
-      const plotW = w - leftW - rightW;
-      const h = topP + rows.length * rowH + botP;
-      const minV = -2.6, maxV = 1.1;
-      const xS = v => leftW + ((v - minV) / (maxV - minV)) * plotW;
-      const x0 = xS(0);
+      const svg = document.getElementById("forest-svg");
+      let rows = [...FOREST_DATA];
+      if (forestSort === "d_desc") rows.sort((a, b) => b.d - a.d);
+      else if (forestSort === "n_desc") rows.sort((a, b) => b.n - a.n);
+      else rows.sort((a, b) => a.estudio.localeCompare(b.estudio));
 
-      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full min-w-[660px]">`;
-      svg += `<defs>${rows.map((r, i) => `<clipPath id="clip-${i}"><rect x="4" y="${topP + i * rowH + 8}" width="36" height="36" rx="7"/></clipPath>`).join("")}</defs>`;
-      svg += `<rect x="${leftW}" y="${topP-6}" width="${x0-leftW}" height="${rows.length*rowH+8}" fill="#3B1E4F" fill-opacity="0.52" rx="4"/>`;
-      svg += `<rect x="${x0}" y="${topP-6}" width="${leftW+plotW-x0}" height="${rows.length*rowH+8}" fill="#2DD4BF" fill-opacity="0.06" rx="4"/>`;
+      const leftM = 215, rightM = 130, topM = 22, rowH = 42;
+      const plotW = 740 - leftM - rightM;
+      const minX = -2.5, maxX = 1.0;
+      const xScale = v => leftM + ((v - minX) / (maxX - minX)) * plotW;
+      const zeroX = xScale(0);
 
-      svg += `<text x="${x0-10}" y="16" text-anchor="end" fill="#FB923C" font-size="12" font-weight="600">← Deterioro (−)</text>`;
-      svg += `<text x="${x0+10}" y="16" text-anchor="start" fill="#2DD4BF" font-size="12" font-weight="600">Mejora (+) →</text>`;
-      svg += `<text x="${w-4}" y="16" text-anchor="end" fill="#D8B4FE" font-size="12" font-weight="600">d [IC 95%] · n</text>`;
+      let html = `
+        <rect x="${leftM}" y="${topM - 8}" width="${zeroX - leftM}" height="${rows.length * rowH + 8}" fill="rgba(251,146,60,0.06)" />
+        <rect x="${zeroX}" y="${topM - 8}" width="${xScale(maxX) - zeroX}" height="${rows.length * rowH + 8}" fill="rgba(45,212,191,0.06)" />
+      `;
 
-      [-2.5, -2.0, -1.5, -1.0, -0.5, 0, 0.5, 1.0].forEach(t => {
-        const tx = xS(t);
-        svg += `<line x1="${tx}" y1="${topP-6}" x2="${tx}" y2="${h-botP+2}" stroke="#E9D5FF" stroke-opacity="${t===0?0.7:0.16}" stroke-width="${t===0?1.6:1}" ${t===0?'':'stroke-dasharray="3,3"'}/>`;
-        svg += `<text x="${tx}" y="${h-8}" text-anchor="middle" fill="#D8B4FE" font-size="12" font-family="monospace">${t>0?'+'+t.toFixed(1):t.toFixed(1)}</text>`;
+      [-2.5, -2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0].forEach(t => {
+        const x = xScale(t);
+        const isZero = t === 0;
+        html += `
+          <line x1="${x}" y1="${topM - 8}" x2="${x}" y2="${topM + rows.length * rowH}" stroke="${isZero ? '#FAF5FF' : 'rgba(233,213,255,0.2)'}" stroke-width="${isZero ? 1.5 : 1}" stroke-dasharray="${isZero ? '' : '3 3'}" />
+          <text x="${x}" y="${topM + rows.length * rowH + 18}" text-anchor="middle" fill="#D8C7E8" font-size="11" font-family="JetBrains Mono">${t.toFixed(1)}</text>
+        `;
       });
 
       rows.forEach((r, i) => {
-        const cy = topP + i * rowH + rowH / 2;
-        const cx = xS(r.d), xLo = xS(r.lo), xHi = xS(r.hi);
+        const y = topM + i * rowH + rowH / 2;
         const col = COLOR_MAP[r.tipo];
-        const dim = selectedId && selectedId !== r.id ? 0.25 : 1.0;
-
-        svg += `<g class="forest-row cursor-pointer" data-id="${r.id}" style="transition: opacity 200ms ease" opacity="${dim}">`;
-        svg += `<rect x="0" y="${topP + i * rowH}" width="${w}" height="${rowH}" fill="#FAF5FF" fill-opacity="${selectedId === r.id ? 0.09 : 0}" rx="8"/>`;
-        svg += `<image href="${r.img}" x="4" y="${topP + i * rowH + 8}" width="36" height="36" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-${i})"/>`;
-        svg += `<rect x="4" y="${topP + i * rowH + 8}" width="36" height="36" rx="7" fill="none" stroke="${col}" stroke-opacity="0.7" stroke-width="1.3"/>`;
-        svg += `<text x="48" y="${cy-3}" fill="#FAF5FF" font-size="12" font-weight="700">${r.label}</text>`;
-        svg += `<text x="48" y="${cy+12}" fill="#D8B4FE" font-size="12">${r.sub}</text>`;
-
-        svg += `<line x1="${xLo}" y1="${cy}" x2="${xHi}" y2="${cy}" stroke="${col}" stroke-width="2.6"/>`;
-        svg += `<line x1="${xLo}" y1="${cy-4.5}" x2="${xLo}" y2="${cy+4.5}" stroke="${col}" stroke-width="1.6"/>`;
-        svg += `<line x1="${xHi}" y1="${cy-4.5}" x2="${xHi}" y2="${cy+4.5}" stroke="${col}" stroke-width="1.6"/>`;
-        svg += `<circle cx="${cx}" cy="${cy}" r="${selectedId === r.id ? 8 : 6.2}" fill="${col}" stroke="#3B1E4F" stroke-width="1.8"/>`;
-
-        const sgn = r.d > 0 ? "+" : "";
-        const txtCol = r.tipo === "Control/Neutro" ? "#FAF5FF" : col;
-        svg += `<text x="${w-4}" y="${cy-2}" text-anchor="end" fill="${txtCol}" font-size="12" font-family="monospace" font-weight="700">${sgn}${r.d.toFixed(2)} [${r.lo.toFixed(2)}, ${r.hi.toFixed(2)}]</text>`;
-        svg += `<text x="${w-4}" y="${cy+13}" text-anchor="end" fill="#D8B4FE" font-size="12" font-family="monospace">(n = ${r.n})</text>`;
-        svg += `</g>`;
+        const muted = activeFilter !== "all" && r.tipo !== activeFilter;
+        const xLow = xScale(r.low), xHigh = xScale(r.high), xD = xScale(r.d);
+        html += `
+          <g class="forest-row ${muted ? 'muted' : ''}" data-id="${r.id}">
+            <rect class="forest-bg" x="0" y="${y - 18}" width="740" height="36" fill="transparent" />
+            <text x="${leftM - 10}" y="${y - 2}" text-anchor="end" fill="#FAF5FF" font-size="12" font-weight="600">${r.label}</text>
+            <text x="${leftM - 10}" y="${y + 12}" text-anchor="end" fill="#D8C7E8" font-size="10">${r.estudio} · ${r.dominio}</text>
+            <line x1="${xLow}" y1="${y}" x2="${xHigh}" y2="${y}" stroke="${col}" stroke-width="3" stroke-linecap="round" />
+            <circle class="forest-dot" cx="${xD}" cy="${y}" r="6" fill="${col}" stroke="#3B1E4F" stroke-width="2" />
+            <text x="${740 - rightM + 10}" y="${y + 4}" fill="${col}" font-size="11.5" font-weight="700" font-family="JetBrains Mono">${r.d >= 0 ? '+' : ''}${r.d.toFixed(2)} (n=${r.n})</text>
+          </g>
+        `;
       });
 
-      svg += `</svg>`;
-      const wrap = document.getElementById("chart-forest");
-      wrap.innerHTML = svg;
-
-      wrap.querySelectorAll(".forest-row").forEach(el => {
-        const r = FOREST_DATA.find(x => x.id === el.dataset.id);
+      svg.innerHTML = html;
+      svg.querySelectorAll(".forest-row").forEach(el => {
+        const item = FOREST_DATA.find(d => d.id === el.dataset.id);
+        const col = COLOR_MAP[item.tipo];
         el.addEventListener("mouseenter", e => {
-          updateSpotlight(r);
-          showTooltip(e, `
-            <div class="flex items-start gap-2.5">
-              <img src="${r.img}" class="w-10 h-10 rounded-lg object-cover shrink-0 border border-purple-200/30"/>
-              <div class="space-y-1">
-                <div class="font-bold text-white">${r.label}</div>
-                <div class="font-mono text-[11px]" style="color:${COLOR_MAP[r.tipo]}">d = ${r.d > 0 ? '+' : ''}${r.d.toFixed(2)} · IC [${r.lo.toFixed(2)}, ${r.hi.toFixed(2)}] · n=${r.n}</div>
-                <div class="text-[var(--p-lilac)] leading-snug">${r.detail}</div>
-              </div>
-            </div>
-          `);
+          updateSpotlight({ ...item, fullStat: `d = ${item.d >= 0 ? '+' : ''}${item.d.toFixed(2)} [${item.low.toFixed(2)}, ${item.high.toFixed(2)}] · n = ${item.n}` });
+          highlightStudy(item.id);
+          showTooltip(e, {
+            img: item.img,
+            kicker: `${item.estudio} · ${item.dominio}`,
+            big: `d = ${item.d >= 0 ? '+' : ''}${item.d.toFixed(2)}`,
+            body: `IC 95%: [${item.low.toFixed(2)}, ${item.high.toFixed(2)}] · n = ${item.n}. ${item.note}`,
+            color: col
+          });
         });
         el.addEventListener("mousemove", moveTooltip);
-        el.addEventListener("mouseleave", hideTooltip);
-        el.addEventListener("click", () => {
-          selectedId = selectedId === r.id ? null : r.id;
-          renderGallery();
-          renderForest();
-          updateInspector();
+        el.addEventListener("mouseleave", () => { clearHighlight(); hideTooltip(); });
+      });
+
+      // Populate expandable data table
+      document.getElementById("tbl-forest").innerHTML = buildSimpleTable(
+        ["Estímulo", "Estudio", "Dominio", "Cohen's d", "IC 95%", "n"],
+        rows.map(r => [r.label, r.estudio, r.dominio, (r.d >= 0 ? "+" : "") + r.d.toFixed(2), `[${r.low.toFixed(2)}, ${r.high.toFixed(2)}]`, r.n])
+      );
+    }
+
+    // === 2B. SORTABLE SUMMARY TABLE (CROSS-HIGHLIGHTS FOREST) ===
+    function renderSummaryTable() {
+      let rows = [...FOREST_DATA];
+      rows.sort((a, b) => {
+        const av = a[tableSort.key], bv = b[tableSort.key];
+        if (typeof av === "string") return tableSort.asc ? av.localeCompare(bv) : bv.localeCompare(av);
+        return tableSort.asc ? av - bv : bv - av;
+      });
+
+      const container = document.getElementById("sortable-summary-container");
+      container.innerHTML = `
+        <table class="folio-table">
+          <thead>
+            <tr>
+              <th data-key="label">Estímulo ↕</th>
+              <th data-key="d">Efecto (d) ↕</th>
+              <th data-key="n">n ↕</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => `
+              <tr data-id="${r.id}">
+                <td><strong>${r.label}</strong><br><span style="font-size:0.72rem; color:var(--ink-muted)">${r.estudio}</span></td>
+                <td style="font-family:var(--font-mono); font-weight:700; color:${COLOR_MAP[r.tipo]}">${r.d >= 0 ? '+' : ''}${r.d.toFixed(2)}</td>
+                <td style="font-family:var(--font-mono)">${r.n}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+
+      container.querySelectorAll("th").forEach(th => {
+        th.addEventListener("click", () => {
+          const k = th.dataset.key;
+          if (tableSort.key === k) tableSort.asc = !tableSort.asc;
+          else { tableSort.key = k; tableSort.asc = false; }
+          renderSummaryTable();
         });
+      });
+
+      container.querySelectorAll("tbody tr").forEach(tr => {
+        const item = FOREST_DATA.find(d => d.id === tr.dataset.id);
+        tr.addEventListener("mouseenter", () => {
+          updateSpotlight({ ...item, fullStat: `d = ${item.d >= 0 ? '+' : ''}${item.d.toFixed(2)} [${item.low.toFixed(2)}, ${item.high.toFixed(2)}] · n = ${item.n}` });
+          highlightStudy(item.id);
+        });
+        tr.addEventListener("mouseleave", clearHighlight);
       });
     }
 
-    // === 2. EMBUDO CON TOOLTIPS Y ANIMACIÓN ===
-    function renderFunnel() {
-      const wrap = document.getElementById("funnel-bars");
-      wrap.innerHTML = FUNNEL_DATA.map((f, i) => `
-        <div class="funnel-item bar-hoverable space-y-1 cursor-pointer" data-idx="${i}">
-          <div class="flex justify-between text-xs"><span class="font-semibold text-white">${f.step}</span><span class="font-mono text-white font-bold">${f.n} <span class="text-[var(--p-muted)] font-normal">(${f.pct.toFixed(1)}%)</span></span></div>
-          <div class="h-7 rounded-md bg-[#3B1E4F] overflow-hidden">
-            <div class="bar-anim h-full rounded-md" data-target="${f.pct}%" style="width:0%; background:${f.col}"></div>
-          </div>
-        </div>
-      `).join("");
-
-      requestAnimationFrame(() => {
-        wrap.querySelectorAll(".bar-anim").forEach(b => { b.style.width = b.dataset.target; });
-      });
-
-      wrap.querySelectorAll(".funnel-item").forEach(el => {
-        const f = FUNNEL_DATA[Number(el.dataset.idx)];
-        el.addEventListener("mouseenter", e => {
-          showTooltip(e, `
-            <div class="space-y-1">
-              <div class="font-bold text-white">${f.step} · ${f.n} personas (${f.pct.toFixed(1)}%)</div>
-              <div class="text-[var(--p-lilac)] leading-snug">${f.tip}</div>
-            </div>
-          `);
-        });
-        el.addEventListener("mousemove", moveTooltip);
-        el.addEventListener("mouseleave", hideTooltip);
-      });
+    function highlightStudy(id) {
+      document.querySelectorAll(".forest-row").forEach(r => r.classList.toggle("muted", r.dataset.id !== id));
+      document.querySelectorAll("#sortable-summary-container tbody tr").forEach(tr => tr.classList.toggle("highlighted", tr.dataset.id === id));
+    }
+    function clearHighlight() {
+      renderForest();
+      document.querySelectorAll("#sortable-summary-container tbody tr").forEach(tr => tr.classList.remove("highlighted"));
     }
 
-    // === 3. DUMBBELL INTERACTIVO POR COHORTE + TOOLTIPS ===
+    // === 3. WAFFLE 10x10 (CASTELO 2025) ===
+    const WAFFLE_INFO = {
+      all: { kpi: "25.5%", color: "#2DD4BF", desc: "<strong>119 de 467</strong> inscritos completaron al menos 10 de los 14 días de bloqueo móvil (n analítico = 313)." },
+      completed: { kpi: "25.5%", color: "#2DD4BF", desc: "<strong>119 participantes</strong> cumplieron ≥10 de 14 días con internet móvil bloqueado." },
+      installed: { kpi: "31.5%", color: "#C084FC", desc: "<strong>147 participantes</strong> instalaron el bloqueo pero abandonaron antes de completar 10 días." },
+      dropped: { kpi: "43.0%", color: "#FB923C", desc: "<strong>201 participantes</strong> se inscribieron al reto pero nunca llegaron a instalar la app de bloqueo." }
+    };
+
+    function renderWaffle() {
+      const grid = document.getElementById("waffle-grid");
+      grid.innerHTML = "";
+      // 26 completed (25.5%), 31 installed <10d (31.5%), 43 dropped (43.0%) = 100 cells
+      for (let i = 0; i < 100; i++) {
+        const cat = i < 26 ? "completed" : i < 57 ? "installed" : "dropped";
+        const cell = document.createElement("div");
+        const dim = waffleFilter !== "all" && waffleFilter !== cat;
+        cell.className = `waffle-cell ${cat} ${dim ? "dim" : ""}`;
+        cell.addEventListener("mouseenter", e => {
+          const info = WAFFLE_INFO[cat];
+          showTooltip(e, {
+            img: "assets/img/movil_bloqueo.jpg",
+            kicker: "Castelo et al. (2025) · Adherencia",
+            big: info.kpi,
+            body: info.desc.replace(/<[^>]+>/g, ""),
+            color: info.color
+          });
+        });
+        cell.addEventListener("mousemove", moveTooltip);
+        cell.addEventListener("mouseleave", hideTooltip);
+        grid.appendChild(cell);
+      }
+
+      const activeInfo = WAFFLE_INFO[waffleFilter];
+      const kpiEl = document.getElementById("waffle-kpi");
+      kpiEl.textContent = activeInfo.kpi;
+      kpiEl.style.color = activeInfo.color;
+      document.getElementById("waffle-desc").innerHTML = activeInfo.desc;
+
+      document.getElementById("tbl-waffle").innerHTML = buildSimpleTable(
+        ["Etapa del reto", "Participantes", "% de inscritos"],
+        [
+          ["Inscritos al reto", 467, "100.0%"],
+          ["Instalaron bloqueo", 266, "57.0%"],
+          ["Completaron ≥10 de 14 días", 119, "25.5%"]
+        ]
+      );
+    }
+
+    // === 4. ANIMATED REORDERABLE DUMBBELL (BECKER 2024) ===
     function renderDumbbell() {
-      const rows = DUMBBELL_ROWS.filter(r => activeCohort === "ALL" || r.cohort === activeCohort);
-      const w = 500, rowH = 34, topP = 38, botP = 28, leftW = 152, rightW = 58;
-      const h = topP + rows.length * rowH + botP;
-      const plotW = w - leftW - rightW;
-      const xS = v => leftW + ((v - 35) / 21) * plotW;
+      const svg = document.getElementById("dumbbell-svg");
+      let rows = DUMBBELL_DATA.filter(r => dbCohort === "all" || r.cohorte === dbCohort);
+      if (dbSort === "delta") rows.sort((a, b) => b.delta - a.delta);
+      else if (dbSort === "post") rows.sort((a, b) => b.post - a.post);
+      else rows.sort((a, b) => b.pre - a.pre);
 
-      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full min-w-[400px]">`;
-      [36, 40, 45, 50, 55].forEach(t => {
-        svg += `<line x1="${xS(t)}" y1="24" x2="${xS(t)}" y2="${h-24}" stroke="#E9D5FF" stroke-opacity="${t===45?0.3:0.14}" stroke-dasharray="${t===45?'2,2':'3,3'}"/>`;
-        svg += `<text x="${xS(t)}" y="${h-6}" text-anchor="middle" fill="#D8B4FE" font-size="12" font-family="monospace">${t}</text>`;
+      const leftM = 175, rightM = 85, topM = 20, rowH = 38;
+      const plotW = 700 - leftM - rightM;
+      const minX = 35, maxX = 56;
+      const xScale = v => leftM + ((v - minX) / (maxX - minX)) * plotW;
+
+      let html = "";
+      [35, 40, 45, 50, 55].forEach(t => {
+        const x = xScale(t);
+        html += `
+          <line x1="${x}" y1="${topM - 6}" x2="${x}" y2="${topM + rows.length * rowH}" stroke="rgba(233,213,255,0.2)" stroke-dasharray="3 3" />
+          <text x="${x}" y="${topM + rows.length * rowH + 18}" text-anchor="middle" fill="#D8C7E8" font-size="11" font-family="JetBrains Mono">${t}</text>
+        `;
       });
 
-      svg += `<circle cx="${leftW+6}" cy="12" r="4.5" fill="#532D6D" stroke="#2DD4BF" stroke-width="2"/><text x="${leftW+16}" y="16" fill="#E9D5FF" font-size="12">Pre (Sem 0)</text>`;
-      svg += `<circle cx="${leftW+112}" cy="12" r="5" fill="#2DD4BF"/><text x="${leftW+122}" y="16" fill="#E9D5FF" font-size="12">Post (Sem 8)</text>`;
-      svg += `<text x="${w-4}" y="16" text-anchor="end" fill="#D8B4FE" font-size="12" font-weight="600">Δ CPT</text>`;
-
-      rows.forEach((d, idx) => {
-        const y = topP + idx * rowH + 10;
-        svg += `<g class="dumb-row cursor-pointer" data-idx="${idx}">`;
-        svg += `<rect x="0" y="${y-14}" width="${w}" height="28" fill="#FAF5FF" fill-opacity="0" rx="5"/>`;
-        svg += `<text x="2" y="${y+4}" fill="#FAF5FF" font-size="12">${d.lbl}</text>`;
-        svg += `<line x1="${xS(d.pre)}" y1="${y}" x2="${xS(d.post)}" y2="${y}" stroke="${d.col}" stroke-width="2.8"/>`;
-        svg += `<circle cx="${xS(d.pre)}" cy="${y}" r="4.8" fill="#532D6D" stroke="${d.col}" stroke-width="2.2"/>`;
-        svg += `<circle cx="${xS(d.post)}" cy="${y}" r="5.8" fill="${d.col}" stroke="#3B1E4F" stroke-width="1.2"/>`;
-        svg += `<text x="${w-4}" y="${y+4}" text-anchor="end" fill="${d.col}" font-size="12" font-family="monospace" font-weight="700">Δ ${d.delta}</text>`;
-        svg += `</g>`;
+      rows.forEach((r, i) => {
+        const y = topM + i * rowH + rowH / 2;
+        const col = COLOR_MAP[r.tipo];
+        const x1 = xScale(r.pre), x2 = xScale(r.post);
+        html += `
+          <g class="dumbbell-row" data-id="${r.id}">
+            <rect class="db-bg" x="0" y="${y - 16}" width="700" height="32" fill="transparent" />
+            <text x="${leftM - 10}" y="${y + 4}" text-anchor="end" fill="#FAF5FF" font-size="12" font-weight="600">${r.label}</text>
+            <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="3" />
+            <circle cx="${x1}" cy="${y}" r="5.5" fill="#4B2862" stroke="${col}" stroke-width="2.4" />
+            <circle cx="${x2}" cy="${y}" r="6.5" fill="${col}" stroke="#3B1E4F" stroke-width="1.5" />
+            <text x="${700 - rightM + 10}" y="${y + 4}" fill="${col}" font-size="12" font-weight="700" font-family="JetBrains Mono">Δ ${r.delta >= 0 ? '+' : ''}${r.delta.toFixed(1)}</text>
+          </g>
+        `;
       });
 
-      svg += `</svg>`;
-      const wrap = document.getElementById("chart-dumbbell");
-      wrap.innerHTML = svg;
+      svg.setAttribute("viewBox", `0 0 700 ${Math.max(180, topM + rows.length * rowH + 30)}`);
+      svg.innerHTML = html;
 
-      wrap.querySelectorAll(".dumb-row").forEach(el => {
-        const d = rows[Number(el.dataset.idx)];
+      svg.querySelectorAll(".dumbbell-row").forEach(el => {
+        const item = DUMBBELL_DATA.find(d => d.id === el.dataset.id);
+        const col = COLOR_MAP[item.tipo];
         el.addEventListener("mouseenter", e => {
-          showTooltip(e, `
-            <div class="flex items-start gap-2.5">
-              <img src="${d.img}" class="w-9 h-9 rounded-lg object-cover shrink-0 border border-purple-200/30"/>
-              <div class="space-y-1">
-                <div class="font-bold text-white">${d.lbl}</div>
-                <div class="font-mono text-[11px]" style="color:${d.col}">Pre: ${d.pre} → Post: ${d.post} (Δ ${d.delta})</div>
-                <div class="text-[var(--p-lilac)] leading-snug">${d.tip}</div>
-              </div>
-            </div>
-          `);
+          showTooltip(e, {
+            img: item.img,
+            kicker: `Becker et al. (2024) · ${item.cohorte}`,
+            big: `${item.pre.toFixed(1)} → ${item.post.toFixed(1)}`,
+            body: `Cambio en 8 semanas: Δ ${item.delta >= 0 ? '+' : ''}${item.delta.toFixed(1)} puntos en MCCB CPT.`,
+            color: col
+          });
         });
         el.addEventListener("mousemove", moveTooltip);
         el.addEventListener("mouseleave", hideTooltip);
       });
+
+      document.getElementById("tbl-dumbbell").innerHTML = buildSimpleTable(
+        ["Grupo", "Pre (Sem 0)", "Post (Sem 8)", "Cambio (Δ)"],
+        rows.map(r => [r.label, r.pre.toFixed(1), r.post.toFixed(1), (r.delta >= 0 ? "+" : "") + r.delta.toFixed(1)])
+      );
     }
 
-    // === 4. CONTEXTO LONGITUDINAL ABCD CON TOOLTIPS ===
+    // === 5. LONGITUDINAL ABCD CHART (SAUCE 2022) ===
     function renderABCD() {
-      const wrap = document.getElementById("abcd-bars");
-      wrap.innerHTML = ABCD_DATA.map((a, i) => `
-        <div class="abcd-row bar-hoverable grid grid-cols-12 items-center gap-2.5 cursor-pointer py-1 rounded-lg hover:bg-purple-200/5 px-1 transition" data-idx="${i}">
-          <div class="col-span-4 flex items-center gap-3 ${a.pos && !a.hatched ? 'font-semibold text-white' : 'text-[var(--p-lilac)]'}">
-            <img src="${a.img}" alt="${a.label}" class="w-10 h-10 rounded-lg object-cover border border-purple-300/40 shrink-0" />
-            <span>${a.label}</span>
-          </div>
-          <div class="col-span-6 flex items-center">
-            <div class="w-[38%] border-r-2 border-purple-200/60 h-6 flex items-center justify-end pr-0.5">
-              ${!a.pos ? `<div class="bar-anim h-4 rounded-l" data-target="${a.pctW}%" style="width:0%; background:${a.col}; opacity:0.65"></div>` : ''}
-            </div>
-            <div class="w-[62%] h-6 flex items-center pl-0.5">
-              ${a.pos ? `<div class="bar-anim h-4 rounded-r ${a.hatched ? 'hatched-bar border border-purple-200/40' : ''}" data-target="${a.pctW}%" style="width:0%; ${a.hatched ? '' : 'background:' + a.col}"></div>` : ''}
-            </div>
-          </div>
-          <div class="col-span-2 text-right font-mono ${a.pos && !a.hatched ? 'font-bold' : ''}" style="color:${a.pos && !a.hatched ? '#2DD4BF' : '#D8B4FE'}">β = ${a.beta > 0 ? '+' : ''}${a.beta.toFixed(2)}</div>
-        </div>
-      `).join("");
+      const svg = document.getElementById("abcd-svg");
+      const leftM = 175, rightM = 95, topM = 18, rowH = 52;
+      const plotW = 640 - leftM - rightM;
+      const minX = -0.20, maxX = 0.28;
+      const xScale = v => leftM + ((v - minX) / (maxX - minX)) * plotW;
+      const zeroX = xScale(0);
 
-      requestAnimationFrame(() => {
-        wrap.querySelectorAll(".bar-anim").forEach(b => { b.style.width = b.dataset.target; });
+      let html = `
+        <defs>
+          <pattern id="hatch-abcd" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#CBD5E1" stroke-width="2" />
+          </pattern>
+        </defs>
+      `;
+
+      [-0.2, -0.1, 0.0, 0.1, 0.2].forEach(t => {
+        const x = xScale(t);
+        const isZero = t === 0;
+        html += `
+          <line x1="${x}" y1="${topM - 6}" x2="${x}" y2="${topM + ABCD_DATA.length * rowH}" stroke="${isZero ? '#FAF5FF' : 'rgba(233,213,255,0.2)'}" stroke-width="${isZero ? 1.5 : 1}" stroke-dasharray="${isZero ? '' : '3 3'}" />
+          <text x="${x}" y="${topM + ABCD_DATA.length * rowH + 18}" text-anchor="middle" fill="#D8C7E8" font-size="11" font-family="JetBrains Mono">${t.toFixed(1)}</text>
+        `;
       });
 
-      wrap.querySelectorAll(".abcd-row").forEach(el => {
-        const a = ABCD_DATA[Number(el.dataset.idx)];
+      ABCD_DATA.forEach((r, i) => {
+        const y = topM + i * rowH + rowH / 2;
+        const barW = Math.abs(xScale(r.beta) - zeroX);
+        const barX = r.beta >= 0 ? zeroX : xScale(r.beta);
+        const fill = r.id === "videojuegos" ? "#2DD4BF" : r.id === "videos_tv" ? "url(#hatch-abcd)" : "rgba(192,132,252,0.5)";
+        const stroke = r.id === "videojuegos" ? "#2DD4BF" : r.id === "videos_tv" ? "#CBD5E1" : "#C084FC";
+        const labelX = r.beta >= 0 ? barX + barW + 8 : barX - 8;
+        const anchor = r.beta >= 0 ? "start" : "end";
+        html += `
+          <g class="abcd-row" data-id="${r.id}" style="cursor:pointer;">
+            <text x="${leftM - 12}" y="${y + 4}" text-anchor="end" fill="#FAF5FF" font-size="12.5" font-weight="600">${r.label}</text>
+            <rect class="anim-bar" x="${barX}" y="${y - 13}" width="${barW}" height="26" fill="${fill}" stroke="${stroke}" stroke-width="1.2" />
+            <text x="${labelX}" y="${y + 4}" text-anchor="${anchor}" fill="${stroke}" font-size="12" font-weight="700" font-family="JetBrains Mono">β = ${r.beta >= 0 ? '+' : ''}${r.beta.toFixed(2)}</text>
+          </g>
+        `;
+      });
+
+      svg.innerHTML = html;
+      svg.querySelectorAll(".abcd-row").forEach(el => {
+        const item = ABCD_DATA.find(d => d.id === el.dataset.id);
+        const col = COLOR_MAP[item.tipo];
         el.addEventListener("mouseenter", e => {
-          showTooltip(e, `
-            <div class="flex items-start gap-2.5">
-              <img src="${a.img}" class="w-9 h-9 rounded-lg object-cover shrink-0 border border-purple-200/30"/>
-              <div class="space-y-1">
-                <div class="font-bold text-white">${a.label} (N = 9,855)</div>
-                <div class="text-[var(--p-lilac)] leading-snug">${a.tip}</div>
-              </div>
-            </div>
-          `);
+          updateSpotlight({ ...item, fullStat: `β = ${item.beta >= 0 ? '+' : ''}${item.beta.toFixed(2)} (${item.sig}) · N = 9,855` });
+          showTooltip(e, {
+            img: item.img,
+            kicker: `${item.estudio} · ${item.sig}`,
+            big: `β = ${item.beta >= 0 ? '+' : ''}${item.beta.toFixed(2)}`,
+            body: item.note,
+            color: col
+          });
         });
         el.addEventListener("mousemove", moveTooltip);
         el.addEventListener("mouseleave", hideTooltip);
       });
+
+      document.getElementById("tbl-abcd").innerHTML = buildSimpleTable(
+        ["Categoría", "Efecto (β)", "Significancia", "Cohorte"],
+        ABCD_DATA.map(r => [r.label, (r.beta >= 0 ? "+" : "") + r.beta.toFixed(2), r.sig, "N = 9,855"])
+      );
     }
 
-    // === EVENTOS DE FILTROS ===
-    document.querySelectorAll(".type-btn").forEach(btn => {
+    function buildSimpleTable(headers, rows) {
+      return `
+        <table class="folio-table">
+          <thead><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+          <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table>
+      `;
+    }
+
+    // === WIRE CONTROLS ===
+    document.querySelectorAll("#filter-type-bar .seg-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        activeType = btn.dataset.type;
-        selectedId = null;
-        document.querySelectorAll(".type-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll("#filter-type-bar .seg-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
         renderGallery();
         renderForest();
-        updateInspector();
       });
     });
 
-    document.querySelectorAll(".cohort-btn").forEach(btn => {
+    document.querySelectorAll("#forest-sort-bar .seg-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        activeCohort = btn.dataset.cohort;
-        document.querySelectorAll(".cohort-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll("#forest-sort-bar .seg-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
+        forestSort = btn.dataset.sort;
+        renderForest();
+      });
+    });
+
+    document.querySelectorAll("#waffle-filter-bar .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#waffle-filter-bar .seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        waffleFilter = btn.dataset.waffle;
+        renderWaffle();
+      });
+    });
+
+    document.querySelectorAll("#db-sort-bar .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#db-sort-bar .seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        dbSort = btn.dataset.dbsort;
         renderDumbbell();
       });
     });
 
-    document.getElementById("btn-reset-stim").addEventListener("click", () => {
-      selectedId = null;
-      activeType = "ALL";
-      document.querySelectorAll(".type-btn").forEach(b => b.classList.toggle("active", b.dataset.type === "ALL"));
-      renderGallery();
-      renderForest();
-      updateInspector();
+    document.querySelectorAll("#db-cohort-bar .seg-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#db-cohort-bar .seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        dbCohort = btn.dataset.cohort;
+        renderDumbbell();
+      });
     });
 
-    // INICIALIZACIÓN
+    document.querySelectorAll(".table-toggle").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const wrap = document.getElementById(btn.dataset.target);
+        const isOpen = wrap.classList.toggle("open");
+        btn.textContent = isOpen ? "Ocultar tabla de datos ↑" : "Mostrar tabla de datos ↓";
+      });
+    });
+
+    // === INIT ===
     renderGallery();
     renderForest();
-    renderFunnel();
+    renderSummaryTable();
+    renderWaffle();
     renderDumbbell();
     renderABCD();
   </script>
