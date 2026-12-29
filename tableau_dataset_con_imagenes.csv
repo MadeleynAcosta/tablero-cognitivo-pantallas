@@ -1,0 +1,10 @@
+﻿bloque,label,estudio,dominio,efecto,ci_low,ci_high,n,tipo,image_url
+Forest Plot,Super Mario 2D (8 sem),Becker 2024,Atención CPT,0.36,0.07,0.66,40,Mejora,https://madeleynacosta.github.io/tablero-cognitivo-pantallas/assets/img/mario_2d.jpg
+Forest Plot,Super Mario 3D (8 sem),Becker 2024,Atención CPT,0.25,0.01,0.5,43,Mejora,https://madeleynacosta.github.io/tablero-cognitivo-pantallas/assets/img/mario_3d.jpg
+Forest Plot,Bloqueo internet móvil (2 sem),Castelo 2025,Atención sostenida,0.23,0.12,0.34,313,Mejora,https://madeleynacosta.github.io/tablero-cognitivo-pantallas/assets/img/movil_bloqueo.jpg
+Forest Plot,YouTube 10 min (video largo),Chiossi 2023,Memoria prospectiva,0.0,-0.51,0.51,15,Control/Neutro,https://madeleynacosta.github.io/tablero-cognitivo-pantallas/assets/img/youtube.jpg
+Forest Plot,Lectura Kindle (control activo),Becker 2024,Atención CPT,-0.11,-0.41,0.19,44,Control/Neutro,https://madeleynacosta.github.io/tablero-cognitivo-pantallas/assets/img/kindle.jpg
+Forest Plot,TikTok 10 min (scroll corto),Chiossi 2023,Memoria prospectiva,-1.62,-2.35,-0.89,15,Deterioro,https://madeleynacosta.github.io/tablero-cognitivo-pantallas/assets/img/tiktok.jpg
+Longitudinal ABCD,Videojuegos (2 años),Sauce 2022,Inteligencia (CI),0.17,0.11,0.23,9855,Mejora,https://madeleynacosta.github.io/tablero-cognitivo-pantallas/assets/img/videojuegos.jpg
+Longitudinal ABCD,"Videos / TV (2 años, n.s.*)",Sauce 2022,Inteligencia (CI),0.12,-0.01,0.25,9855,Control/Neutro,https://madeleynacosta.github.io/tablero-cognitivo-pantallas/assets/img/videos_tv.jpg
+Longitudinal ABCD,"Redes sociales (2 años, n.s.)",Sauce 2022,Inteligencia (CI),-0.07,-0.15,0.01,9855,Control/Neutro,https://madeleynacosta.github.io/tablero-cognitivo-pantallas/assets/img/redes_sociales.jpg
