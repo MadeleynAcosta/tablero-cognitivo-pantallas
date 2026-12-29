@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tablero Minimalista: Pantallas, Videojuegos y Atención</title>
+  <title>¿Importa el tiempo de pantalla o el tipo de estímulo?</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
@@ -11,10 +11,13 @@
       --p-panel: #532D6D;
       --p-card: #5F367B;
       --p-deep: #3B1E4F;
-      --p-line: rgba(233, 213, 255, 0.22);
+      --p-line: rgba(233, 213, 255, 0.24);
       --p-ink: #FAF5FF;
       --p-lilac: #E9D5FF;
-      --p-muted: #C4A7E7;
+      --p-muted: #D8B4FE;
+      --c-pos: #2DD4BF;
+      --c-neg: #FB923C;
+      --c-ctrl: #C084FC;
     }
     body {
       background-color: #E9D5FF;
@@ -32,23 +35,29 @@
       background-color: var(--p-card);
       border: 1px solid var(--p-line);
     }
+    .hatched-bar {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(148, 163, 184, 0.55),
+        rgba(148, 163, 184, 0.55) 5px,
+        rgba(250, 245, 255, 0.28) 5px,
+        rgba(250, 245, 255, 0.28) 10px
+      );
+    }
   </style>
 </head>
 <body class="p-3 sm:p-6 m-0 antialiased">
 
   <div class="shell max-w-5xl mx-auto rounded-2xl overflow-hidden border border-purple-200/30">
 
-    <!-- CABECERA LIMPIA -->
+    <!-- ENCABEZADO -->
     <header class="px-6 py-5 bg-[#3B1E4F] border-b border-purple-200/20">
-      <div class="space-y-1.5 max-w-3xl">
-        <div class="text-xs font-mono uppercase tracking-widest text-[var(--p-muted)]">
-          VERSIÓN EJECUTIVA · 3 GRÁFICOS ESENCIALES
-        </div>
+      <div class="space-y-1.5 max-w-4xl">
         <h1 class="text-xl sm:text-2xl font-bold text-white leading-tight">
           ¿Importa el tiempo de pantalla o el tipo de estímulo?
         </h1>
-        <p class="text-xs sm:text-sm text-[var(--p-lilac)]/90 leading-relaxed">
-          Cruce limpio enfocado únicamente en lo comparable entre estudios: <strong>atención sostenida y control del foco</strong>, medido en tamaño del efecto estandarizado (<span class="font-mono text-white">Cohen's d</span>, donde <strong>+ = mejora</strong> y <strong>− = deterioro</strong>).
+        <p class="text-xs sm:text-sm text-[var(--p-muted)] leading-relaxed">
+          Cruce normalizado (<span class="font-mono text-white">Cohen's d</span> e IC 95%), adherencia al bloqueo y trayectoria Pre/Post — con aclaración de dominios y significancia.
         </p>
       </div>
     </header>
@@ -56,250 +65,226 @@
     <main class="p-5 sm:p-6 space-y-5">
 
       <!-- =============================================================== -->
-      <!-- GRÁFICO 1: CRUCE PRINCIPAL (6 CONDICIONES DE ATENCIÓN / FOCO)   -->
+      <!-- 1. FOREST PLOT (ANCHO COMPLETO)                                 -->
       <!-- =============================================================== -->
       <section class="panel rounded-xl p-5 space-y-3">
         <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-purple-200/15">
-          <div>
-            <span class="text-xs font-mono uppercase tracking-wider text-[var(--p-muted)]">Gráfico 1 · El Cruce Principal</span>
-            <h2 class="text-base sm:text-lg font-bold text-white">Impacto en Atención y Foco según el tipo de estímulo (d e IC 95%)</h2>
-          </div>
-          <div class="flex flex-wrap gap-3 text-xs text-[var(--p-lilac)]">
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#FAF5FF]"></span>Mejora (+)</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#A855F7]"></span>Neutro / Control</span>
-            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#C084FC] ring-2 ring-[#FAF5FF]"></span>Deterioro (−)</span>
+          <h2 class="text-sm sm:text-base font-bold text-white">
+            1. Cruce principal por tipo de estímulo <span class="font-normal text-[var(--p-muted)]">(nota: TikTok mide memoria prospectiva; el resto mide atención)</span>
+          </h2>
+          <div class="flex flex-wrap gap-3 text-xs text-[var(--p-ink)]">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#2DD4BF"></span>Mejora (+)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#C084FC"></span>Control / Neutro</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#FB923C"></span>Deterioro (−)</span>
           </div>
         </div>
 
         <div id="chart-forest" class="w-full overflow-x-auto"></div>
-
-        <div class="card rounded-lg px-4 py-2.5 text-xs text-[var(--p-lilac)] leading-relaxed">
-          <strong class="text-white">Lectura directa:</strong> El scroll corto de <strong>TikTok (10 min)</strong> es el único estímulo que degrada bruscamente el foco (<span class="font-mono text-white">d = −1.62</span>). En el extremo opuesto, tanto <strong>bloquear internet móvil 2 semanas</strong> (<span class="font-mono text-white">+0.23</span>, equivalente a revertir <strong>~10 años</strong> de declive atencional por edad) como <strong>jugar Mario 2D/3D</strong> (<span class="font-mono text-white">+0.25 a +0.36</span>) mejoran la atención sostenida.
-        </div>
       </section>
 
       <!-- =============================================================== -->
-      <!-- FILA INFERIOR: GRÁFICO 2 (EMBUDO) + GRÁFICO 3 (MARIO vs KINDLE) -->
+      <!-- 2. EMBUDO DE ADHERENCIA + 3. DUMBBELL PRE VS POST               -->
       <!-- =============================================================== -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-        <!-- GRÁFICO 2: EMBUDO SIMPLE DE 3 PASOS (CASTELO 2025) -->
+        <!-- 2. EMBUDO DE ADHERENCIA (CASTELO ET AL., 2025) -->
         <section class="lg:col-span-5 panel rounded-xl p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-1 pb-2 border-b border-purple-200/15">
-            <span class="text-xs font-mono uppercase tracking-wider text-[var(--p-muted)]">Gráfico 2 · La Fricción Real</span>
-            <h2 class="text-base font-bold text-white">¿Por qué cuesta tanto dejar el móvil?</h2>
-            <p class="text-xs text-[var(--p-muted)]">Castelo et al. (2025) · Bloqueo de internet móvil 14 días</p>
+            <h2 class="text-sm sm:text-base font-bold text-white">2. Fricción real del bloqueo móvil (Castelo et al., 2025)</h2>
+            <p class="text-xs text-[var(--p-muted)]">% respecto a inscritos (n analítico total = 313)</p>
           </div>
 
           <div class="space-y-4 py-1">
             <div class="space-y-1">
-              <div class="flex justify-between text-xs"><span class="font-semibold text-white">1. Se inscribieron al reto</span><span class="font-mono text-white font-bold">467 <span class="text-[var(--p-muted)] font-normal">(100%)</span></span></div>
-              <div class="h-7 rounded-md bg-[#3B1E4F] overflow-hidden"><div class="h-full bg-[#C084FC]/70 rounded-md" style="width:100%"></div></div>
+              <div class="flex justify-between text-xs"><span class="font-semibold text-white">Inscritos al reto</span><span class="font-mono text-white font-bold">467 <span class="text-[var(--p-muted)] font-normal">(100.0%)</span></span></div>
+              <div class="h-7 rounded-md bg-[#3B1E4F] overflow-hidden"><div class="h-full rounded-md" style="width:100%; background:#C084FC"></div></div>
             </div>
             <div class="space-y-1">
-              <div class="flex justify-between text-xs"><span class="font-semibold text-white">2. Instalaron la app de bloqueo</span><span class="font-mono text-white font-bold">266 <span class="text-[var(--p-muted)] font-normal">(57.0%)</span></span></div>
-              <div class="h-7 rounded-md bg-[#3B1E4F] overflow-hidden"><div class="h-full bg-[#D8B4FE]/85 rounded-md" style="width:57%"></div></div>
+              <div class="flex justify-between text-xs"><span class="font-semibold text-white">Instalaron bloqueo</span><span class="font-mono text-white font-bold">266 <span class="text-[var(--p-muted)] font-normal">(57.0%)</span></span></div>
+              <div class="h-7 rounded-md bg-[#3B1E4F] overflow-hidden"><div class="h-full rounded-md" style="width:57%; background:#A855F7"></div></div>
             </div>
             <div class="space-y-1">
-              <div class="flex justify-between text-xs"><span class="font-semibold text-white">3. Aguantaron ≥10 de 14 días</span><span class="font-mono text-white font-bold">119 <span class="text-[var(--p-muted)] font-normal">(25.5%)</span></span></div>
-              <div class="h-7 rounded-md bg-[#3B1E4F] overflow-hidden"><div class="h-full bg-[#FAF5FF] rounded-md" style="width:25.5%"></div></div>
+              <div class="flex justify-between text-xs"><span class="font-semibold text-white">≥10 días de 14</span><span class="font-mono text-white font-bold">119 <span class="text-[var(--p-muted)] font-normal">(25.5%)</span></span></div>
+              <div class="h-7 rounded-md bg-[#3B1E4F] overflow-hidden"><div class="h-full rounded-md" style="width:25.5%; background:#2DD4BF"></div></div>
             </div>
           </div>
 
           <div class="card rounded-lg p-3 text-xs text-[var(--p-lilac)] leading-relaxed">
-            Solo <strong>1 de cada 4</strong> sostuvo el bloqueo estricto, pero el <strong>91%</strong> mejoró en al menos un indicador y redujo su pantalla de <span class="font-mono text-white">314 → 161 min/día</span>.
+            Solo <strong>25.5%</strong> sostuvo el bloqueo estricto ≥10 días, pero el <strong>91%</strong> mejoró en al menos un indicador y redujo su pantalla de <span class="font-mono text-white">314 → 161 min/día</span>.
           </div>
         </section>
 
-        <!-- GRÁFICO 3: DUMBBELL PRE vs POST (MARIO 2D/3D vs KINDLE) -->
+        <!-- 3. DUMBBELL PRE VS POST (BECKER ET AL., 2024) -->
         <section class="lg:col-span-7 panel rounded-xl p-5 flex flex-col justify-between space-y-4">
           <div class="space-y-1 pb-2 border-b border-purple-200/15">
-            <span class="text-xs font-mono uppercase tracking-wider text-[var(--p-muted)]">Gráfico 3 · Videojuegos vs. Lectura</span>
-            <h2 class="text-base font-bold text-white">Atención Sostenida Pre → Post (8 semanas, 30 min/día)</h2>
-            <p class="text-xs text-[var(--p-muted)]">Becker et al. (2024) · Puntaje MCCB CPT en Adultos Sanos (N=76) y Pacientes Clínicos (N=59)</p>
+            <h2 class="text-sm sm:text-base font-bold text-white">3. Videojuegos vs. Lectura · 8 semanas (Becker et al., 2024)</h2>
+            <p class="text-xs text-[var(--p-muted)]">Puntaje MCCB CPT (mayor = mejor atención) · Pre (Sem 0) vs. Post (Sem 8)</p>
           </div>
 
           <div id="chart-dumbbell" class="w-full overflow-x-auto"></div>
-
-          <div class="card rounded-lg p-3 text-xs text-[var(--p-lilac)] leading-relaxed">
-            <strong class="text-white">Límite clave:</strong> Mario 2D y 3D superaron al Kindle específicamente en <strong>atención sostenida</strong> y conectividad hipocampo-prefrontal; el estudio <strong>no evalúa comprensión lectora ni vocabulario</strong>.
-          </div>
         </section>
 
       </div>
 
       <!-- =============================================================== -->
-      <!-- CONTEXTO LONGITUDINAL REDISEÑADO: COHORTE INFANTIL (SAUCE 2022) -->
+      <!-- 4. CONTEXTO OBSERVACIONAL LONGITUDINAL (SAUCE ET AL., 2022)     -->
       <!-- =============================================================== -->
-      <section class="panel rounded-xl overflow-hidden border border-purple-200/25">
-        <div class="px-5 py-3 bg-[#3B1E4F] border-b border-purple-200/15 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-[#E9D5FF]"></span>
-            <span class="text-xs font-mono uppercase tracking-wider text-[var(--p-lilac)] font-semibold">Contexto Longitudinal · Cohorte ABCD (Sauce et al., 2022)</span>
-          </div>
-          <span class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#5F367B] text-[var(--p-lilac)] border border-purple-200/20">Observacional · N = 9,855 niños · 2 años</span>
+      <section class="panel rounded-xl p-5 space-y-3">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-purple-200/15">
+          <h2 class="text-sm sm:text-base font-bold text-white">
+            4. Contexto observacional longitudinal <span class="font-normal text-[var(--p-muted)]">(no sustituye el cruce experimental)</span>
+          </h2>
+          <span class="text-xs font-mono text-[var(--p-muted)]">Cohorte ABCD · N = 9,855 · Sauce et al. (2022)</span>
         </div>
 
-        <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-          <!-- Izquierda: Comparativa visual divergente de los 3 medios -->
-          <div class="lg:col-span-7 space-y-3">
-            <div class="text-xs text-[var(--p-lilac)]/90 leading-relaxed">
-              Seguimiento a 2 años en niños de 9–10 años controlando por genética cognitiva (<span class="font-mono">cogPGS</span>) y nivel socioeconómico (<span class="font-mono">SES</span>). Cambio estandarizado en inteligencia (<span class="font-mono text-white">β</span>):
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center pt-1">
+          <div class="lg:col-span-8 space-y-3 text-xs">
+            <!-- Videojuegos -->
+            <div class="grid grid-cols-12 items-center gap-2">
+              <div class="col-span-4 font-semibold text-white">Videojuegos</div>
+              <div class="col-span-6 flex items-center">
+                <div class="w-[38%] border-r-2 border-purple-200/60 h-6"></div>
+                <div class="w-[62%] h-6 flex items-center pl-0.5">
+                  <div class="h-4 rounded-r" style="width:78%; background:#2DD4BF"></div>
+                </div>
+              </div>
+              <div class="col-span-2 text-right font-mono font-bold" style="color:#2DD4BF">β = +0.17</div>
             </div>
 
-            <div class="space-y-2.5 text-xs">
-              <!-- Videojuegos -->
-              <div class="grid grid-cols-12 items-center gap-2">
-                <div class="col-span-4 font-semibold text-white">Videojuegos</div>
-                <div class="col-span-5 flex items-center">
-                  <div class="w-1/3 border-r border-purple-200/40 h-5"></div>
-                  <div class="w-2/3 h-5 flex items-center pl-0.5">
-                    <div class="h-3.5 rounded-r bg-[#FAF5FF]" style="width:85%"></div>
-                  </div>
+            <!-- Videos / TV -->
+            <div class="grid grid-cols-12 items-center gap-2">
+              <div class="col-span-4 text-[var(--p-lilac)]">Videos / TV (n.s.*)</div>
+              <div class="col-span-6 flex items-center">
+                <div class="w-[38%] border-r-2 border-purple-200/60 h-6"></div>
+                <div class="w-[62%] h-6 flex items-center pl-0.5">
+                  <div class="h-4 rounded-r hatched-bar border border-purple-200/40" style="width:55%"></div>
                 </div>
-                <div class="col-span-3 text-right font-mono font-bold text-white">+0.17 <span class="text-[var(--p-lilac)] font-normal">(+2.55 CI)</span></div>
               </div>
+              <div class="col-span-2 text-right font-mono text-[var(--p-muted)]">β = +0.12</div>
+            </div>
 
-              <!-- Videos / TV -->
-              <div class="grid grid-cols-12 items-center gap-2">
-                <div class="col-span-4 text-[var(--p-lilac)]">Videos / TV</div>
-                <div class="col-span-5 flex items-center">
-                  <div class="w-1/3 border-r border-purple-200/40 h-5"></div>
-                  <div class="w-2/3 h-5 flex items-center pl-0.5">
-                    <div class="h-3.5 rounded-r bg-[#C084FC]/50 border border-dashed border-purple-200/50" style="width:55%"></div>
-                  </div>
+            <!-- Redes sociales -->
+            <div class="grid grid-cols-12 items-center gap-2">
+              <div class="col-span-4 text-[var(--p-lilac)]">Redes sociales (n.s.)</div>
+              <div class="col-span-6 flex items-center">
+                <div class="w-[38%] border-r-2 border-purple-200/60 h-6 flex items-center justify-end pr-0.5">
+                  <div class="h-4 rounded-l" style="width:52%; background:#C084FC; opacity:0.6"></div>
                 </div>
-                <div class="col-span-3 text-right font-mono text-[var(--p-muted)]">+0.12 <span class="opacity-75">(n.s.*)</span></div>
+                <div class="w-[62%] h-6"></div>
               </div>
-
-              <!-- Redes sociales -->
-              <div class="grid grid-cols-12 items-center gap-2">
-                <div class="col-span-4 text-[var(--p-lilac)]">Redes sociales</div>
-                <div class="col-span-5 flex items-center">
-                  <div class="w-1/3 border-r border-purple-200/40 h-5 flex items-center justify-end pr-0.5">
-                    <div class="h-3.5 rounded-l bg-[#A855F7]/70" style="width:65%"></div>
-                  </div>
-                  <div class="w-2/3 h-5"></div>
-                </div>
-                <div class="col-span-3 text-right font-mono text-[var(--p-muted)]">−0.07 <span class="opacity-75">(n.s.)</span></div>
-              </div>
+              <div class="col-span-2 text-right font-mono text-[var(--p-muted)]">β = −0.07</div>
             </div>
           </div>
 
-          <!-- Derecha: Traducción práctica + Cautela metodológica -->
-          <div class="lg:col-span-5 space-y-2.5 text-xs">
-            <div class="card rounded-lg p-3.5 flex items-center justify-between gap-3">
-              <div>
-                <div class="text-[var(--p-muted)] uppercase font-mono text-[11px]">Desplazamiento equivalente</div>
-                <div class="text-sm font-bold text-white mt-0.5">Percentil 50° → 57°</div>
-                <div class="text-[var(--p-lilac)]/85 mt-0.5">Ganancia pequeña pero positiva (+2.55 pts en escala CI media 100, DE 15).</div>
-              </div>
-            </div>
-            <div class="bg-[#3B1E4F]/80 border border-purple-200/15 rounded-lg p-3 text-[var(--p-muted)] leading-relaxed">
-              <strong class="text-[var(--p-lilac)]">Cautela analítica:</strong> Es un estudio observacional (no asigna al azar). *El efecto de Videos/TV dejó de ser significativo al ajustar por educación parental.
-            </div>
+          <div class="lg:col-span-4 card rounded-lg p-3.5 text-xs space-y-1.5">
+            <div class="font-mono uppercase text-[11px] text-[var(--p-muted)]">Efecto a 2 años en inteligencia</div>
+            <div class="text-sm font-bold text-white">+2.55 pts CI (Percentil 50° → 57°)</div>
+            <p class="text-[var(--p-lilac)]/90 leading-relaxed">
+              Estudio observacional controlado por genética y nivel socioeconómico. *Videos/TV deja de ser significativo al ajustar por educación parental.
+            </p>
           </div>
         </div>
       </section>
+
+      <!-- PIE METODOLÓGICO -->
+      <footer class="text-xs text-[var(--p-muted)] px-1 leading-relaxed">
+        <strong>Nota metodológica:</strong> No es un meta-análisis conjunto; cada estudio usa distinta población, escala e intervalo. *Videos/TV deja de ser significativo al ajustar por educación parental.
+      </footer>
 
     </main>
   </div>
 
   <script>
-    // 1. FOREST PLOT HORIZONTAL (SOLO 6 CONDICIONES COMPARABLES DE ATENCIÓN / FOCO)
-    const FOREST_6 = [
-      { label: "New Super Mario Bros (2D)", sub: "Becker 2024 · 8 sem vs. Kindle", d: 0.36, lo: 0.07, hi: 0.66, n: 40, type: "pos" },
-      { label: "Super Mario 64 (3D)", sub: "Becker 2024 · 8 sem vs. Kindle", d: 0.25, lo: 0.01, hi: 0.50, n: 43, type: "pos" },
-      { label: "Bloqueo internet móvil (2 sem)", sub: "Castelo 2025 · -10 años declive edad", d: 0.23, lo: 0.12, hi: 0.34, n: 313, type: "pos" },
-      { label: "YouTube 10 min (1 video largo)", sub: "Chiossi 2023 · Sin cambio de contexto", d: 0.00, lo: -0.51, hi: 0.51, n: 15, type: "neu" },
-      { label: "Lectura Kindle (13 libros)", sub: "Becker 2024 · Control activo Pre/Post", d: -0.11, lo: -0.41, hi: 0.19, n: 44, type: "neu" },
-      { label: "TikTok 10 min (Scroll corto)", sub: "Chiossi 2023 · Memoria prospectiva 80→49%", d: -1.62, lo: -2.35, hi: -0.89, n: 15, type: "neg" }
+    const COLOR_POS = "#2DD4BF";
+    const COLOR_NEG = "#FB923C";
+    const COLOR_CTRL = "#C084FC";
+
+    const FOREST_DATA = [
+      { label: "Super Mario 2D (8 sem)", sub: "Becker 2024 (Atención CPT)", d: 0.36, lo: 0.07, hi: 0.66, n: 40, tipo: "Mejora" },
+      { label: "Super Mario 3D (8 sem)", sub: "Becker 2024 (Atención CPT)", d: 0.25, lo: 0.01, hi: 0.50, n: 43, tipo: "Mejora" },
+      { label: "Bloqueo internet móvil (2 sem)", sub: "Castelo 2025 (Atención sostenida)", d: 0.23, lo: 0.12, hi: 0.34, n: 313, tipo: "Mejora" },
+      { label: "YouTube 10 min (video largo)", sub: "Chiossi 2023 (Memoria prospectiva)", d: 0.00, lo: -0.51, hi: 0.51, n: 15, tipo: "Control/Neutro" },
+      { label: "Lectura Kindle (control activo)", sub: "Becker 2024 (Atención CPT)", d: -0.11, lo: -0.41, hi: 0.19, n: 44, tipo: "Control/Neutro" },
+      { label: "TikTok 10 min (scroll corto)", sub: "Chiossi 2023 (Memoria prospectiva)", d: -1.62, lo: -2.35, hi: -0.89, n: 15, tipo: "Deterioro" }
     ];
 
     (function renderForest() {
-      const w = 860, rowH = 44, topP = 32, botP = 30, leftW = 270, rightW = 155;
+      const w = 880, rowH = 44, topP = 28, botP = 30, leftW = 280, rightW = 165;
       const plotW = w - leftW - rightW;
-      const h = topP + FOREST_6.length * rowH + botP;
-      const minV = -2.45, maxV = 0.85;
+      const h = topP + FOREST_DATA.length * rowH + botP;
+      const minV = -2.6, maxV = 1.1;
       const xS = v => leftW + ((v - minV) / (maxV - minV)) * plotW;
       const x0 = xS(0);
+      const colorMap = { "Mejora": COLOR_POS, "Control/Neutro": COLOR_CTRL, "Deterioro": COLOR_NEG };
 
-      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full min-w-[640px]">`;
-      svg += `<rect x="${leftW}" y="${topP-6}" width="${x0-leftW}" height="${FOREST_6.length*rowH+8}" fill="#3B1E4F" fill-opacity="0.45" rx="4"/>`;
-      svg += `<rect x="${x0}" y="${topP-6}" width="${leftW+plotW-x0}" height="${FOREST_6.length*rowH+8}" fill="#FAF5FF" fill-opacity="0.06" rx="4"/>`;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full min-w-[650px]">`;
+      svg += `<rect x="${leftW}" y="${topP-6}" width="${x0-leftW}" height="${FOREST_DATA.length*rowH+8}" fill="#3B1E4F" fill-opacity="0.52" rx="4"/>`;
+      svg += `<rect x="${x0}" y="${topP-6}" width="${leftW+plotW-x0}" height="${FOREST_DATA.length*rowH+8}" fill="#2DD4BF" fill-opacity="0.06" rx="4"/>`;
 
-      svg += `<text x="${x0-10}" y="18" text-anchor="end" fill="#C4A7E7" font-size="12" font-weight="600">← Deterioro (−)</text>`;
-      svg += `<text x="${x0+10}" y="18" text-anchor="start" fill="#FAF5FF" font-size="12" font-weight="600">Mejora (+) →</text>`;
-      svg += `<text x="${w-6}" y="18" text-anchor="end" fill="#C4A7E7" font-size="12" font-weight="600">d [IC 95%] · N</text>`;
+      svg += `<text x="${x0-10}" y="16" text-anchor="end" fill="#FB923C" font-size="12" font-weight="600">← Deterioro (−)</text>`;
+      svg += `<text x="${x0+10}" y="16" text-anchor="start" fill="#2DD4BF" font-size="12" font-weight="600">Mejora (+) →</text>`;
+      svg += `<text x="${w-4}" y="16" text-anchor="end" fill="#D8B4FE" font-size="12" font-weight="600">d [IC 95%] · n</text>`;
 
-      [-2.0, -1.5, -1.0, -0.5, 0, 0.5].forEach(t => {
+      [-2.5, -2.0, -1.5, -1.0, -0.5, 0, 0.5, 1.0].forEach(t => {
         const tx = xS(t);
-        svg += `<line x1="${tx}" y1="${topP-6}" x2="${tx}" y2="${h-botP+2}" stroke="#E9D5FF" stroke-opacity="${t===0?0.65:0.15}" stroke-width="${t===0?1.8:1}" ${t===0?'':'stroke-dasharray="3,3"'}/>`;
-        svg += `<text x="${tx}" y="${h-8}" text-anchor="middle" fill="#C4A7E7" font-size="12" font-family="monospace">${t>0?'+'+t.toFixed(1):t.toFixed(1)}</text>`;
+        svg += `<line x1="${tx}" y1="${topP-6}" x2="${tx}" y2="${h-botP+2}" stroke="#E9D5FF" stroke-opacity="${t===0?0.7:0.16}" stroke-width="${t===0?1.6:1}" ${t===0?'':'stroke-dasharray="3,3"'}/>`;
+        svg += `<text x="${tx}" y="${h-8}" text-anchor="middle" fill="#D8B4FE" font-size="12" font-family="monospace">${t>0?'+'+t.toFixed(1):t.toFixed(1)}</text>`;
       });
 
-      FOREST_6.forEach((r, i) => {
+      FOREST_DATA.forEach((r, i) => {
         const cy = topP + i * rowH + rowH / 2;
         const cx = xS(r.d), xLo = xS(r.lo), xHi = xS(r.hi);
-        const col = r.type === "pos" ? "#FAF5FF" : (r.type === "neg" ? "#C084FC" : "#A855F7");
+        const col = colorMap[r.tipo];
 
         svg += `<text x="6" y="${cy-3}" fill="#FAF5FF" font-size="12" font-weight="700">${r.label}</text>`;
-        svg += `<text x="6" y="${cy+12}" fill="#C4A7E7" font-size="12">${r.sub}</text>`;
+        svg += `<text x="6" y="${cy+12}" fill="#D8B4FE" font-size="12">${r.sub}</text>`;
 
-        svg += `<line x1="${x0}" y1="${cy}" x2="${cx}" y2="${cy}" stroke="${col}" stroke-opacity="0.4" stroke-width="3"/>`;
-        svg += `<line x1="${xLo}" y1="${cy}" x2="${xHi}" y2="${cy}" stroke="${col}" stroke-width="2"/>`;
+        svg += `<line x1="${xLo}" y1="${cy}" x2="${xHi}" y2="${cy}" stroke="${col}" stroke-width="2.4"/>`;
         svg += `<line x1="${xLo}" y1="${cy-4}" x2="${xLo}" y2="${cy+4}" stroke="${col}" stroke-width="1.5"/>`;
         svg += `<line x1="${xHi}" y1="${cy-4}" x2="${xHi}" y2="${cy+4}" stroke="${col}" stroke-width="1.5"/>`;
-        svg += `<circle cx="${cx}" cy="${cy}" r="6" fill="${col}" stroke="#3B1E4F" stroke-width="1.8"/>`;
+        svg += `<circle cx="${cx}" cy="${cy}" r="6" fill="${col}" stroke="#3B1E4F" stroke-width="1.6"/>`;
 
         const sgn = r.d > 0 ? "+" : "";
-        svg += `<text x="${w-6}" y="${cy-2}" text-anchor="end" fill="#FAF5FF" font-size="12" font-family="monospace" font-weight="700">${sgn}${r.d.toFixed(2)} [${r.lo.toFixed(2)}, ${r.hi.toFixed(2)}]</text>`;
-        svg += `<text x="${w-6}" y="${cy+13}" text-anchor="end" fill="#C4A7E7" font-size="12" font-family="monospace">N = ${r.n}</text>`;
+        const txtCol = r.tipo === "Control/Neutro" ? "#FAF5FF" : col;
+        svg += `<text x="${w-4}" y="${cy-2}" text-anchor="end" fill="${txtCol}" font-size="12" font-family="monospace" font-weight="700">${sgn}${r.d.toFixed(2)} [${r.lo.toFixed(2)}, ${r.hi.toFixed(2)}]</text>`;
+        svg += `<text x="${w-4}" y="${cy+13}" text-anchor="end" fill="#D8B4FE" font-size="12" font-family="monospace">(n = ${r.n})</text>`;
       });
 
       svg += `</svg>`;
       document.getElementById("chart-forest").innerHTML = svg;
     })();
 
-    // 2. DUMBBELL PRE vs POST (BECKER 2024)
-    const DUMB = [
-      { grp: "Adultos Sanos (N=76)", name: "Mario Bros (2D)", pre: 47.35, post: 52.50, game: true },
-      { grp: "Adultos Sanos (N=76)", name: "Mario 64 (3D)", pre: 52.09, post: 53.22, game: true },
-      { grp: "Adultos Sanos (N=76)", name: "Kindle (Control)", pre: 50.08, post: 49.08, game: false },
-      { grp: "Pacientes Clínicos (N=59)", name: "Mario 64 (3D)", pre: 41.40, post: 43.70, game: true },
-      { grp: "Pacientes Clínicos (N=59)", name: "Mario Bros (2D)", pre: 43.85, post: 43.80, game: true },
-      { grp: "Pacientes Clínicos (N=59)", name: "Kindle (Control)", pre: 39.72, post: 38.22, game: false }
+    const DUMBBELL_ROWS = [
+      { lbl: "Sanos · Mario 2D", pre: 47.4, post: 52.5, delta: "+5.1", col: COLOR_POS },
+      { lbl: "Sanos · Mario 3D", pre: 50.8, post: 51.9, delta: "+1.1", col: COLOR_POS },
+      { lbl: "Sanos · Kindle (Ctrl)", pre: 49.8, post: 48.8, delta: "-1.0", col: COLOR_CTRL },
+      { lbl: "Clínicos · Mario 3D", pre: 41.7, post: 44.0, delta: "+2.3", col: COLOR_POS },
+      { lbl: "Clínicos · Mario 2D", pre: 44.1, post: 44.0, delta: "-0.1", col: COLOR_CTRL },
+      { lbl: "Clínicos · Kindle (Ctrl)", pre: 38.7, post: 37.2, delta: "-1.5", col: COLOR_NEG }
     ];
 
     (function renderDumbbell() {
-      const w = 500, h = 258, leftW = 135, rightW = 56;
+      const w = 500, h = 240, leftW = 152, rightW = 58;
       const plotW = w - leftW - rightW;
-      const xS = v => leftW + ((v - 36) / 20) * plotW;
+      const xS = v => leftW + ((v - 35) / 21) * plotW;
 
       let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full min-w-[400px]">`;
-      [38, 42, 46, 50, 54].forEach(t => {
-        svg += `<line x1="${xS(t)}" y1="24" x2="${xS(t)}" y2="${h-26}" stroke="#E9D5FF" stroke-opacity="0.14" stroke-dasharray="3,3"/>`;
-        svg += `<text x="${xS(t)}" y="${h-8}" text-anchor="middle" fill="#C4A7E7" font-size="12" font-family="monospace">${t}</text>`;
+      [36, 40, 45, 50, 55].forEach(t => {
+        svg += `<line x1="${xS(t)}" y1="24" x2="${xS(t)}" y2="${h-26}" stroke="#E9D5FF" stroke-opacity="${t===45?0.3:0.14}" stroke-dasharray="${t===45?'2,2':'3,3'}"/>`;
+        svg += `<text x="${xS(t)}" y="${h-8}" text-anchor="middle" fill="#D8B4FE" font-size="12" font-family="monospace">${t}</text>`;
       });
-      svg += `<circle cx="${leftW+6}" cy="12" r="4.5" fill="#532D6D" stroke="#FAF5FF" stroke-width="2"/><text x="${leftW+16}" y="16" fill="#E9D5FF" font-size="12">Pre (Sem 0)</text>`;
-      svg += `<circle cx="${leftW+112}" cy="12" r="5" fill="#FAF5FF"/><text x="${leftW+122}" y="16" fill="#E9D5FF" font-size="12">Post (Sem 8)</text>`;
-      svg += `<text x="${w-4}" y="16" text-anchor="end" fill="#C4A7E7" font-size="12" font-weight="600">Δ CPT</text>`;
 
-      let y = 42;
-      ["Adultos Sanos (N=76)", "Pacientes Clínicos (N=59)"].forEach((g, gi) => {
-        if (gi > 0) y += 12;
-        svg += `<text x="2" y="${y}" fill="#FAF5FF" font-size="12" font-weight="700">${g}</text>`;
-        y += 20;
-        DUMB.filter(d => d.grp === g).forEach(d => {
-          const col = d.game ? "#FAF5FF" : "#A855F7";
-          const diff = (d.post - d.pre).toFixed(1);
-          svg += `<text x="8" y="${y+4}" fill="#E9D5FF" font-size="12">${d.name}</text>`;
-          svg += `<line x1="${xS(d.pre)}" y1="${y}" x2="${xS(d.post)}" y2="${y}" stroke="${col}" stroke-width="3" stroke-opacity="0.8"/>`;
-          svg += `<circle cx="${xS(d.pre)}" cy="${y}" r="4.5" fill="#532D6D" stroke="${col}" stroke-width="2"/>`;
-          svg += `<circle cx="${xS(d.post)}" cy="${y}" r="5.5" fill="${col}"/>`;
-          svg += `<text x="${w-4}" y="${y+4}" text-anchor="end" fill="${diff > 0 ? '#FAF5FF' : '#C4A7E7'}" font-size="12" font-family="monospace" font-weight="700">${diff > 0 ? '+' + diff : diff}</text>`;
-          y += 28;
-        });
+      svg += `<circle cx="${leftW+6}" cy="12" r="4.5" fill="#532D6D" stroke="#2DD4BF" stroke-width="2"/><text x="${leftW+16}" y="16" fill="#E9D5FF" font-size="12">Pre (Sem 0)</text>`;
+      svg += `<circle cx="${leftW+112}" cy="12" r="5" fill="#2DD4BF"/><text x="${leftW+122}" y="16" fill="#E9D5FF" font-size="12">Post (Sem 8)</text>`;
+      svg += `<text x="${w-4}" y="16" text-anchor="end" fill="#D8B4FE" font-size="12" font-weight="600">Δ CPT</text>`;
+
+      DUMBBELL_ROWS.forEach((d, idx) => {
+        const y = 44 + idx * 30;
+        svg += `<text x="2" y="${y+4}" fill="#FAF5FF" font-size="12">${d.lbl}</text>`;
+        svg += `<line x1="${xS(d.pre)}" y1="${y}" x2="${xS(d.post)}" y2="${y}" stroke="${d.col}" stroke-width="2.8"/>`;
+        svg += `<circle cx="${xS(d.pre)}" cy="${y}" r="4.5" fill="#532D6D" stroke="${d.col}" stroke-width="2.2"/>`;
+        svg += `<circle cx="${xS(d.post)}" cy="${y}" r="5.5" fill="${d.col}" stroke="#3B1E4F" stroke-width="1.2"/>`;
+        svg += `<text x="${w-4}" y="${y+4}" text-anchor="end" fill="${d.col}" font-size="12" font-family="monospace" font-weight="700">Δ ${d.delta}</text>`;
       });
 
       svg += `</svg>`;
