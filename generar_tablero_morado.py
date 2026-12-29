@@ -36,8 +36,8 @@ gs = fig.add_gridspec(3, 2, height_ratios=[1.25, 1.0, 0.72], hspace=0.45, wspace
 # Encabezado
 fig.text(0.06, 0.945, "¿Importa el tiempo de pantalla o el tipo de estímulo?",
          fontsize=20, fontweight="bold", color=INK)
-fig.text(0.06, 0.916, "Cruce normalizado (Cohen's d e IC 95%), adherencia al bloqueo y trayectoria Pre/Post — con aclaración de dominios y significancia",
-         fontsize=11, color=MUTED)
+fig.text(0.06, 0.916, "Comparación visual de tamaños del efecto reportados (estudios independientes) (Cohen's d e IC 95%), adherencia al bloqueo y trayectoria Pre/Post — con aclaración de dominios y significancia",
+         fontsize=10.5, color=MUTED)
 
 # --- GRÁFICO 1: FOREST PLOT (arriba, ancho completo) ---
 ax1 = fig.add_subplot(gs[0, :])
