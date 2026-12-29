@@ -25,7 +25,7 @@
     }
     .shell {
       background-color: var(--p-canvas);
-      box-shadow: 0 20px 50px rgba(36, 14, 53, 0.42);
+      box-shadow: 0 28px 70px rgba(36, 14, 53, 0.48);
     }
     .panel {
       background-color: var(--p-panel);
@@ -34,6 +34,21 @@
     .card {
       background-color: var(--p-card);
       border: 1px solid var(--p-line);
+    }
+    .art-card {
+      background-color: #3B1E4F;
+      border: 1px solid rgba(233, 213, 255, 0.22);
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .art-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(250, 245, 255, 0.7);
+      box-shadow: 0 12px 24px rgba(24, 9, 36, 0.45);
+    }
+    .art-card.active {
+      border-color: #FAF5FF;
+      box-shadow: 0 0 0 2px rgba(250, 245, 255, 0.35), 0 14px 28px rgba(24, 9, 36, 0.55);
+      transform: translateY(-3px);
     }
     .hatched-bar {
       background-image: repeating-linear-gradient(
@@ -50,22 +65,31 @@
 
   <div class="shell max-w-5xl mx-auto rounded-2xl overflow-hidden border border-purple-200/30">
 
-    <!-- ENCABEZADO -->
-    <header class="px-6 py-5 bg-[#3B1E4F] border-b border-purple-200/20">
+    <!-- ENCABEZADO EDITORIAL + GALERÍA VISUAL INTERACTIVA -->
+    <header class="px-6 py-6 bg-[#3B1E4F] border-b border-purple-200/20 space-y-5">
       <div class="space-y-1.5 max-w-4xl">
-        <h1 class="text-xl sm:text-2xl font-bold text-white leading-tight">
+        <h1 class="text-xl sm:text-2xl font-bold text-white leading-tight tracking-tight">
           ¿Importa el tiempo de pantalla o el tipo de estímulo?
         </h1>
         <p class="text-xs sm:text-sm text-[var(--p-muted)] leading-relaxed">
           Comparación visual de tamaños del efecto reportados (estudios independientes) (<span class="font-mono text-white">Cohen's d</span> e IC 95%), adherencia al bloqueo y trayectoria Pre/Post — con aclaración de dominios y significancia.
         </p>
       </div>
+
+      <!-- GALERÍA VISUAL DE LOS 6 ESTÍMULOS (ESTILO INFOGRAFÍA EDITORIAL / VIZ OF THE DAY) -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between text-xs text-[var(--p-muted)]">
+          <span class="font-mono uppercase tracking-wider">Estímulos evaluados — haz clic en una ilustración para enfocar su resultado:</span>
+          <button id="btn-reset-stim" class="hidden text-xs font-semibold text-white underline cursor-pointer">Mostrar todos</button>
+        </div>
+        <div id="stimulus-gallery" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+      </div>
     </header>
 
     <main class="p-5 sm:p-6 space-y-5">
 
       <!-- =============================================================== -->
-      <!-- 1. FOREST PLOT (ANCHO COMPLETO)                                 -->
+      <!-- 1. FOREST PLOT (ANCHO COMPLETO + ILUSTRACIONES POR FILA)        -->
       <!-- =============================================================== -->
       <section class="panel rounded-xl p-5 space-y-3">
         <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-purple-200/15">
@@ -80,6 +104,10 @@
         </div>
 
         <div id="chart-forest" class="w-full overflow-x-auto"></div>
+
+        <div id="forest-inspector" class="card rounded-lg px-4 py-3 text-xs text-[var(--p-lilac)] leading-relaxed flex items-center gap-3">
+          <span>Haz clic en cualquiera de las ilustraciones superiores o en una fila del gráfico para leer el hallazgo detallado y su muestra exacta.</span>
+        </div>
       </section>
 
       <!-- =============================================================== -->
@@ -89,9 +117,12 @@
 
         <!-- 2. EMBUDO DE ADHERENCIA (CASTELO ET AL., 2025) -->
         <section class="lg:col-span-5 panel rounded-xl p-5 flex flex-col justify-between space-y-4">
-          <div class="space-y-1 pb-2 border-b border-purple-200/15">
-            <h2 class="text-sm sm:text-base font-bold text-white">2. Fricción real del bloqueo móvil (Castelo et al., 2025)</h2>
-            <p class="text-xs text-[var(--p-muted)]">% respecto a inscritos (n analítico total = 313)</p>
+          <div class="flex items-center justify-between gap-3 pb-2 border-b border-purple-200/15">
+            <div class="space-y-1">
+              <h2 class="text-sm sm:text-base font-bold text-white">2. Fricción real del bloqueo móvil (Castelo et al., 2025)</h2>
+              <p class="text-xs text-[var(--p-muted)]">% respecto a inscritos (n analítico total = 313)</p>
+            </div>
+            <img src="assets/img/movil_bloqueo.jpg" alt="Bloqueo móvil" class="w-12 h-12 rounded-lg object-cover border border-teal-300/40 shrink-0" />
           </div>
 
           <div class="space-y-4 py-1">
@@ -116,9 +147,16 @@
 
         <!-- 3. DUMBBELL PRE VS POST (BECKER ET AL., 2024) -->
         <section class="lg:col-span-7 panel rounded-xl p-5 flex flex-col justify-between space-y-4">
-          <div class="space-y-1 pb-2 border-b border-purple-200/15">
-            <h2 class="text-sm sm:text-base font-bold text-white">3. Videojuegos vs. Lectura · 8 semanas (Becker et al., 2024)</h2>
-            <p class="text-xs text-[var(--p-muted)]">Puntaje MCCB CPT (mayor = mejor atención) · Pre (Sem 0) vs. Post (Sem 8)</p>
+          <div class="flex items-center justify-between gap-3 pb-2 border-b border-purple-200/15">
+            <div class="space-y-1">
+              <h2 class="text-sm sm:text-base font-bold text-white">3. Videojuegos vs. Lectura · 8 semanas (Becker et al., 2024)</h2>
+              <p class="text-xs text-[var(--p-muted)]">Puntaje MCCB CPT (mayor = mejor atención) · Pre (Sem 0) vs. Post (Sem 8)</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <img src="assets/img/mario_2d.jpg" alt="Mario 2D" class="w-10 h-10 rounded-lg object-cover border border-teal-300/40" />
+              <img src="assets/img/mario_3d.jpg" alt="Mario 3D" class="w-10 h-10 rounded-lg object-cover border border-teal-300/40" />
+              <img src="assets/img/kindle.jpg" alt="Kindle" class="w-10 h-10 rounded-lg object-cover border border-purple-300/40" />
+            </div>
           </div>
 
           <div id="chart-dumbbell" class="w-full overflow-x-auto"></div>
@@ -127,9 +165,9 @@
       </div>
 
       <!-- =============================================================== -->
-      <!-- 4. CONTEXTO OBSERVACIONAL LONGITUDINAL (SAUCE ET AL., 2022)     -->
+      <!-- 4. CONTEXTO OBSERVACIONAL LONGITUDINAL (CON 3 ILUSTRACIONES)    -->
       <!-- =============================================================== -->
-      <section class="panel rounded-xl p-5 space-y-3">
+      <section class="panel rounded-xl p-5 space-y-4">
         <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-purple-200/15">
           <h2 class="text-sm sm:text-base font-bold text-white">
             4. Contexto observacional longitudinal <span class="font-normal text-[var(--p-muted)]">(no sustituye el cruce experimental)</span>
@@ -137,11 +175,14 @@
           <span class="text-xs font-mono text-[var(--p-muted)]">Cohorte ABCD · N = 9,855 · Sauce et al. (2022)</span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center pt-1">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
           <div class="lg:col-span-8 space-y-3 text-xs">
             <!-- Videojuegos -->
-            <div class="grid grid-cols-12 items-center gap-2">
-              <div class="col-span-4 font-semibold text-white">Videojuegos</div>
+            <div class="grid grid-cols-12 items-center gap-2.5">
+              <div class="col-span-4 flex items-center gap-3 font-semibold text-white">
+                <img src="assets/img/videojuegos.jpg" alt="Videojuegos" class="w-10 h-10 rounded-lg object-cover border border-teal-300/50 shrink-0" />
+                <span>Videojuegos</span>
+              </div>
               <div class="col-span-6 flex items-center">
                 <div class="w-[38%] border-r-2 border-purple-200/60 h-6"></div>
                 <div class="w-[62%] h-6 flex items-center pl-0.5">
@@ -152,8 +193,11 @@
             </div>
 
             <!-- Videos / TV -->
-            <div class="grid grid-cols-12 items-center gap-2">
-              <div class="col-span-4 text-[var(--p-lilac)]">Videos / TV (n.s.*)</div>
+            <div class="grid grid-cols-12 items-center gap-2.5">
+              <div class="col-span-4 flex items-center gap-3 text-[var(--p-lilac)]">
+                <img src="assets/img/videos_tv.jpg" alt="Videos y TV" class="w-10 h-10 rounded-lg object-cover border border-purple-300/40 shrink-0" />
+                <span>Videos / TV (n.s.*)</span>
+              </div>
               <div class="col-span-6 flex items-center">
                 <div class="w-[38%] border-r-2 border-purple-200/60 h-6"></div>
                 <div class="w-[62%] h-6 flex items-center pl-0.5">
@@ -164,11 +208,14 @@
             </div>
 
             <!-- Redes sociales -->
-            <div class="grid grid-cols-12 items-center gap-2">
-              <div class="col-span-4 text-[var(--p-lilac)]">Redes sociales (n.s.)</div>
+            <div class="grid grid-cols-12 items-center gap-2.5">
+              <div class="col-span-4 flex items-center gap-3 text-[var(--p-lilac)]">
+                <img src="assets/img/redes_sociales.jpg" alt="Redes sociales" class="w-10 h-10 rounded-lg object-cover border border-purple-300/40 shrink-0" />
+                <span>Redes sociales (n.s.)</span>
+              </div>
               <div class="col-span-6 flex items-center">
                 <div class="w-[38%] border-r-2 border-purple-200/60 h-6 flex items-center justify-end pr-0.5">
-                  <div class="h-4 rounded-l" style="width:52%; background:#C084FC; opacity:0.6"></div>
+                  <div class="h-4 rounded-l" style="width:52%; background:#C084FC; opacity:0.65"></div>
                 </div>
                 <div class="w-[62%] h-6"></div>
               </div>
@@ -176,7 +223,7 @@
             </div>
           </div>
 
-          <div class="lg:col-span-4 card rounded-lg p-3.5 text-xs space-y-1.5">
+          <div class="lg:col-span-4 card rounded-lg p-4 text-xs space-y-1.5">
             <div class="font-mono uppercase text-[11px] text-[var(--p-muted)]">Efecto a 2 años en inteligencia</div>
             <div class="text-sm font-bold text-white">+2.55 pts CI (Percentil 50° → 57°)</div>
             <p class="text-[var(--p-lilac)]/90 leading-relaxed">
@@ -200,16 +247,69 @@
     const COLOR_CTRL = "#C084FC";
 
     const FOREST_DATA = [
-      { label: "Super Mario 2D (8 sem)", sub: "Becker 2024 (Atención CPT)", d: 0.36, lo: 0.07, hi: 0.66, n: 40, tipo: "Mejora" },
-      { label: "Super Mario 3D (8 sem)", sub: "Becker 2024 (Atención CPT)", d: 0.25, lo: 0.01, hi: 0.50, n: 43, tipo: "Mejora" },
-      { label: "Bloqueo internet móvil (2 sem)", sub: "Castelo 2025 (Atención sostenida)", d: 0.23, lo: 0.12, hi: 0.34, n: 313, tipo: "Mejora" },
-      { label: "YouTube 10 min (video largo)", sub: "Chiossi 2023 (Memoria prospectiva)", d: 0.00, lo: -0.51, hi: 0.51, n: 15, tipo: "Control/Neutro" },
-      { label: "Lectura Kindle (control activo)", sub: "Becker 2024 (Atención CPT)", d: -0.11, lo: -0.41, hi: 0.19, n: 44, tipo: "Control/Neutro" },
-      { label: "TikTok 10 min (scroll corto)", sub: "Chiossi 2023 (Memoria prospectiva)", d: -1.62, lo: -2.35, hi: -0.89, n: 15, tipo: "Deterioro" }
+      { id: "mario2d", short: "Super Mario 2D", label: "Super Mario 2D (8 sem)", sub: "Becker 2024 · Atención CPT", d: 0.36, lo: 0.07, hi: 0.66, n: 40, tipo: "Mejora", img: "assets/img/mario_2d.jpg", detail: "New Super Mario Bros (30 min/día, 8 sem) superó al control activo de lectura en atención sostenida (p = 0.008) y conectividad hipocampo-prefrontal." },
+      { id: "mario3d", short: "Super Mario 3D", label: "Super Mario 3D (8 sem)", sub: "Becker 2024 · Atención CPT", d: 0.25, lo: 0.01, hi: 0.50, n: 43, tipo: "Mejora", img: "assets/img/mario_3d.jpg", detail: "Super Mario 64 3D (30 min/día, 8 sem) mejoró la atención sostenida frente a Kindle (p = 0.047) y mostró la mayor reducción clínica en pacientes." },
+      { id: "movil", short: "Bloqueo Móvil", label: "Bloqueo internet móvil (2 sem)", sub: "Castelo 2025 · Atención sostenida", d: 0.23, lo: 0.12, hi: 0.34, n: 313, tipo: "Mejora", img: "assets/img/movil_bloqueo.jpg", detail: "Bloquear internet móvil 14 días mejoró la atención sostenida (gradCPT) en una magnitud equivalente a revertir ~10 años de declive cognitivo por edad." },
+      { id: "youtube", short: "YouTube 10m", label: "YouTube 10 min (video largo)", sub: "Chiossi 2023 · Memoria prospectiva", d: 0.00, lo: -0.51, hi: 0.51, n: 15, tipo: "Control/Neutro", img: "assets/img/youtube.jpg", detail: "Ver un solo video de 10 min sin cambiar de contexto mantuvo intacta la precisión en memoria prospectiva (82.9% Pre → 82.9% Post)." },
+      { id: "kindle", short: "Lectura Kindle", label: "Lectura Kindle (control activo)", sub: "Becker 2024 · Atención CPT", d: -0.11, lo: -0.41, hi: 0.19, n: 44, tipo: "Control/Neutro", img: "assets/img/kindle.jpg", detail: "Leer 13 libros en Kindle (30 min/día, 8 sem) sirvió como control activo; no generó ganancia en atención sostenida CPT (no evalúa comprensión lectora)." },
+      { id: "tiktok", short: "TikTok 10m", label: "TikTok 10 min (scroll corto)", sub: "Chiossi 2023 · Memoria prospectiva", d: -1.62, lo: -2.35, hi: -0.89, n: 15, tipo: "Deterioro", img: "assets/img/tiktok.jpg", detail: "10 min de scroll corto en TikTok desplomaron la memoria prospectiva de 80.1% a 48.7% (p < 0.001) por cambio rápido de contexto (muestra n = 15)." }
     ];
 
-    (function renderForest() {
-      const w = 880, rowH = 44, topP = 28, botP = 30, leftW = 280, rightW = 165;
+    let selectedId = null;
+
+    function renderGallery() {
+      const wrap = document.getElementById("stimulus-gallery");
+      const colorMap = { "Mejora": COLOR_POS, "Control/Neutro": COLOR_CTRL, "Deterioro": COLOR_NEG };
+      wrap.innerHTML = FOREST_DATA.map(r => {
+        const col = colorMap[r.tipo];
+        const sgn = r.d > 0 ? "+" : "";
+        const isActive = selectedId === r.id;
+        return `
+          <button data-id="${r.id}" class="art-card ${isActive ? 'active' : ''} rounded-xl overflow-hidden text-left cursor-pointer flex flex-col">
+            <div class="relative aspect-square w-full overflow-hidden bg-[#3B1E4F]">
+              <img src="${r.img}" alt="${r.short}" class="w-full h-full object-cover" />
+              <span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded text-[11px] font-mono font-bold bg-[#3B1E4F]/90 border border-purple-200/30" style="color:${col}">
+                ${sgn}${r.d.toFixed(2)}
+              </span>
+            </div>
+            <div class="px-2.5 py-2 space-y-0.5">
+              <div class="text-xs font-bold text-white truncate">${r.short}</div>
+              <div class="text-[11px] text-[var(--p-muted)] truncate">n = ${r.n}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("btn-reset-stim").classList.toggle("hidden", !selectedId);
+
+      wrap.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedId = selectedId === btn.dataset.id ? null : btn.dataset.id;
+          renderGallery();
+          renderForest();
+          updateInspector();
+        });
+      });
+    }
+
+    function updateInspector() {
+      const box = document.getElementById("forest-inspector");
+      if (!selectedId) {
+        box.innerHTML = `<span>Haz clic en cualquiera de las ilustraciones superiores o en una fila del gráfico para leer el hallazgo detallado y su muestra exacta.</span>`;
+        return;
+      }
+      const r = FOREST_DATA.find(x => x.id === selectedId);
+      const sgn = r.d > 0 ? "+" : "";
+      box.innerHTML = `
+        <img src="${r.img}" alt="${r.short}" class="w-11 h-11 rounded-lg object-cover border border-purple-200/40 shrink-0" />
+        <div>
+          <strong class="text-white">${r.label} (d = ${sgn}${r.d.toFixed(2)}, n = ${r.n}):</strong> ${r.detail}
+        </div>
+      `;
+    }
+
+    function renderForest() {
+      const w = 880, rowH = 52, topP = 28, botP = 30, leftW = 316, rightW = 165;
       const plotW = w - leftW - rightW;
       const h = topP + FOREST_DATA.length * rowH + botP;
       const minV = -2.6, maxV = 1.1;
@@ -217,7 +317,8 @@
       const x0 = xS(0);
       const colorMap = { "Mejora": COLOR_POS, "Control/Neutro": COLOR_CTRL, "Deterioro": COLOR_NEG };
 
-      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full min-w-[650px]">`;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" class="w-full min-w-[660px]">`;
+      svg += `<defs>${FOREST_DATA.map((r, i) => `<clipPath id="clip-${i}"><rect x="4" y="${topP + i * rowH + 8}" width="36" height="36" rx="7"/></clipPath>`).join("")}</defs>`;
       svg += `<rect x="${leftW}" y="${topP-6}" width="${x0-leftW}" height="${FOREST_DATA.length*rowH+8}" fill="#3B1E4F" fill-opacity="0.52" rx="4"/>`;
       svg += `<rect x="${x0}" y="${topP-6}" width="${leftW+plotW-x0}" height="${FOREST_DATA.length*rowH+8}" fill="#2DD4BF" fill-opacity="0.06" rx="4"/>`;
 
@@ -235,24 +336,40 @@
         const cy = topP + i * rowH + rowH / 2;
         const cx = xS(r.d), xLo = xS(r.lo), xHi = xS(r.hi);
         const col = colorMap[r.tipo];
+        const dim = selectedId && selectedId !== r.id ? 0.25 : 1.0;
 
-        svg += `<text x="6" y="${cy-3}" fill="#FAF5FF" font-size="12" font-weight="700">${r.label}</text>`;
-        svg += `<text x="6" y="${cy+12}" fill="#D8B4FE" font-size="12">${r.sub}</text>`;
+        svg += `<g class="forest-row cursor-pointer" data-id="${r.id}" opacity="${dim}">`;
+        svg += `<rect x="0" y="${topP + i * rowH}" width="${w}" height="${rowH}" fill="#FAF5FF" fill-opacity="${selectedId === r.id ? 0.08 : 0}" rx="8"/>`;
+        svg += `<image href="${r.img}" x="4" y="${topP + i * rowH + 8}" width="36" height="36" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-${i})"/>`;
+        svg += `<rect x="4" y="${topP + i * rowH + 8}" width="36" height="36" rx="7" fill="none" stroke="${col}" stroke-opacity="0.65" stroke-width="1.2"/>`;
+        svg += `<text x="48" y="${cy-3}" fill="#FAF5FF" font-size="12" font-weight="700">${r.label}</text>`;
+        svg += `<text x="48" y="${cy+12}" fill="#D8B4FE" font-size="12">${r.sub}</text>`;
 
-        svg += `<line x1="${xLo}" y1="${cy}" x2="${xHi}" y2="${cy}" stroke="${col}" stroke-width="2.4"/>`;
-        svg += `<line x1="${xLo}" y1="${cy-4}" x2="${xLo}" y2="${cy+4}" stroke="${col}" stroke-width="1.5"/>`;
-        svg += `<line x1="${xHi}" y1="${cy-4}" x2="${xHi}" y2="${cy+4}" stroke="${col}" stroke-width="1.5"/>`;
-        svg += `<circle cx="${cx}" cy="${cy}" r="6" fill="${col}" stroke="#3B1E4F" stroke-width="1.6"/>`;
+        svg += `<line x1="${xLo}" y1="${cy}" x2="${xHi}" y2="${cy}" stroke="${col}" stroke-width="2.6"/>`;
+        svg += `<line x1="${xLo}" y1="${cy-4.5}" x2="${xLo}" y2="${cy+4.5}" stroke="${col}" stroke-width="1.6"/>`;
+        svg += `<line x1="${xHi}" y1="${cy-4.5}" x2="${xHi}" y2="${cy+4.5}" stroke="${col}" stroke-width="1.6"/>`;
+        svg += `<circle cx="${cx}" cy="${cy}" r="${selectedId === r.id ? 7.5 : 6}" fill="${col}" stroke="#3B1E4F" stroke-width="1.8"/>`;
 
         const sgn = r.d > 0 ? "+" : "";
         const txtCol = r.tipo === "Control/Neutro" ? "#FAF5FF" : col;
         svg += `<text x="${w-4}" y="${cy-2}" text-anchor="end" fill="${txtCol}" font-size="12" font-family="monospace" font-weight="700">${sgn}${r.d.toFixed(2)} [${r.lo.toFixed(2)}, ${r.hi.toFixed(2)}]</text>`;
         svg += `<text x="${w-4}" y="${cy+13}" text-anchor="end" fill="#D8B4FE" font-size="12" font-family="monospace">(n = ${r.n})</text>`;
+        svg += `</g>`;
       });
 
       svg += `</svg>`;
-      document.getElementById("chart-forest").innerHTML = svg;
-    })();
+      const wrap = document.getElementById("chart-forest");
+      wrap.innerHTML = svg;
+
+      wrap.querySelectorAll(".forest-row").forEach(el => {
+        el.addEventListener("click", () => {
+          selectedId = selectedId === el.dataset.id ? null : el.dataset.id;
+          renderGallery();
+          renderForest();
+          updateInspector();
+        });
+      });
+    }
 
     const DUMBBELL_ROWS = [
       { lbl: "Sanos · Mario 2D", pre: 47.4, post: 52.5, delta: "+5.1", col: COLOR_POS },
@@ -290,6 +407,16 @@
       svg += `</svg>`;
       document.getElementById("chart-dumbbell").innerHTML = svg;
     })();
+
+    document.getElementById("btn-reset-stim").addEventListener("click", () => {
+      selectedId = null;
+      renderGallery();
+      renderForest();
+      updateInspector();
+    });
+
+    renderGallery();
+    renderForest();
   </script>
 </body>
 </html>
