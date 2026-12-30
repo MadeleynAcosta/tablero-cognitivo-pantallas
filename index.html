@@ -88,14 +88,11 @@
     .spread-grid.reverse {
       grid-template-columns: 1.32fr 1fr;
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.95fr;
-      gap: 40px;
-      align-items: center;
+    .hero-linear {
+      max-width: 980px;
     }
     @media (max-width: 960px) {
-      .spread-grid, .spread-grid.reverse, .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .spread-grid, .spread-grid.reverse { grid-template-columns: 1fr; gap: 28px; }
     }
 
     .sec-kicker {
@@ -107,7 +104,7 @@
       margin-bottom: 12px;
     }
     .hero-title {
-      font-size: clamp(2.15rem, 4.2vw, 3.35rem);
+      font-size: clamp(2.2rem, 4.2vw, 3.4rem);
       font-weight: 800;
       line-height: 1.07;
       letter-spacing: -0.03em;
@@ -126,70 +123,42 @@
       margin: 18px 0;
     }
     .lead {
-      font-size: 1rem;
+      font-size: 1.02rem;
       color: var(--ink-muted);
-      max-width: 58ch;
+      max-width: 78ch;
     }
     .lead strong { color: var(--ink); }
 
-    /* Dynamic Spotlight Card in Hero */
-    .spotlight-box {
-      background: var(--bg-deep);
-      border: 1px solid var(--border-strong);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      transition: border-color 0.25s ease;
-    }
-    .spotlight-top {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .spotlight-img-wrap {
-      width: 92px;
-      height: 92px;
-      flex-shrink: 0;
+    /* Cohesive purple-palette editorial photo treatment */
+    .photo-frame {
+      position: relative;
       overflow: hidden;
-      border: 2px solid var(--teal);
-      background: #2C153B;
       border-radius: 6px;
-      transition: border-color 0.25s ease;
+      flex-shrink: 0;
+      background: #2C153B;
+      border: 1px solid var(--border-strong);
     }
-    .spotlight-img-wrap img {
+    .photo-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(75, 40, 98, 0.42), rgba(192, 132, 252, 0.18));
+      mix-blend-mode: color;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: saturate(0.82) contrast(1.06) brightness(0.92);
+      transition: transform 0.25s ease, filter 0.25s ease;
     }
-    .spotlight-img-wrap.pop img { transform: scale(1.08); }
-    .spotlight-tag {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--teal);
-      margin-bottom: 4px;
-    }
-    .spotlight-name {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.25;
-    }
-    .spotlight-plain {
-      font-size: 0.88rem;
-      color: var(--ink-muted);
-      margin-top: 4px;
-    }
-    .spotlight-stat {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--lavender);
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+    .stim-card:hover .photo-frame::after { opacity: 0.45; }
+    .stim-card:hover .photo-frame img {
+      transform: scale(1.06);
+      filter: saturate(0.98) contrast(1.08) brightness(0.98);
     }
 
     /* KPI Strip */
@@ -421,6 +390,7 @@
     .tt-img {
       width: 48px; height: 48px; object-fit: cover; border-radius: 4px;
       border: 1px solid var(--border-strong); flex-shrink: 0;
+      filter: saturate(0.85) contrast(1.06) brightness(0.94);
     }
     .tt-kicker {
       font-family: var(--font-mono); font-size: 0.68rem;
@@ -457,38 +427,21 @@
 
   <main class="container">
 
-    <!-- 01 — HISTORIA PRINCIPAL (SIMPLE, CLARA Y SIN GALERÍA ARRIBA) -->
+    <!-- 01 — HISTORIA PRINCIPAL (LINEAL Y CLARA) -->
     <section class="spread" id="sec-01">
-      <div class="hero-grid">
-        <div>
-          <div class="sec-kicker">01 — El punto clave</div>
-          <h1 class="hero-title">¿De verdad todas las pantallas hacen mal a la mente?</h1>
-          <div class="hairline"></div>
-          <p class="lead">
-            Solemos escuchar que «pasar mucho tiempo frente a una pantalla» daña la concentración.
-            Pero al revisar cuatro estudios científicos recientes, el resultado es mucho más claro:
-            <strong>no importa solo cuánto tiempo miras una pantalla, sino qué haces en ella.</strong>
-          </p>
-          <p class="lead" style="margin-top:12px;">
-            Un videojuego que te obliga a pensar y resolver retos no afecta al cerebro igual que
-            deslizar videos cortos sin parar durante 10 minutos.
-          </p>
-        </div>
-
-        <!-- Tarjeta destacada dinámica con foto real -->
-        <div class="spotlight-box" id="hero-spotlight">
-          <div class="spotlight-top">
-            <div class="spotlight-img-wrap" id="spot-img-wrap">
-              <img id="spot-img" src="assets/img/mario_2d.jpg" alt="Super Mario 2D" />
-            </div>
-            <div>
-              <div class="spotlight-tag" id="spot-tag">AYUDÓ A CONCENTRARSE · BECKER 2024</div>
-              <div class="spotlight-name" id="spot-name">Jugar Super Mario 2D (8 semanas)</div>
-              <div class="spotlight-plain" id="spot-plain">Fue la actividad con mayor mejora en atención sostenida.</div>
-            </div>
-          </div>
-          <div class="spotlight-stat" id="spot-stat">Efecto: d = +0.36 [0.07, 0.66] · 40 personas · Atención</div>
-        </div>
+      <div class="hero-linear">
+        <div class="sec-kicker">01 — El punto clave</div>
+        <h1 class="hero-title">¿De verdad todas las pantallas hacen mal a la mente?</h1>
+        <div class="hairline"></div>
+        <p class="lead">
+          Solemos escuchar que «pasar mucho tiempo frente a una pantalla» daña la concentración.
+          Pero al revisar cuatro estudios científicos recientes, el resultado es mucho más claro:
+          <strong>no importa solo cuánto tiempo miras una pantalla, sino qué haces en ella.</strong>
+        </p>
+        <p class="lead" style="margin-top:12px;">
+          Un videojuego que te obliga a pensar y resolver retos no afecta al cerebro igual que
+          deslizar videos cortos sin parar durante 10 minutos.
+        </p>
       </div>
 
       <!-- 4 Hallazgos en lenguaje cotidiano -->
@@ -850,23 +803,7 @@
       tooltip.setAttribute("aria-hidden", "true");
     }
 
-    function updateSpotlight(item) {
-      const col = COLOR_MAP[item.tipo] || "#2DD4BF";
-      const wrap = document.getElementById("spot-img-wrap");
-      const img = document.getElementById("spot-img");
-      img.onerror = () => { if (item.fallback && img.src !== item.fallback) img.src = item.fallback; };
-      img.src = item.img;
-      img.alt = item.label;
-      wrap.style.borderColor = col;
-      wrap.classList.remove("pop");
-      void wrap.offsetWidth;
-      wrap.classList.add("pop");
-      document.getElementById("spot-tag").textContent = `${TAG_MAP[item.tipo] || item.tipo} · ${item.estudio.toUpperCase()}`;
-      document.getElementById("spot-tag").style.color = col;
-      document.getElementById("spot-name").textContent = item.label;
-      document.getElementById("spot-plain").textContent = item.plain || item.note;
-      document.getElementById("spot-stat").textContent = item.fullStat || item.note;
-    }
+    function updateSpotlight() {}
 
     // === GALLERY (SECTION 05) ===
     function renderGallery() {
@@ -878,7 +815,9 @@
         const card = document.createElement("div");
         card.className = `stim-card ${muted ? "muted" : ""}`;
         card.innerHTML = `
-          <img class="stim-thumb" src="${item.img}" onerror="this.src='${item.fallback}'" alt="${item.label}" />
+          <div class="photo-frame" style="width:68px;height:68px;border-color:${col}">
+            <img src="${item.img}" onerror="this.src='${item.fallback}'" alt="${item.label}" />
+          </div>
           <div>
             <div class="stim-title">${item.label}</div>
             <div class="stim-plain">${item.plain}</div>
