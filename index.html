@@ -920,8 +920,8 @@
     </a>
     <nav class="topbar-nav" aria-label="Navegación principal">
       <a href="#sec-graficos">Gráficos</a>
-      <a href="#sec-conclusiones">Conclusiones</a>
       <a href="#sec-galeria">Actividades</a>
+      <a href="#sec-conclusiones">Conclusiones</a>
       <a href="#sec-estudios">Estudios</a>
       <span class="topbar-meta">4 ESTUDIOS · 9 ACTIVIDADES</span>
     </nav>
@@ -929,48 +929,8 @@
 
   <main class="container" id="top">
 
-    <!-- ================================================================
-         PORTADA EDITORIAL + SELECTOR DE CATEGORÍAS
-         ================================================================ -->
-    <section class="hero-editorial" aria-labelledby="page-title">
-      <div class="hero-top">
-        <div>
-          <!-- 4-Cell Counter Box (Synced with gallery filters below) -->
-          <div class="index-matrix" id="index-matrix" role="group" aria-label="Filtrar actividades por resultado">
-            <button class="idx-cell active" data-filter="all" aria-pressed="true">
-              <span class="idx-code">Todas</span>
-              <span class="idx-count">9</span>
-            </button>
-            <button class="idx-cell" data-filter="Mejora" aria-pressed="false" title="Actividades que ayudaron (+)">
-              <span class="idx-code">MEJ</span>
-              <span class="idx-count">4</span>
-            </button>
-            <button class="idx-cell" data-filter="Control/Neutro" aria-pressed="false" title="Actividades sin cambio claro">
-              <span class="idx-code">NEU</span>
-              <span class="idx-count">4</span>
-            </button>
-            <button class="idx-cell" data-filter="Deterioro" aria-pressed="false" title="Actividades que perjudicaron (−)">
-              <span class="idx-code">DET</span>
-              <span class="idx-count">1</span>
-            </button>
-          </div>
-
-          <h1 class="hero-display" id="page-title">Pantallas y Mente</h1>
-        </div>
-
-        <div>
-          <p class="hero-statement">
-            No importa solo cuánto tiempo miras una pantalla, sino qué haces en ella y si te mantiene activo o en piloto automático.
-          </p>
-          <a href="#sec-graficos" class="hero-cta">
-            Explorar los 4 estudios <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <!-- 4 Hallazgos ejecutivos en lenguaje cotidiano -->
-    <section aria-label="Indicadores principales" style="margin-top: 44px;">
+    <section aria-label="Indicadores principales" style="margin-top: 32px;">
       <div class="kpi-strip">
         <div class="kpi-cell">
           <div class="kpi-num" style="color: var(--teal);">+0.36</div>
@@ -998,7 +958,7 @@
       <section class="spread" id="sec-forest">
         <div class="hero-linear" style="margin-bottom: 28px;">
           <div class="sec-kicker">01 — ¿Qué ayuda y qué distrae?</div>
-          <h2 class="sec-title">No es la pantalla: es si te mantiene activo o en piloto automático.</h2>
+          <h1 class="sec-title">No es la pantalla: es si te mantiene activo o en piloto automático.</h1>
           <div class="hairline"></div>
           <p class="lead">
             Cuando una actividad exige atención activa —como avanzar niveles en <strong>Super Mario</strong>— o cuando
@@ -1197,6 +1157,28 @@
     </div>
 
     <!-- ================================================================
+         ACTIVIDADES EVALUADAS (GALERÍA MOSAICO 8-BIT)
+         ================================================================ -->
+    <section class="gallery-section" id="sec-galeria" aria-label="Galería de las 9 actividades reales evaluadas" style="padding-top: 40px;">
+      <div class="gallery-toolbar" style="margin-top: 0;">
+        <div class="toolbar-label">Actividades evaluadas<sup>9</sup></div>
+
+        <div class="toolbar-filters" id="toolbar-filters" role="group" aria-label="Filtrar por efecto cognitivo">
+          <button class="filter-link active" data-filter="all" aria-pressed="true">Todas<sup>9</sup></button>
+          <button class="filter-link" data-filter="Mejora" aria-pressed="false">Ayudaron<sup>4</sup></button>
+          <button class="filter-link" data-filter="Control/Neutro" aria-pressed="false">Sin cambio<sup>4</sup></button>
+          <button class="filter-link" data-filter="Deterioro" aria-pressed="false">Perjudicaron<sup>1</sup></button>
+        </div>
+
+        <div class="toolbar-views" id="toolbar-views">
+          <span class="view-link active" aria-current="true">Mosaico</span>
+        </div>
+      </div>
+
+      <div class="gallery-canvas view-mosaic count-9" id="gallery-canvas" style="margin-top: 28px;"></div>
+    </section>
+
+    <!-- ================================================================
          BLOQUE EDITORIAL A — CONCLUSIONES CLAVE (01–03)
          ================================================================ -->
     <section class="editorial-index" id="sec-conclusiones" aria-labelledby="heading-conclusiones">
@@ -1229,28 +1211,6 @@
           <div class="cap-num">03</div>
         </div>
       </div>
-    </section>
-
-    <!-- ================================================================
-         ACTIVIDADES EVALUADAS (GALERÍA MOSAICO 8-BIT)
-         ================================================================ -->
-    <section class="gallery-section" id="sec-galeria" aria-label="Galería de las 9 actividades reales evaluadas">
-      <div class="gallery-toolbar" style="margin-top: 12px;">
-        <div class="toolbar-label">Actividades evaluadas<sup>9</sup></div>
-
-        <div class="toolbar-filters" id="toolbar-filters" role="group" aria-label="Filtrar por efecto cognitivo">
-          <button class="filter-link active" data-filter="all" aria-pressed="true">Todas<sup>9</sup></button>
-          <button class="filter-link" data-filter="Mejora" aria-pressed="false">Ayudaron<sup>4</sup></button>
-          <button class="filter-link" data-filter="Control/Neutro" aria-pressed="false">Sin cambio<sup>4</sup></button>
-          <button class="filter-link" data-filter="Deterioro" aria-pressed="false">Perjudicaron<sup>1</sup></button>
-        </div>
-
-        <div class="toolbar-views" id="toolbar-views">
-          <span class="view-link active" aria-current="true">Mosaico</span>
-        </div>
-      </div>
-
-      <div class="gallery-canvas view-mosaic count-9" id="gallery-canvas" style="margin-top: 28px;"></div>
     </section>
 
     <!-- ================================================================
