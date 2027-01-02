@@ -328,7 +328,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(140deg, rgba(75, 40, 98, 0.30), rgba(192, 132, 252, 0.12));
+      background: linear-gradient(140deg, rgba(75, 40, 98, 0.16), rgba(192, 132, 252, 0.08));
       mix-blend-mode: color;
       pointer-events: none;
       transition: opacity 0.3s ease;
@@ -338,15 +338,16 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: saturate(0.90) contrast(1.04) brightness(0.95);
+      image-rendering: pixelated;
+      filter: saturate(0.98) contrast(1.03);
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
     }
     .work-item:hover .work-media::after {
-      opacity: 0.15;
+      opacity: 0;
     }
     .work-item:hover .work-media img {
       transform: scale(1.035);
-      filter: saturate(1.04) contrast(1.06) brightness(1);
+      filter: saturate(1.06) contrast(1.05);
     }
 
     .work-caption {
@@ -918,9 +919,9 @@
       folio <span>Pantallas y Mente</span>
     </a>
     <nav class="topbar-nav" aria-label="Navegación principal">
-      <a href="#sec-galeria">Actividades</a>
-      <a href="#sec-conclusiones">Conclusiones</a>
       <a href="#sec-graficos">Gráficos</a>
+      <a href="#sec-conclusiones">Conclusiones</a>
+      <a href="#sec-galeria">Actividades</a>
       <a href="#sec-estudios">Estudios</a>
       <span class="topbar-meta">4 ESTUDIOS · 9 ACTIVIDADES</span>
     </nav>
@@ -929,7 +930,7 @@
   <main class="container" id="top">
 
     <!-- ================================================================
-         PORTADA EDITORIAL + SELECTOR DE FILTROS Y VISTAS
+         PORTADA EDITORIAL + SELECTOR DE CATEGORÍAS
          ================================================================ -->
     <section class="hero-editorial" aria-labelledby="page-title">
       <div class="hero-top">
@@ -966,35 +967,10 @@
           </a>
         </div>
       </div>
-
-      <!-- Filter & View-Switcher Bar -->
-      <div class="gallery-toolbar" id="sec-galeria">
-        <div class="toolbar-label">Actividades evaluadas<sup>9</sup></div>
-
-        <div class="toolbar-filters" id="toolbar-filters" role="group" aria-label="Filtrar por efecto cognitivo">
-          <button class="filter-link active" data-filter="all" aria-pressed="true">Todas<sup>9</sup></button>
-          <button class="filter-link" data-filter="Mejora" aria-pressed="false">Ayudaron<sup>4</sup></button>
-          <button class="filter-link" data-filter="Control/Neutro" aria-pressed="false">Sin cambio<sup>4</sup></button>
-          <button class="filter-link" data-filter="Deterioro" aria-pressed="false">Perjudicaron<sup>1</sup></button>
-        </div>
-
-        <div class="toolbar-views" id="toolbar-views" role="group" aria-label="Cambiar vista de galería">
-          <button class="view-link active" data-view="mosaic" aria-pressed="true">Mosaico</button>
-          <button class="view-link" data-view="grid" aria-pressed="false">Grilla</button>
-          <button class="view-link" data-view="strip" aria-pressed="false">Tira</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         GALERÍA ASIMÉTRICA INTERACTIVA (MOSAICO / GRILLA / TIRA)
-         ================================================================ -->
-    <section class="gallery-section" aria-label="Galería de las 9 actividades reales evaluadas">
-      <div class="gallery-canvas view-mosaic count-9" id="gallery-canvas"></div>
     </section>
 
     <!-- 4 Hallazgos ejecutivos en lenguaje cotidiano -->
-    <section aria-label="Indicadores principales">
+    <section aria-label="Indicadores principales" style="margin-top: 44px;">
       <div class="kpi-strip">
         <div class="kpi-cell">
           <div class="kpi-num" style="color: var(--teal);">+0.36</div>
@@ -1011,41 +987,6 @@
         <div class="kpi-cell">
           <div class="kpi-num">9,855</div>
           <div class="kpi-lbl"><strong>A largo plazo (2 años):</strong> solo los videojuegos se asociaron a una ligera mejora en inteligencia.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         BLOQUE EDITORIAL A — CONCLUSIONES CLAVE (01–03)
-         ================================================================ -->
-    <section class="editorial-index" id="sec-conclusiones" aria-labelledby="heading-conclusiones">
-      <h2 class="editorial-index-heading" id="heading-conclusiones">Conclusiones clave</h2>
-      <div class="cap-list">
-        <div class="cap-row clickable" data-jump="#sec-dumbbell" tabindex="0" role="link">
-          <div class="cap-spacer">Ver gráfico →</div>
-          <div class="cap-title">Atención activa</div>
-          <div class="cap-desc">
-            Jugar <strong>Super Mario 2D (+0.36)</strong> y <strong>3D (+0.25)</strong> durante 8 semanas entrenó la atención sostenida mejor que leer en un Kindle, y los videojuegos fueron la única pantalla asociada a un aumento real en inteligencia a 2 años (<strong>β = +0.17</strong>).
-          </div>
-          <div class="cap-num">01</div>
-        </div>
-
-        <div class="cap-row clickable" data-jump="#sec-waffle" tabindex="0" role="link">
-          <div class="cap-spacer">Ver gráfico →</div>
-          <div class="cap-title">Desconexión móvil</div>
-          <div class="cap-desc">
-            Bloquear el internet del celular durante 2 semanas mejoró la atención sostenida (<strong>+0.23</strong>, equivalente a revertir ~10 años de declive por edad), aunque casi la mitad no instaló el bloqueo y solo <strong>1 de cada 4</strong> cumplió al menos 10 días.
-          </div>
-          <div class="cap-num">02</div>
-        </div>
-
-        <div class="cap-row clickable" data-jump="#sec-forest" tabindex="0" role="link">
-          <div class="cap-spacer">Ver gráfico →</div>
-          <div class="cap-title">Scroll corto</div>
-          <div class="cap-desc">
-            Solo <strong>10 minutos en TikTok</strong> afectaron fuertemente la memoria para recordar tareas pendientes justo después (<strong>d = −1.62</strong>, n = 15), mientras que ver un video continuo en <strong>YouTube (0.00)</strong> no provocó ese deterioro.
-          </div>
-          <div class="cap-num">03</div>
         </div>
       </div>
     </section>
@@ -1086,7 +1027,7 @@
               <span class="legend-item"><span class="swatch" style="background:var(--coral)"></span>Perjudicó (−)</span>
             </div>
 
-            <svg id="forest-svg" viewBox="0 0 740 310" width="100%" style="display:block; overflow:visible;"></svg>
+            <svg id="forest-svg" viewBox="0 0 800 365" width="100%" style="display:block; overflow:visible;"></svg>
 
             <div class="fig-footer">
               <div class="fig-id">FIG. 01A</div>
@@ -1254,6 +1195,63 @@
         </div>
       </section>
     </div>
+
+    <!-- ================================================================
+         BLOQUE EDITORIAL A — CONCLUSIONES CLAVE (01–03)
+         ================================================================ -->
+    <section class="editorial-index" id="sec-conclusiones" aria-labelledby="heading-conclusiones">
+      <h2 class="editorial-index-heading" id="heading-conclusiones">Conclusiones clave</h2>
+      <div class="cap-list">
+        <div class="cap-row clickable" data-jump="#sec-dumbbell" tabindex="0" role="link">
+          <div class="cap-spacer">Ver gráfico →</div>
+          <div class="cap-title">Atención activa</div>
+          <div class="cap-desc">
+            Jugar <strong>Super Mario 2D (+0.36)</strong> y <strong>3D (+0.25)</strong> durante 8 semanas entrenó la atención sostenida mejor que leer en un Kindle, y los videojuegos fueron la única pantalla asociada a un aumento real en inteligencia a 2 años (<strong>β = +0.17</strong>).
+          </div>
+          <div class="cap-num">01</div>
+        </div>
+
+        <div class="cap-row clickable" data-jump="#sec-waffle" tabindex="0" role="link">
+          <div class="cap-spacer">Ver gráfico →</div>
+          <div class="cap-title">Desconexión móvil</div>
+          <div class="cap-desc">
+            Bloquear el internet del celular durante 2 semanas mejoró la atención sostenida (<strong>+0.23</strong>, equivalente a revertir ~10 años de declive por edad), aunque casi la mitad no instaló el bloqueo y solo <strong>1 de cada 4</strong> cumplió al menos 10 días.
+          </div>
+          <div class="cap-num">02</div>
+        </div>
+
+        <div class="cap-row clickable" data-jump="#sec-forest" tabindex="0" role="link">
+          <div class="cap-spacer">Ver gráfico →</div>
+          <div class="cap-title">Scroll corto</div>
+          <div class="cap-desc">
+            Solo <strong>10 minutos en TikTok</strong> afectaron fuertemente la memoria para recordar tareas pendientes justo después (<strong>d = −1.62</strong>, n = 15), mientras que ver un video continuo en <strong>YouTube (0.00)</strong> no provocó ese deterioro.
+          </div>
+          <div class="cap-num">03</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ACTIVIDADES EVALUADAS (GALERÍA MOSAICO 8-BIT)
+         ================================================================ -->
+    <section class="gallery-section" id="sec-galeria" aria-label="Galería de las 9 actividades reales evaluadas">
+      <div class="gallery-toolbar" style="margin-top: 12px;">
+        <div class="toolbar-label">Actividades evaluadas<sup>9</sup></div>
+
+        <div class="toolbar-filters" id="toolbar-filters" role="group" aria-label="Filtrar por efecto cognitivo">
+          <button class="filter-link active" data-filter="all" aria-pressed="true">Todas<sup>9</sup></button>
+          <button class="filter-link" data-filter="Mejora" aria-pressed="false">Ayudaron<sup>4</sup></button>
+          <button class="filter-link" data-filter="Control/Neutro" aria-pressed="false">Sin cambio<sup>4</sup></button>
+          <button class="filter-link" data-filter="Deterioro" aria-pressed="false">Perjudicaron<sup>1</sup></button>
+        </div>
+
+        <div class="toolbar-views" id="toolbar-views">
+          <span class="view-link active" aria-current="true">Mosaico</span>
+        </div>
+      </div>
+
+      <div class="gallery-canvas view-mosaic count-9" id="gallery-canvas" style="margin-top: 28px;"></div>
+    </section>
 
     <!-- ================================================================
          BLOQUE EDITORIAL B — LOS 4 ESTUDIOS CIENTÍFICOS (01–04)
@@ -1550,8 +1548,8 @@
       else if (forestSort === "n_desc") rows.sort((a, b) => b.n - a.n);
       else rows.sort((a, b) => a.estudio.localeCompare(b.estudio));
 
-      const leftM = 215, rightM = 130, topM = 22, rowH = 42;
-      const plotW = 740 - leftM - rightM;
+      const leftM = 280, rightM = 148, topM = 24, rowH = 52;
+      const plotW = 800 - leftM - rightM;
       const minX = -2.5, maxX = 1.0;
       const xScale = v => leftM + ((v - minX) / (maxX - minX)) * plotW;
       const zeroX = xScale(0);
@@ -1564,7 +1562,7 @@
         const x = xScale(t), isZero = t === 0;
         html += `
           <line x1="${x}" y1="${topM - 8}" x2="${x}" y2="${topM + rows.length * rowH}" stroke="${isZero ? '#FAF5FF' : 'rgba(233,213,255,0.2)'}" stroke-width="${isZero ? 1.5 : 1}" stroke-dasharray="${isZero ? '' : '3 3'}" />
-          <text x="${x}" y="${topM + rows.length * rowH + 18}" text-anchor="middle" fill="#DFCFF0" font-size="11" font-family="JetBrains Mono">${t.toFixed(1)}</text>
+          <text x="${x}" y="${topM + rows.length * rowH + 22}" text-anchor="middle" fill="#DFCFF0" font-size="12.5" font-family="JetBrains Mono">${t.toFixed(1)}</text>
         `;
       });
 
@@ -1574,12 +1572,12 @@
         const xLow = xScale(r.low), xHigh = xScale(r.high), xD = xScale(r.d);
         html += `
           <g class="forest-row" data-id="${r.id}">
-            <rect class="forest-bg" x="0" y="${y - 18}" width="740" height="36" fill="transparent" />
-            <text x="${leftM - 10}" y="${y - 2}" text-anchor="end" fill="#FAF5FF" font-size="12" font-weight="500">${r.label}</text>
-            <text x="${leftM - 10}" y="${y + 12}" text-anchor="end" fill="#DFCFF0" font-size="10">${r.estudio} · ${r.dominio}</text>
-            <line x1="${xLow}" y1="${y}" x2="${xHigh}" y2="${y}" stroke="${col}" stroke-width="3" stroke-linecap="round" />
-            <circle class="forest-dot" cx="${xD}" cy="${y}" r="6" fill="${col}" stroke="#3B1E4F" stroke-width="2" />
-            <text x="${740 - rightM + 10}" y="${y + 4}" fill="${col}" font-size="11.5" font-weight="600" font-family="JetBrains Mono">${r.d >= 0 ? '+' : ''}${r.d.toFixed(2)} (n=${r.n})</text>
+            <rect class="forest-bg" x="0" y="${y - 23}" width="800" height="46" fill="transparent" />
+            <text x="${leftM - 14}" y="${y - 2}" text-anchor="end" fill="#FAF5FF" font-size="15.5" font-weight="600">${r.label}</text>
+            <text x="${leftM - 14}" y="${y + 15}" text-anchor="end" fill="#DFCFF0" font-size="12.5">${r.estudio} · ${r.dominio}</text>
+            <line x1="${xLow}" y1="${y}" x2="${xHigh}" y2="${y}" stroke="${col}" stroke-width="3.4" stroke-linecap="round" />
+            <circle class="forest-dot" cx="${xD}" cy="${y}" r="6.5" fill="${col}" stroke="#3B1E4F" stroke-width="2" />
+            <text x="${800 - rightM + 12}" y="${y + 5}" fill="${col}" font-size="13.5" font-weight="600" font-family="JetBrains Mono">${r.d >= 0 ? '+' : ''}${r.d.toFixed(2)} (n=${r.n})</text>
           </g>
         `;
       });
@@ -1792,11 +1790,14 @@
     }
 
     // === CONTROLS ===
-    document.querySelectorAll("#index-matrix .idx-cell, #toolbar-filters .filter-link").forEach(btn => {
-      btn.addEventListener("click", () => setFilter(btn.dataset.filter));
+    document.querySelectorAll("#index-matrix .idx-cell").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setFilter(btn.dataset.filter);
+        jumpToSection("#sec-galeria");
+      });
     });
-    document.querySelectorAll("#toolbar-views .view-link").forEach(btn => {
-      btn.addEventListener("click", () => setView(btn.dataset.view));
+    document.querySelectorAll("#toolbar-filters .filter-link").forEach(btn => {
+      btn.addEventListener("click", () => setFilter(btn.dataset.filter));
     });
     document.querySelectorAll(".cap-row.clickable").forEach(row => {
       row.addEventListener("click", () => jumpToSection(row.dataset.jump));
