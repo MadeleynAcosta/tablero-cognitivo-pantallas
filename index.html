@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pantallas y Mente · Historia Visual Interactiva</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%234B2862'/%3E%3Crect x='4' y='4' width='24' height='24' fill='none' stroke='%23FAF5FF' stroke-width='1.5'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Inter,sans-serif' font-size='14' fill='%23FAF5FF'%3Ef%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="Tablero editorial interactivo que compara 4 estudios científicos y 9 actividades reales sobre el impacto de pantallas, videojuegos y desconexión móvil en la atención y la memoria." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-main: #4B2862;
@@ -14,9 +16,10 @@
       --bg-panel: #532D6D;
       --bg-panel-hover: #5E357B;
       --border: rgba(233, 213, 255, 0.24);
-      --border-strong: rgba(250, 245, 255, 0.55);
+      --border-strong: rgba(250, 245, 255, 0.62);
       --ink: #FAF5FF;
       --ink-muted: #DFCFF0;
+      --ink-subtle: rgba(223, 207, 240, 0.72);
       --teal: #2DD4BF;
       --coral: #FB923C;
       --lavender: #C084FC;
@@ -33,50 +36,644 @@
       font-family: var(--font-sans);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
+    a { color: inherit; }
+    button { font-family: inherit; }
 
+    /* ================================================================
+       TOPBAR
+       ================================================================ */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(59, 30, 79, 0.94);
-      backdrop-filter: blur(10px);
+      z-index: 50;
+      background: rgba(59, 30, 79, 0.92);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 28px;
+      padding: 13px 32px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 20px;
       flex-wrap: wrap;
     }
     .topbar-brand {
-      font-size: 0.95rem;
-      font-weight: 700;
+      font-size: 0.94rem;
+      font-weight: 600;
       letter-spacing: -0.01em;
+      text-decoration: none;
     }
     .topbar-brand span {
       font-weight: 400;
       color: var(--ink-muted);
-      margin-left: 8px;
-      padding-left: 10px;
+      margin-left: 10px;
+      padding-left: 12px;
       border-left: 1px solid var(--border);
     }
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .topbar-nav a {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+    .topbar-nav a:hover { color: var(--ink); }
     .topbar-meta {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
+      color: var(--ink-subtle);
+      padding-left: 18px;
+      border-left: 1px solid var(--border);
+    }
+    @media (max-width: 780px) {
+      .topbar { padding: 12px 20px; }
+      .topbar-meta { display: none; }
+    }
+
+    /* ================================================================
+       MAIN CONTAINER
+       ================================================================ */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px 96px;
+    }
+    @media (max-width: 680px) {
+      .container { padding: 0 20px 72px; }
+    }
+
+    /* ================================================================
+       HERO — SWISS EDITORIAL INDEX HEADER
+       ================================================================ */
+    .hero-editorial {
+      padding: 64px 0 0;
+    }
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 440px);
+      gap: 44px;
+      align-items: end;
+    }
+    @media (max-width: 880px) {
+      .hero-editorial { padding-top: 48px; }
+      .hero-top {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        align-items: start;
+      }
+    }
+
+    /* 4-Cell Category Counter Box (matching reference screenshot 2) */
+    .index-matrix {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      margin-bottom: 22px;
+    }
+    .idx-cell {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--ink);
+      min-width: 58px;
+      padding: 9px 13px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .idx-cell:last-child { border-right: none; }
+    .idx-cell:hover {
+      background: rgba(250, 245, 255, 0.1);
+    }
+    .idx-cell.active {
+      background: var(--ink);
+      color: var(--bg-deep);
+    }
+    .idx-code {
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+    .idx-cell.active .idx-code { font-weight: 600; }
+    .idx-count {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      line-height: 1;
+      opacity: 0.78;
+      font-variant-numeric: tabular-nums;
+    }
+    .idx-cell.active .idx-count { opacity: 0.9; }
+
+    .hero-display {
+      font-size: clamp(2.85rem, 6.2vw, 4.9rem);
+      font-weight: 400;
+      line-height: 0.97;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+
+    .hero-statement {
+      font-size: clamp(1.12rem, 1.85vw, 1.48rem);
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: -0.018em;
+      color: var(--ink);
+      padding-bottom: 4px;
+    }
+    .hero-statement strong {
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 12px;
+      font-size: 0.94rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: color 0.18s ease, border-color 0.18s ease, gap 0.18s ease;
+    }
+    .hero-cta:hover {
+      color: var(--ink);
+      border-bottom-color: var(--border-strong);
+      gap: 11px;
+    }
+
+    /* Gallery Toolbar: Selected work^9 | ( All^9 ) ... | ( Mosaic ) Grid Strip */
+    .gallery-toolbar {
+      margin-top: 48px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: baseline;
+      gap: 24px;
+    }
+    @media (max-width: 920px) {
+      .gallery-toolbar {
+        margin-top: 40px;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+    .toolbar-label {
+      font-size: 0.98rem;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .toolbar-label sup,
+    .filter-link sup {
+      font-family: var(--font-mono);
+      font-size: 0.66em;
+      vertical-align: super;
+      margin-left: 2px;
       color: var(--ink-muted);
     }
-
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 28px 80px;
+    .toolbar-filters {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    @media (max-width: 920px) {
+      .toolbar-filters { justify-content: flex-start; gap: 14px; }
+    }
+    .toolbar-views {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      justify-self: end;
+    }
+    @media (max-width: 920px) {
+      .toolbar-views { justify-self: start; }
     }
 
+    .filter-link,
+    .view-link {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 2px 0;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: color 0.16s ease;
+      white-space: nowrap;
+    }
+    .filter-link:hover,
+    .view-link:hover {
+      color: var(--ink);
+    }
+    .filter-link.active,
+    .view-link.active {
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .filter-link.active::before,
+    .view-link.active::before {
+      content: "( ";
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+    .filter-link.active::after,
+    .view-link.active::after {
+      content: " )";
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    /* ================================================================
+       EDITORIAL GALLERY: MOSAIC / GRID / STRIP (Reference Screenshot 1)
+       ================================================================ */
+    .gallery-section {
+      padding: 28px 0 68px;
+    }
+
+    /* Shared figure item styling — pure typography, sharp corners, no box chrome */
+    .work-item {
+      cursor: pointer;
+      transition: opacity 0.25s ease;
+    }
+    .work-media {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-deep);
+      width: 100%;
+    }
+    .work-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(140deg, rgba(75, 40, 98, 0.30), rgba(192, 132, 252, 0.12));
+      mix-blend-mode: color;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .work-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.90) contrast(1.04) brightness(0.95);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+    }
+    .work-item:hover .work-media::after {
+      opacity: 0.15;
+    }
+    .work-item:hover .work-media img {
+      transform: scale(1.035);
+      filter: saturate(1.04) contrast(1.06) brightness(1);
+    }
+
+    .work-caption {
+      margin-top: 11px;
+    }
+    .work-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .work-title {
+      font-size: 0.96rem;
+      font-weight: 500;
+      letter-spacing: -0.012em;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .work-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+    }
+    .work-meta .metric-pill {
+      font-weight: 600;
+      margin-left: 4px;
+    }
+    .work-desc {
+      margin-top: 4px;
+      font-size: 0.87rem;
+      line-height: 1.44;
+      color: var(--ink-muted);
+      max-width: 44ch;
+    }
+
+    /* VIEW 1: MOSAIC (Asymmetric 12-column Swiss editorial rhythm) */
+    .gallery-canvas.view-mosaic {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: 24px;
+      row-gap: 64px;
+      align-items: start;
+    }
+    /* 9-item curated composition (Row 1 exact mirror of reference screenshot 1) */
+    .view-mosaic.count-9 .m-slot-0 { grid-column: 1 / span 5; }
+    .view-mosaic.count-9 .m-slot-0 .work-media { aspect-ratio: 4 / 4.65; }
+
+    .view-mosaic.count-9 .m-slot-1 { grid-column: 7 / span 3; margin-top: 138px; }
+    .view-mosaic.count-9 .m-slot-1 .work-media { aspect-ratio: 1 / 1.05; }
+
+    .view-mosaic.count-9 .m-slot-2 { grid-column: 10 / span 3; }
+    .view-mosaic.count-9 .m-slot-2 .work-media { aspect-ratio: 4 / 3.15; }
+
+    /* Row 2 mirrored cadence */
+    .view-mosaic.count-9 .m-slot-3 { grid-column: 1 / span 3; margin-top: 76px; }
+    .view-mosaic.count-9 .m-slot-3 .work-media { aspect-ratio: 1 / 1; }
+
+    .view-mosaic.count-9 .m-slot-4 { grid-column: 5 / span 5; }
+    .view-mosaic.count-9 .m-slot-4 .work-media { aspect-ratio: 4 / 3.05; }
+
+    .view-mosaic.count-9 .m-slot-5 { grid-column: 10 / span 3; margin-top: 48px; }
+    .view-mosaic.count-9 .m-slot-5 .work-media { aspect-ratio: 1 / 1; }
+
+    /* Row 3 closing balance */
+    .view-mosaic.count-9 .m-slot-6 { grid-column: 1 / span 4; }
+    .view-mosaic.count-9 .m-slot-6 .work-media { aspect-ratio: 4 / 3; }
+
+    .view-mosaic.count-9 .m-slot-7 { grid-column: 6 / span 3; margin-top: 62px; }
+    .view-mosaic.count-9 .m-slot-7 .work-media { aspect-ratio: 1 / 1; }
+
+    .view-mosaic.count-9 .m-slot-8 { grid-column: 9 / span 4; }
+    .view-mosaic.count-9 .m-slot-8 .work-media { aspect-ratio: 4 / 4.25; }
+
+    /* 4-item filtered Mosaic composition */
+    .view-mosaic.count-4 .m-slot-0 { grid-column: 1 / span 5; }
+    .view-mosaic.count-4 .m-slot-0 .work-media { aspect-ratio: 4 / 4.2; }
+    .view-mosaic.count-4 .m-slot-1 { grid-column: 7 / span 3; margin-top: 104px; }
+    .view-mosaic.count-4 .m-slot-1 .work-media { aspect-ratio: 1 / 1; }
+    .view-mosaic.count-4 .m-slot-2 { grid-column: 10 / span 3; }
+    .view-mosaic.count-4 .m-slot-2 .work-media { aspect-ratio: 4 / 3.2; }
+    .view-mosaic.count-4 .m-slot-3 { grid-column: 2 / span 6; }
+    .view-mosaic.count-4 .m-slot-3 .work-media { aspect-ratio: 16 / 10; }
+
+    /* 1-item filtered Mosaic composition */
+    .view-mosaic.count-1 .m-slot-0 {
+      grid-column: 1 / span 12;
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 44px;
+      align-items: end;
+    }
+    .view-mosaic.count-1 .m-slot-0 .work-media { aspect-ratio: 4 / 4.4; }
+    .view-mosaic.count-1 .m-slot-0 .work-title { font-size: 1.55rem; font-weight: 400; }
+    .view-mosaic.count-1 .m-slot-0 .work-desc { font-size: 1.02rem; max-width: 52ch; margin-top: 10px; }
+
+    @media (max-width: 960px) {
+      .gallery-canvas.view-mosaic {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 40px;
+      }
+      .gallery-canvas.view-mosaic .work-item {
+        grid-column: auto !important;
+        margin-top: 0 !important;
+        display: block !important;
+      }
+      .gallery-canvas.view-mosaic .work-item:nth-child(even) {
+        margin-top: 32px !important;
+      }
+      .gallery-canvas.view-mosaic .work-media {
+        aspect-ratio: 4 / 3.6 !important;
+      }
+    }
+    @media (max-width: 600px) {
+      .gallery-canvas.view-mosaic {
+        grid-template-columns: 1fr;
+        row-gap: 34px;
+      }
+      .gallery-canvas.view-mosaic .work-item:nth-child(even) {
+        margin-top: 0 !important;
+      }
+    }
+
+    /* VIEW 2: GRID (Clean uniform 3-column architectural grid) */
+    .gallery-canvas.view-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 38px 24px;
+    }
+    .gallery-canvas.view-grid .work-media {
+      aspect-ratio: 4 / 3;
+    }
+    @media (max-width: 880px) {
+      .gallery-canvas.view-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 580px) {
+      .gallery-canvas.view-grid { grid-template-columns: 1fr; }
+    }
+
+    /* VIEW 3: STRIP (Full-width horizontal-rule editorial index) */
+    .gallery-canvas.view-strip {
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-canvas.view-strip .work-item {
+      display: grid;
+      grid-template-columns: 96px minmax(180px, 1.1fr) minmax(220px, 1.6fr) auto;
+      gap: 24px;
+      align-items: center;
+      padding: 18px 8px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.16s ease;
+    }
+    .gallery-canvas.view-strip .work-item:hover {
+      background: rgba(250, 245, 255, 0.045);
+    }
+    .gallery-canvas.view-strip .work-media {
+      width: 96px;
+      height: 68px;
+      aspect-ratio: auto;
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .gallery-canvas.view-strip .work-caption {
+      display: contents;
+    }
+    .gallery-canvas.view-strip .work-head {
+      display: contents;
+    }
+    .gallery-canvas.view-strip .work-title {
+      font-size: 1.04rem;
+      font-weight: 400;
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .gallery-canvas.view-strip .work-desc {
+      margin-top: 0;
+      grid-column: 3;
+      grid-row: 1;
+      max-width: 48ch;
+    }
+    .gallery-canvas.view-strip .work-meta {
+      grid-column: 4;
+      grid-row: 1;
+      text-align: right;
+      font-size: 0.78rem;
+    }
+    @media (max-width: 820px) {
+      .gallery-canvas.view-strip .work-item {
+        grid-template-columns: 76px 1fr;
+        gap: 6px 16px;
+      }
+      .gallery-canvas.view-strip .work-media { width: 76px; height: 58px; grid-column: 1; grid-row: 1 / span 3; }
+      .gallery-canvas.view-strip .work-title { grid-column: 2; grid-row: 1; text-align: left; }
+      .gallery-canvas.view-strip .work-desc { grid-column: 2; grid-row: 2; text-align: left; }
+      .gallery-canvas.view-strip .work-meta { grid-column: 2; grid-row: 3; text-align: left; }
+    }
+
+    /* ================================================================
+       EXECUTIVE 4-KPI STRIP
+       ================================================================ */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    @media (max-width: 800px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi-cell {
+      padding: 24px 20px;
+      border-right: 1px solid var(--border);
+      transition: background 0.2s ease;
+    }
+    .kpi-cell:last-child { border-right: none; }
+    @media (max-width: 800px) {
+      .kpi-cell:nth-child(2) { border-right: none; }
+      .kpi-cell:nth-child(1),
+      .kpi-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
+    }
+    .kpi-cell:hover { background: rgba(250, 245, 255, 0.04); }
+    .kpi-num {
+      font-size: clamp(1.95rem, 3vw, 2.75rem);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-lbl {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+    .kpi-lbl strong { color: var(--ink); font-weight: 500; }
+
+    /* ================================================================
+       CAPABILITIES-STYLE NUMBERED EDITORIAL ROWS (Reference Screenshot 3)
+       ================================================================ */
+    .editorial-index {
+      padding: 64px 0 36px;
+    }
+    .editorial-index.closing {
+      padding-bottom: 24px;
+    }
+    .editorial-index-heading {
+      font-size: 1.02rem;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      margin-bottom: 26px;
+    }
+    .cap-list {
+      border-top: 1px solid var(--border);
+    }
+    .cap-row {
+      display: grid;
+      grid-template-columns: 0.7fr minmax(180px, 1fr) minmax(240px, 1.65fr) 52px;
+      gap: 24px;
+      align-items: baseline;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.18s ease, padding-left 0.18s ease;
+    }
+    .cap-row.clickable { cursor: pointer; }
+    .cap-row.clickable:hover {
+      background: rgba(250, 245, 255, 0.035);
+    }
+    .cap-spacer {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: transparent;
+      transition: color 0.18s ease;
+    }
+    .cap-row.clickable:hover .cap-spacer {
+      color: var(--ink-subtle);
+    }
+    .cap-title {
+      font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .cap-desc {
+      font-size: 0.96rem;
+      line-height: 1.52;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+    .cap-desc strong { color: var(--ink); font-weight: 500; }
+    .cap-num {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 900px) {
+      .cap-row {
+        grid-template-columns: minmax(160px, 1fr) minmax(200px, 1.6fr) 44px;
+      }
+      .cap-spacer { display: none; }
+    }
+    @media (max-width: 640px) {
+      .cap-row {
+        grid-template-columns: 1fr auto;
+        gap: 10px 16px;
+        padding: 24px 0;
+      }
+      .cap-title { grid-column: 1; grid-row: 1; }
+      .cap-num { grid-column: 2; grid-row: 1; }
+      .cap-desc { grid-column: 1 / -1; grid-row: 2; }
+    }
+
+    /* ================================================================
+       DATA STORY SPREADS (CHARTS 01–04)
+       ================================================================ */
     .spread {
-      padding: 54px 0;
+      padding: 64px 0;
       border-bottom: 1px solid var(--border);
     }
     .spread-grid {
@@ -97,25 +694,19 @@
 
     .sec-kicker {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--lavender);
       margin-bottom: 12px;
     }
-    .hero-title {
-      font-size: clamp(2.2rem, 4.2vw, 3.4rem);
-      font-weight: 800;
-      line-height: 1.07;
-      letter-spacing: -0.03em;
-      margin-bottom: 18px;
-    }
     .sec-title {
-      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
-      font-weight: 700;
+      font-size: clamp(1.6rem, 2.7vw, 2.25rem);
+      font-weight: 400;
       line-height: 1.14;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.028em;
       margin-bottom: 16px;
+      color: var(--ink);
     }
     .hairline {
       height: 1px;
@@ -123,78 +714,14 @@
       margin: 18px 0;
     }
     .lead {
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: var(--ink-muted);
       max-width: 100%;
+      line-height: 1.6;
     }
-    .lead strong { color: var(--ink); }
+    .lead strong { color: var(--ink); font-weight: 500; }
 
-    /* Cohesive purple-palette editorial photo treatment */
-    .photo-frame {
-      position: relative;
-      overflow: hidden;
-      border-radius: 6px;
-      flex-shrink: 0;
-      background: #2C153B;
-      border: 1px solid var(--border-strong);
-    }
-    .photo-frame::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(75, 40, 98, 0.42), rgba(192, 132, 252, 0.18));
-      mix-blend-mode: color;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      filter: saturate(0.82) contrast(1.06) brightness(0.92);
-      transition: transform 0.25s ease, filter 0.25s ease;
-    }
-    .stim-card:hover .photo-frame::after { opacity: 0.45; }
-    .stim-card:hover .photo-frame img {
-      transform: scale(1.06);
-      filter: saturate(0.98) contrast(1.08) brightness(0.98);
-    }
-
-    /* KPI Strip */
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--border-strong);
-      border-bottom: 1px solid var(--border);
-      margin-top: 38px;
-    }
-    @media (max-width: 780px) {
-      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
-    }
-    .kpi-cell {
-      padding: 20px 18px;
-      border-right: 1px solid var(--border);
-      transition: background 0.2s ease;
-    }
-    .kpi-cell:last-child { border-right: none; }
-    .kpi-cell:hover { background: rgba(255, 255, 255, 0.04); }
-    .kpi-num {
-      font-size: clamp(1.85rem, 2.8vw, 2.55rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.05;
-      font-variant-numeric: tabular-nums;
-    }
-    .kpi-lbl {
-      font-size: 0.84rem;
-      color: var(--ink-muted);
-      margin-top: 6px;
-      line-height: 1.35;
-    }
-    .kpi-lbl strong { color: var(--ink); }
-
-    /* Segmented Controls */
+    /* Segmented Controls — sharp architectural corners matching index-matrix */
     .seg-bar {
       display: inline-flex;
       flex-wrap: wrap;
@@ -209,15 +736,15 @@
       background: transparent;
       color: var(--ink-muted);
       font-family: var(--font-sans);
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.79rem;
+      font-weight: 500;
       padding: 8px 14px;
       cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease;
+      transition: background 0.16s ease, color 0.16s ease;
     }
     .seg-btn:last-child { border-right: none; }
-    .seg-btn:hover { background: rgba(255, 255, 255, 0.08); color: var(--ink); }
-    .seg-btn.active { background: var(--ink); color: var(--bg-deep); }
+    .seg-btn:hover { background: rgba(250, 245, 255, 0.09); color: var(--ink); }
+    .seg-btn.active { background: var(--ink); color: var(--bg-deep); font-weight: 600; }
 
     .controls-row {
       display: flex;
@@ -231,10 +758,10 @@
     .chart-panel {
       background: var(--bg-panel);
       border: 1px solid var(--border);
-      padding: 22px 24px;
+      padding: 24px 26px;
     }
-    .chart-heading { font-size: 1.04rem; font-weight: 700; margin-bottom: 4px; }
-    .chart-sub { font-size: 0.84rem; color: var(--ink-muted); margin-bottom: 16px; }
+    .chart-heading { font-size: 1.02rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 4px; }
+    .chart-sub { font-size: 0.83rem; color: var(--ink-muted); margin-bottom: 16px; }
 
     .fig-footer {
       margin-top: 16px;
@@ -243,12 +770,12 @@
     }
     .fig-id {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       letter-spacing: 0.08em;
       color: var(--lavender);
       margin-bottom: 4px;
     }
-    .fig-cap { font-size: 0.82rem; color: var(--ink-muted); margin-bottom: 10px; }
+    .fig-cap { font-size: 0.81rem; color: var(--ink-muted); margin-bottom: 10px; }
     .table-toggle {
       appearance: none;
       background: transparent;
@@ -256,10 +783,10 @@
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 0.78rem;
-      font-weight: 600;
-      padding: 6px 12px;
+      font-weight: 500;
+      padding: 6px 13px;
       cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease;
+      transition: background 0.16s ease, color 0.16s ease;
     }
     .table-toggle:hover { background: var(--ink); color: var(--bg-deep); }
     .data-table-wrap { display: none; margin-top: 12px; overflow-x: auto; }
@@ -268,10 +795,10 @@
     table.folio-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
     table.folio-table th {
       text-align: left;
-      padding: 9px 10px;
+      padding: 10px 10px;
       border-top: 1px solid var(--border-strong);
       border-bottom: 1px solid var(--border-strong);
-      font-weight: 600;
+      font-weight: 500;
       color: var(--ink-muted);
       cursor: pointer;
       user-select: none;
@@ -279,7 +806,7 @@
     }
     table.folio-table th:hover { color: var(--ink); }
     table.folio-table td {
-      padding: 9px 10px;
+      padding: 10px 10px;
       border-bottom: 1px solid var(--border);
       font-variant-numeric: tabular-nums;
     }
@@ -287,57 +814,11 @@
     table.folio-table tbody tr:hover,
     table.folio-table tbody tr.highlighted { background: rgba(250, 245, 255, 0.1); }
 
-    /* Visual Gallery (Relocated to Section 05) */
-    .stimulus-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    @media (max-width: 860px) {
-      .stimulus-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 540px) {
-      .stimulus-grid { grid-template-columns: 1fr; }
-    }
-    .stim-card {
-      background: var(--bg-deep);
-      border: 1px solid var(--border);
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      cursor: pointer;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, opacity 0.2s ease, background 0.2s ease;
-    }
-    .stim-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--ink);
-      background: var(--bg-panel-hover);
-    }
-    .stim-card.muted { opacity: 0.3; }
-    .stim-thumb {
-      width: 68px;
-      height: 68px;
-      object-fit: cover;
-      border-radius: 6px;
-      flex-shrink: 0;
-      border: 1px solid var(--border-strong);
-      transition: transform 0.25s ease;
-    }
-    .stim-card:hover .stim-thumb { transform: scale(1.06); }
-    .stim-title { font-size: 0.9rem; font-weight: 700; line-height: 1.25; }
-    .stim-plain { font-size: 0.78rem; color: var(--ink-muted); margin-top: 2px; }
-    .stim-metric {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      margin-top: 4px;
-      font-weight: 600;
-    }
-
     /* Forest & Dumbbell SVG */
     .forest-row { cursor: pointer; transition: opacity 0.22s ease; }
-    .forest-row.muted { opacity: 0.25; }
-    .forest-row:hover .forest-bg { fill: rgba(250, 245, 255, 0.08); }
+    .forest-row.muted { opacity: 0.24; }
+    .forest-row:hover .forest-bg,
+    .forest-row.flash .forest-bg { fill: rgba(250, 245, 255, 0.09); }
     .forest-dot { transition: r 0.18s ease; }
     .forest-row:hover .forest-dot { r: 8; }
     .dumbbell-row { cursor: pointer; transition: opacity 0.2s ease; }
@@ -361,14 +842,14 @@
     .waffle-cell:hover { transform: scale(1.22); z-index: 2; }
     .waffle-cell.completed { background: var(--teal); border-color: var(--teal); }
     .waffle-cell.installed {
-      background: repeating-linear-gradient(-45deg, rgba(192,132,252,0.75), rgba(192,132,252,0.75) 3px, transparent 3px, transparent 6px);
+      background: repeating-linear-gradient(-45deg, rgba(192,132,252,0.78), rgba(192,132,252,0.78) 3px, transparent 3px, transparent 6px);
       border-color: var(--lavender);
     }
     .waffle-cell.dropped { background: rgba(250, 245, 255, 0.06); }
     .waffle-cell.dim { opacity: 0.2; }
     .waffle-kpi-big {
       font-size: clamp(3.1rem, 5vw, 4.4rem);
-      font-weight: 800; line-height: 0.95; letter-spacing: -0.04em;
+      font-weight: 500; line-height: 0.95; letter-spacing: -0.04em;
       font-variant-numeric: tabular-nums; color: var(--teal);
     }
     .waffle-kpi-desc { font-size: 0.9rem; color: var(--ink-muted); margin-top: 10px; max-width: 30ch; }
@@ -381,22 +862,22 @@
       position: fixed; pointer-events: none; z-index: 9999;
       opacity: 0; transform: translate3d(0, 6px, 0);
       transition: opacity 0.14s ease, transform 0.14s ease;
-      background: #231130; border: 1px solid var(--ink);
-      box-shadow: 0 14px 32px rgba(15, 6, 24, 0.55);
-      padding: 12px 14px; max-width: 310px; color: var(--ink);
+      background: #231130; border: 1px solid var(--border-strong);
+      box-shadow: 0 14px 32px rgba(15, 6, 24, 0.58);
+      padding: 12px 14px; max-width: 320px; color: var(--ink);
     }
     #folio-tooltip.visible { opacity: 1; transform: translate3d(0, 0, 0); }
-    .tt-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .tt-head { display: flex; align-items: center; gap: 11px; margin-bottom: 6px; }
     .tt-img {
-      width: 48px; height: 48px; object-fit: cover; border-radius: 4px;
+      width: 50px; height: 50px; object-fit: cover;
       border: 1px solid var(--border-strong); flex-shrink: 0;
-      filter: saturate(0.85) contrast(1.06) brightness(0.94);
+      filter: saturate(0.92) contrast(1.05);
     }
     .tt-kicker {
-      font-family: var(--font-mono); font-size: 0.68rem;
+      font-family: var(--font-mono); font-size: 0.67rem;
       text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted);
     }
-    .tt-big { font-size: 1.2rem; font-weight: 800; line-height: 1.15; }
+    .tt-big { font-size: 1.16rem; font-weight: 600; line-height: 1.15; }
     .tt-body { font-size: 0.8rem; color: var(--ink-muted); line-height: 1.45; margin-top: 4px; }
 
     .legend-inline {
@@ -407,44 +888,113 @@
     .swatch { width: 10px; height: 10px; display: inline-block; }
 
     .note-box {
-      margin-top: 24px; padding: 14px 18px;
-      border-left: 3px solid var(--lavender);
-      background: rgba(59, 30, 79, 0.7);
-      font-size: 0.82rem; color: var(--ink-muted);
+      margin-top: 26px; padding: 16px 20px;
+      border-left: 2px solid var(--lavender);
+      background: rgba(59, 30, 79, 0.65);
+      font-size: 0.84rem; color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .note-box strong { color: var(--ink); font-weight: 500; }
+
+    .site-footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-subtle);
     }
   </style>
 </head>
 <body>
 
   <header class="topbar">
-    <div class="topbar-brand">
-      folio <span>Pantallas y Mente · Historia Visual</span>
-    </div>
-    <div class="topbar-meta">
-      4 ESTUDIOS CIENTÍFICOS · 9 ACTIVIDADES REALES
-    </div>
+    <a href="#top" class="topbar-brand">
+      folio <span>Pantallas y Mente</span>
+    </a>
+    <nav class="topbar-nav" aria-label="Navegación principal">
+      <a href="#sec-galeria">Actividades</a>
+      <a href="#sec-conclusiones">Conclusiones</a>
+      <a href="#sec-graficos">Gráficos</a>
+      <a href="#sec-estudios">Estudios</a>
+      <span class="topbar-meta">4 ESTUDIOS · 9 ACTIVIDADES</span>
+    </nav>
   </header>
 
-  <main class="container">
+  <main class="container" id="top">
 
-    <!-- 01 — HISTORIA PRINCIPAL (LINEAL Y CLARA) -->
-    <section class="spread" id="sec-01">
-      <div class="hero-linear">
-        <div class="sec-kicker">01 — El punto clave</div>
-        <h1 class="hero-title">¿De verdad todas las pantallas hacen mal a la mente?</h1>
-        <div class="hairline"></div>
-        <p class="lead">
-          Solemos escuchar que «pasar mucho tiempo frente a una pantalla» daña la concentración.
-          Pero al revisar cuatro estudios científicos recientes, el resultado es mucho más claro:
-          <strong>no importa solo cuánto tiempo miras una pantalla, sino qué haces en ella.</strong>
-        </p>
-        <p class="lead" style="margin-top:12px;">
-          Un videojuego que te obliga a pensar y resolver retos no afecta al cerebro igual que
-          deslizar videos cortos sin parar durante 10 minutos.
-        </p>
+    <!-- ================================================================
+         PORTADA EDITORIAL + SELECTOR DE FILTROS Y VISTAS
+         ================================================================ -->
+    <section class="hero-editorial" aria-labelledby="page-title">
+      <div class="hero-top">
+        <div>
+          <!-- 4-Cell Counter Box (Synced with gallery filters below) -->
+          <div class="index-matrix" id="index-matrix" role="group" aria-label="Filtrar actividades por resultado">
+            <button class="idx-cell active" data-filter="all" aria-pressed="true">
+              <span class="idx-code">Todas</span>
+              <span class="idx-count">9</span>
+            </button>
+            <button class="idx-cell" data-filter="Mejora" aria-pressed="false" title="Actividades que ayudaron (+)">
+              <span class="idx-code">MEJ</span>
+              <span class="idx-count">4</span>
+            </button>
+            <button class="idx-cell" data-filter="Control/Neutro" aria-pressed="false" title="Actividades sin cambio claro">
+              <span class="idx-code">NEU</span>
+              <span class="idx-count">4</span>
+            </button>
+            <button class="idx-cell" data-filter="Deterioro" aria-pressed="false" title="Actividades que perjudicaron (−)">
+              <span class="idx-code">DET</span>
+              <span class="idx-count">1</span>
+            </button>
+          </div>
+
+          <h1 class="hero-display" id="page-title">Pantallas y Mente</h1>
+        </div>
+
+        <div>
+          <p class="hero-statement">
+            No importa solo cuánto tiempo miras una pantalla, sino qué haces en ella y si te mantiene activo o en piloto automático.
+          </p>
+          <a href="#sec-graficos" class="hero-cta">
+            Explorar los 4 estudios <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
 
-      <!-- 4 Hallazgos en lenguaje cotidiano -->
+      <!-- Filter & View-Switcher Bar -->
+      <div class="gallery-toolbar" id="sec-galeria">
+        <div class="toolbar-label">Actividades evaluadas<sup>9</sup></div>
+
+        <div class="toolbar-filters" id="toolbar-filters" role="group" aria-label="Filtrar por efecto cognitivo">
+          <button class="filter-link active" data-filter="all" aria-pressed="true">Todas<sup>9</sup></button>
+          <button class="filter-link" data-filter="Mejora" aria-pressed="false">Ayudaron<sup>4</sup></button>
+          <button class="filter-link" data-filter="Control/Neutro" aria-pressed="false">Sin cambio<sup>4</sup></button>
+          <button class="filter-link" data-filter="Deterioro" aria-pressed="false">Perjudicaron<sup>1</sup></button>
+        </div>
+
+        <div class="toolbar-views" id="toolbar-views" role="group" aria-label="Cambiar vista de galería">
+          <button class="view-link active" data-view="mosaic" aria-pressed="true">Mosaico</button>
+          <button class="view-link" data-view="grid" aria-pressed="false">Grilla</button>
+          <button class="view-link" data-view="strip" aria-pressed="false">Tira</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         GALERÍA ASIMÉTRICA INTERACTIVA (MOSAICO / GRILLA / TIRA)
+         ================================================================ -->
+    <section class="gallery-section" aria-label="Galería de las 9 actividades reales evaluadas">
+      <div class="gallery-canvas view-mosaic count-9" id="gallery-canvas"></div>
+    </section>
+
+    <!-- 4 Hallazgos ejecutivos en lenguaje cotidiano -->
+    <section aria-label="Indicadores principales">
       <div class="kpi-strip">
         <div class="kpi-cell">
           <div class="kpi-num" style="color: var(--teal);">+0.36</div>
@@ -465,225 +1015,293 @@
       </div>
     </section>
 
-    <!-- 02 — QUÉ AYUDA Y QUÉ DISTRAE (FOREST PLOT + TABLA) -->
-    <section class="spread" id="sec-02">
-      <div class="hero-linear" style="margin-bottom: 28px;">
-        <div class="sec-kicker">02 — ¿Qué ayuda y qué distrae?</div>
-        <h2 class="sec-title">No es la pantalla: es si te mantiene activo o en piloto automático.</h2>
-        <div class="hairline"></div>
-        <p class="lead">
-          Cuando una actividad exige atención activa —como avanzar niveles en <strong>Super Mario</strong>— o cuando
-          <strong>bloqueas el internet del celular</strong> para descansar de las notificaciones, la mente rinde mejor.
-          En cambio, pasar 10 minutos saltando de video en video corto en <strong>TikTok</strong> dificultó recordar tareas pendientes justo después.
-        </p>
-      </div>
-
-      <div class="spread-grid reverse">
-        <div class="chart-panel">
-          <div class="controls-row">
-            <div>
-              <div class="chart-heading">1. Comparación visual de tamaños del efecto reportados (estudios independientes)</div>
-              <div class="chart-sub">Hacia la derecha (verde) = mejora · Hacia la izquierda (naranja) = perjuicio · Centro = sin cambio</div>
-            </div>
-            <div class="seg-bar" id="forest-sort-bar">
-              <button class="seg-btn active" data-sort="d_desc">De mejor a peor</button>
-              <button class="seg-btn" data-sort="n_desc">Por personas</button>
-              <button class="seg-btn" data-sort="estudio">Por estudio</button>
-            </div>
+    <!-- ================================================================
+         BLOQUE EDITORIAL A — CONCLUSIONES CLAVE (01–03)
+         ================================================================ -->
+    <section class="editorial-index" id="sec-conclusiones" aria-labelledby="heading-conclusiones">
+      <h2 class="editorial-index-heading" id="heading-conclusiones">Conclusiones clave</h2>
+      <div class="cap-list">
+        <div class="cap-row clickable" data-jump="#sec-dumbbell" tabindex="0" role="link">
+          <div class="cap-spacer">Ver gráfico →</div>
+          <div class="cap-title">Atención activa</div>
+          <div class="cap-desc">
+            Jugar <strong>Super Mario 2D (+0.36)</strong> y <strong>3D (+0.25)</strong> durante 8 semanas entrenó la atención sostenida mejor que leer en un Kindle, y los videojuegos fueron la única pantalla asociada a un aumento real en inteligencia a 2 años (<strong>β = +0.17</strong>).
           </div>
-
-          <div class="legend-inline">
-            <span class="legend-item"><span class="swatch" style="background:var(--teal)"></span>Ayudó (+)</span>
-            <span class="legend-item"><span class="swatch" style="background:var(--lavender)"></span>Sin cambio claro</span>
-            <span class="legend-item"><span class="swatch" style="background:var(--coral)"></span>Perjudicó (−)</span>
-          </div>
-
-          <svg id="forest-svg" viewBox="0 0 740 310" width="100%" style="display:block; overflow:visible;"></svg>
-
-          <div class="fig-footer">
-            <div class="fig-id">FIG. 01A</div>
-            <div class="fig-cap">Nota: TikTok y YouTube (Chiossi 2023) midieron memoria para recordar tareas; los demás midieron atención. No hay promedio global porque son estudios distintos.</div>
-            <button class="table-toggle" data-target="tbl-forest">Mostrar tabla de datos ↓</button>
-            <div class="data-table-wrap" id="tbl-forest"></div>
-          </div>
+          <div class="cap-num">01</div>
         </div>
 
-        <div>
-          <div id="sortable-summary-container"></div>
-          <div class="fig-footer">
-            <div class="fig-id">FIG. 01B</div>
-            <div class="fig-cap">Resumen de los 6 experimentos. Haz clic en los títulos para ordenar.</div>
+        <div class="cap-row clickable" data-jump="#sec-waffle" tabindex="0" role="link">
+          <div class="cap-spacer">Ver gráfico →</div>
+          <div class="cap-title">Desconexión móvil</div>
+          <div class="cap-desc">
+            Bloquear el internet del celular durante 2 semanas mejoró la atención sostenida (<strong>+0.23</strong>, equivalente a revertir ~10 años de declive por edad), aunque casi la mitad no instaló el bloqueo y solo <strong>1 de cada 4</strong> cumplió al menos 10 días.
           </div>
+          <div class="cap-num">02</div>
+        </div>
+
+        <div class="cap-row clickable" data-jump="#sec-forest" tabindex="0" role="link">
+          <div class="cap-spacer">Ver gráfico →</div>
+          <div class="cap-title">Scroll corto</div>
+          <div class="cap-desc">
+            Solo <strong>10 minutos en TikTok</strong> afectaron fuertemente la memoria para recordar tareas pendientes justo después (<strong>d = −1.62</strong>, n = 15), mientras que ver un video continuo en <strong>YouTube (0.00)</strong> no provocó ese deterioro.
+          </div>
+          <div class="cap-num">03</div>
         </div>
       </div>
     </section>
 
-    <!-- 03 — ¿ES FÁCIL SOLTAR EL CELULAR? (WAFFLE 10x10) -->
-    <section class="spread" id="sec-03">
-      <div class="spread-grid">
-        <div>
-          <div class="sec-kicker">03 — El reto de desconectarse</div>
-          <h2 class="sec-title">Apagar el internet del celular ayuda, pero a 3 de cada 4 les cuesta lograrlo.</h2>
+    <!-- ================================================================
+         01 — QUÉ AYUDA Y QUÉ DISTRAE (FOREST PLOT + TABLA)
+         ================================================================ -->
+    <div id="sec-graficos">
+      <section class="spread" id="sec-forest">
+        <div class="hero-linear" style="margin-bottom: 28px;">
+          <div class="sec-kicker">01 — ¿Qué ayuda y qué distrae?</div>
+          <h2 class="sec-title">No es la pantalla: es si te mantiene activo o en piloto automático.</h2>
           <div class="hairline"></div>
           <p class="lead">
-            En un estudio con <strong>467 personas</strong> (Castelo et al., 2025), se les pidió bloquear el internet
-            de su teléfono durante 2 semanas. Quienes lo lograron mejoraron su atención, pero la realidad mostró lo difícil
-            que es soltar el hábito: <strong>casi la mitad ni siquiera instaló el bloqueo</strong> y solo 1 de cada 4 cumplió al menos 10 días.
-          </p>
-          <div class="fig-footer" style="border-top:none; margin-top:20px;">
-            <button class="table-toggle" data-target="tbl-waffle">Mostrar tabla de datos ↓</button>
-            <div class="data-table-wrap" id="tbl-waffle"></div>
-          </div>
-        </div>
-
-        <div class="chart-panel">
-          <div class="controls-row">
-            <div>
-              <div class="chart-heading">2. De cada 100 personas que aceptaron el reto…</div>
-              <div class="chart-sub">Cada cuadrito representa el 1% de los 467 inscritos (Castelo et al., 2025)</div>
-            </div>
-            <div class="seg-bar" id="waffle-filter-bar">
-              <button class="seg-btn active" data-waffle="all">Todos</button>
-              <button class="seg-btn" data-waffle="completed">Cumplieron (25.5%)</button>
-              <button class="seg-btn" data-waffle="installed">Abandonaron (31.5%)</button>
-              <button class="seg-btn" data-waffle="dropped">No instalaron (43.0%)</button>
-            </div>
-          </div>
-
-          <div class="waffle-layout">
-            <div class="waffle-grid" id="waffle-grid"></div>
-            <div>
-              <div class="waffle-kpi-big" id="waffle-kpi">25.5%</div>
-              <div class="waffle-kpi-desc" id="waffle-desc">
-                <strong>119 de 467 personas</strong> lograron mantener bloqueado el internet móvil al menos 10 de los 14 días.
-              </div>
-              <div class="legend-inline" style="margin-top:16px;">
-                <span class="legend-item"><span class="swatch" style="background:var(--teal)"></span>Cumplieron ≥10d</span>
-                <span class="legend-item"><span class="swatch" style="background:var(--lavender)"></span>Instalaron pero dejaron</span>
-                <span class="legend-item"><span class="swatch" style="background:rgba(250,245,255,0.18)"></span>No instalaron</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="fig-footer">
-            <div class="fig-id">FIG. 02</div>
-            <div class="fig-cap">Fuente: Castelo et al. (2025), PNAS Nexus (n analítico total = 313).</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 — JUGAR VS. LEER (DUMBBELL) -->
-    <section class="spread" id="sec-04">
-      <div class="spread-grid reverse">
-        <div class="chart-panel">
-          <div class="controls-row">
-            <div>
-              <div class="chart-heading">3. Antes y después de 8 semanas: videojuegos vs. lectura (Becker et al., 2024)</div>
-              <div class="chart-sub">Círculo vacío = cómo empezaron · Círculo relleno = cómo terminaron (más a la derecha es mejor)</div>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <div class="seg-bar" id="db-sort-bar" style="margin-bottom:0;">
-                <button class="seg-btn active" data-dbsort="delta">Por mejora</button>
-                <button class="seg-btn" data-dbsort="post">Por resultado final</button>
-                <button class="seg-btn" data-dbsort="pre">Por inicio</button>
-              </div>
-              <div class="seg-bar" id="db-cohort-bar" style="margin-bottom:0;">
-                <button class="seg-btn active" data-cohort="all">Todos</button>
-                <button class="seg-btn" data-cohort="Sanos">Sanos</button>
-                <button class="seg-btn" data-cohort="Clínicos">Clínicos</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="legend-inline">
-            <span class="legend-item"><span class="swatch" style="border:2px solid var(--ink); border-radius:50%;"></span>Inicio (Sem 0)</span>
-            <span class="legend-item"><span class="swatch" style="background:var(--teal); border-radius:50%;"></span>Final (Sem 8) · Mejoró</span>
-            <span class="legend-item"><span class="swatch" style="background:var(--coral); border-radius:50%;"></span>Final (Sem 8) · Bajó</span>
-          </div>
-
-          <svg id="dumbbell-svg" viewBox="0 0 700 280" width="100%" style="display:block; overflow:visible;"></svg>
-
-          <div class="fig-footer">
-            <div class="fig-id">FIG. 03</div>
-            <div class="fig-cap">Puntaje de atención sostenida (MCCB CPT) medido antes y después de 8 semanas.</div>
-            <button class="table-toggle" data-target="tbl-dumbbell">Mostrar tabla de datos ↓</button>
-            <div class="data-table-wrap" id="tbl-dumbbell"></div>
-          </div>
-        </div>
-
-        <div>
-          <div class="sec-kicker">04 — Videojuegos frente a lectura</div>
-          <h2 class="sec-title">Jugar Super Mario entrenó mejor la atención que leer en un Kindle.</h2>
-          <div class="hairline"></div>
-          <p class="lead">
-            Durante 8 semanas, los investigadores compararon a personas que jugaron <strong>Super Mario (2D o 3D)</strong>
-            con otras que leyeron libros en un <strong>Kindle</strong>. Quienes jugaron Super Mario 2D subieron
-            <strong>+5.1 puntos</strong> en atención, mientras que el grupo de lectura se mantuvo igual o bajó levemente.
+            Cuando una actividad exige atención activa —como avanzar niveles en <strong>Super Mario</strong>— o cuando
+            <strong>bloqueas el internet del celular</strong> para descansar de las notificaciones, la mente rinde mejor.
+            En cambio, pasar 10 minutos saltando de video en video corto en <strong>TikTok</strong> dificultó recordar tareas pendientes justo después.
           </p>
         </div>
-      </div>
-    </section>
 
-    <!-- 05 — LA MIRADA A LARGO PLAZO (ABCD) -->
-    <section class="spread" id="sec-05">
-      <div class="spread-grid">
-        <div>
-          <div class="sec-kicker">05 — ¿Y qué pasa después de 2 años?</div>
-          <h2 class="sec-title">A largo plazo, solo los videojuegos mostraron una mejora real.</h2>
-          <div class="hairline"></div>
-          <p class="lead">
-            En un seguimiento a <strong>9,855 niños durante 2 años</strong> (Cohorte ABCD, Sauce et al., 2022),
-            quienes jugaban videojuegos mostraron un pequeño aumento en inteligencia (<strong>β = +0.17</strong>).
-            En cambio, ver <strong>televisión o videos</strong> y usar <strong>redes sociales</strong> no tuvieron un efecto
-            comprobado al tomar en cuenta la educación de los padres.
-          </p>
-          <div class="note-box">
-            <strong>Para tener en cuenta:</strong> Este tablero reúne 4 estudios independientes para contar una historia clara,
-            pero no es un promedio estadístico único. Cada estudio evaluó distintas personas, pruebas y tiempos.
+        <div class="spread-grid reverse">
+          <div class="chart-panel">
+            <div class="controls-row">
+              <div>
+                <div class="chart-heading">1. Comparación visual de tamaños del efecto reportados (estudios independientes)</div>
+                <div class="chart-sub">Hacia la derecha (verde) = mejora · Hacia la izquierda (naranja) = perjuicio · Centro = sin cambio</div>
+              </div>
+              <div class="seg-bar" id="forest-sort-bar">
+                <button class="seg-btn active" data-sort="d_desc">De mejor a peor</button>
+                <button class="seg-btn" data-sort="n_desc">Por personas</button>
+                <button class="seg-btn" data-sort="estudio">Por estudio</button>
+              </div>
+            </div>
+
+            <div class="legend-inline">
+              <span class="legend-item"><span class="swatch" style="background:var(--teal)"></span>Ayudó (+)</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--lavender)"></span>Sin cambio claro</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--coral)"></span>Perjudicó (−)</span>
+            </div>
+
+            <svg id="forest-svg" viewBox="0 0 740 310" width="100%" style="display:block; overflow:visible;"></svg>
+
+            <div class="fig-footer">
+              <div class="fig-id">FIG. 01A</div>
+              <div class="fig-cap">Nota: TikTok y YouTube (Chiossi 2023) midieron memoria para recordar tareas; los demás midieron atención. No hay promedio global porque son estudios distintos.</div>
+              <button class="table-toggle" data-target="tbl-forest">Mostrar tabla de datos ↓</button>
+              <div class="data-table-wrap" id="tbl-forest"></div>
+            </div>
+          </div>
+
+          <div>
+            <div id="sortable-summary-container"></div>
+            <div class="fig-footer">
+              <div class="fig-id">FIG. 01B</div>
+              <div class="fig-cap">Resumen de los 6 experimentos. Haz clic en los títulos para ordenar o pasa el cursor para resaltar en el gráfico.</div>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="chart-panel">
-          <div class="chart-heading">4. Cambio en inteligencia después de 2 años (Cohorte ABCD)</div>
-          <div class="chart-sub">Efecto estandarizado (β) · Solo los videojuegos mantienen resultado estadísticamente significativo</div>
+      <!-- ================================================================
+           02 — ¿ES FÁCIL SOLTAR EL CELULAR? (WAFFLE 10x10)
+           ================================================================ -->
+      <section class="spread" id="sec-waffle">
+        <div class="spread-grid">
+          <div>
+            <div class="sec-kicker">02 — El reto de desconectarse</div>
+            <h2 class="sec-title">Apagar el internet del celular ayuda, pero a 3 de cada 4 les cuesta lograrlo.</h2>
+            <div class="hairline"></div>
+            <p class="lead">
+              En un estudio con <strong>467 personas</strong> (Castelo et al., 2025), se les pidió bloquear el internet
+              de su teléfono durante 2 semanas. Quienes lo lograron mejoraron su atención, pero la realidad mostró lo difícil
+              que es soltar el hábito: <strong>casi la mitad ni siquiera instaló el bloqueo</strong> y solo 1 de cada 4 cumplió al menos 10 días.
+            </p>
+            <div class="fig-footer" style="border-top:none; margin-top:20px;">
+              <button class="table-toggle" data-target="tbl-waffle">Mostrar tabla de datos ↓</button>
+              <div class="data-table-wrap" id="tbl-waffle"></div>
+            </div>
+          </div>
 
-          <svg id="abcd-svg" viewBox="0 0 640 210" width="100%" style="display:block; overflow:visible;"></svg>
+          <div class="chart-panel">
+            <div class="controls-row">
+              <div>
+                <div class="chart-heading">2. De cada 100 personas que aceptaron el reto…</div>
+                <div class="chart-sub">Cada cuadrito representa el 1% de los 467 inscritos (Castelo et al., 2025)</div>
+              </div>
+              <div class="seg-bar" id="waffle-filter-bar">
+                <button class="seg-btn active" data-waffle="all">Todos</button>
+                <button class="seg-btn" data-waffle="completed">Cumplieron (25.5%)</button>
+                <button class="seg-btn" data-waffle="installed">Abandonaron (31.5%)</button>
+                <button class="seg-btn" data-waffle="dropped">No instalaron (43.0%)</button>
+              </div>
+            </div>
 
-          <div class="fig-footer">
-            <div class="fig-id">FIG. 04</div>
-            <div class="fig-cap">*Videos/TV (trama diagonal) deja de ser significativo al considerar la educación de los padres.</div>
-            <button class="table-toggle" data-target="tbl-abcd">Mostrar tabla de datos ↓</button>
-            <div class="data-table-wrap" id="tbl-abcd"></div>
+            <div class="waffle-layout">
+              <div class="waffle-grid" id="waffle-grid"></div>
+              <div>
+                <div class="waffle-kpi-big" id="waffle-kpi">25.5%</div>
+                <div class="waffle-kpi-desc" id="waffle-desc">
+                  <strong>119 de 467 personas</strong> lograron mantener bloqueado el internet móvil al menos 10 de los 14 días.
+                </div>
+                <div class="legend-inline" style="margin-top:16px;">
+                  <span class="legend-item"><span class="swatch" style="background:var(--teal)"></span>Cumplieron ≥10d</span>
+                  <span class="legend-item"><span class="swatch" style="background:var(--lavender)"></span>Instalaron pero dejaron</span>
+                  <span class="legend-item"><span class="swatch" style="background:rgba(250,245,255,0.18)"></span>No instalaron</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="fig-footer">
+              <div class="fig-id">FIG. 02</div>
+              <div class="fig-cap">Fuente: Castelo et al. (2025), PNAS Nexus (n analítico total = 313).</div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 06 — GALERÍA VISUAL (LAS 9 ACTIVIDADES REALES CARA A CARA) -->
-    <section class="spread" id="sec-06" style="border-bottom:none;">
-      <div class="sec-kicker">06 — Las 9 actividades reales, cara a cara</div>
-      <h2 class="sec-title">Explora cada pantalla y su resultado</h2>
-      <p class="lead" style="margin-bottom:22px;">
-        Aquí tienes juntas las 9 actividades reales que evaluaron los estudios. Puedes filtrar para ver cuáles ayudaron,
-        cuáles no cambiaron nada y cuál perjudicó.
-      </p>
+      <!-- ================================================================
+           03 — JUGAR VS. LEER (DUMBBELL)
+           ================================================================ -->
+      <section class="spread" id="sec-dumbbell">
+        <div class="spread-grid reverse">
+          <div class="chart-panel">
+            <div class="controls-row">
+              <div>
+                <div class="chart-heading">3. Antes y después de 8 semanas: videojuegos vs. lectura (Becker et al., 2024)</div>
+                <div class="chart-sub">Círculo vacío = cómo empezaron · Círculo relleno = cómo terminaron (más a la derecha es mejor)</div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <div class="seg-bar" id="db-sort-bar" style="margin-bottom:0;">
+                  <button class="seg-btn active" data-dbsort="delta">Por mejora</button>
+                  <button class="seg-btn" data-dbsort="post">Por resultado final</button>
+                  <button class="seg-btn" data-dbsort="pre">Por inicio</button>
+                </div>
+                <div class="seg-bar" id="db-cohort-bar" style="margin-bottom:0;">
+                  <button class="seg-btn active" data-cohort="all">Todos</button>
+                  <button class="seg-btn" data-cohort="Sanos">Sanos</button>
+                  <button class="seg-btn" data-cohort="Clínicos">Clínicos</button>
+                </div>
+              </div>
+            </div>
 
-      <div class="chart-panel">
-        <div class="controls-row">
-          <div class="seg-bar" id="filter-type-bar" style="margin-bottom:0;">
-            <button class="seg-btn active" data-filter="all">Todas (9)</button>
-            <button class="seg-btn" data-filter="Mejora">Ayudaron (+)</button>
-            <button class="seg-btn" data-filter="Control/Neutro">Sin cambio claro</button>
-            <button class="seg-btn" data-filter="Deterioro">Perjudicaron (−)</button>
+            <div class="legend-inline">
+              <span class="legend-item"><span class="swatch" style="border:2px solid var(--ink); border-radius:50%;"></span>Inicio (Sem 0)</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--teal); border-radius:50%;"></span>Final (Sem 8) · Mejoró</span>
+              <span class="legend-item"><span class="swatch" style="background:var(--coral); border-radius:50%;"></span>Final (Sem 8) · Bajó</span>
+            </div>
+
+            <svg id="dumbbell-svg" viewBox="0 0 700 280" width="100%" style="display:block; overflow:visible;"></svg>
+
+            <div class="fig-footer">
+              <div class="fig-id">FIG. 03</div>
+              <div class="fig-cap">Puntaje de atención sostenida (MCCB CPT) medido antes y después de 8 semanas.</div>
+              <button class="table-toggle" data-target="tbl-dumbbell">Mostrar tabla de datos ↓</button>
+              <div class="data-table-wrap" id="tbl-dumbbell"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="sec-kicker">03 — Videojuegos frente a lectura</div>
+            <h2 class="sec-title">Jugar Super Mario entrenó mejor la atención que leer en un Kindle.</h2>
+            <div class="hairline"></div>
+            <p class="lead">
+              Durante 8 semanas, los investigadores compararon a personas que jugaron <strong>Super Mario (2D o 3D)</strong>
+              con otras que leyeron libros en un <strong>Kindle</strong>. Quienes jugaron Super Mario 2D subieron
+              <strong>+5.1 puntos</strong> en atención, mientras que el grupo de lectura se mantuvo igual o bajó levemente.
+            </p>
           </div>
         </div>
-        <div class="stimulus-grid" id="stimulus-grid"></div>
-        <div class="fig-footer">
-          <div class="fig-id">FIG. 05</div>
-          <div class="fig-cap">Catálogo visual de las 9 actividades evaluadas en experimentos cortos y en el seguimiento a 2 años.</div>
+      </section>
+
+      <!-- ================================================================
+           04 — LA MIRADA A LARGO PLAZO (ABCD)
+           ================================================================ -->
+      <section class="spread" id="sec-abcd">
+        <div class="spread-grid">
+          <div>
+            <div class="sec-kicker">04 — ¿Y qué pasa después de 2 años?</div>
+            <h2 class="sec-title">A largo plazo, solo los videojuegos mostraron una mejora real.</h2>
+            <div class="hairline"></div>
+            <p class="lead">
+              En un seguimiento a <strong>9,855 niños durante 2 años</strong> (Cohorte ABCD, Sauce et al., 2022),
+              quienes jugaban videojuegos mostraron un pequeño aumento en inteligencia (<strong>β = +0.17</strong>).
+              En cambio, ver <strong>televisión o videos</strong> y usar <strong>redes sociales</strong> no tuvieron un efecto
+              comprobado al tomar en cuenta la educación de los padres.
+            </p>
+            <div class="note-box">
+              <strong>Para tener en cuenta:</strong> Este tablero reúne 4 estudios independientes para contar una historia clara,
+              pero no es un promedio estadístico único. Cada estudio evaluó distintas personas, pruebas y tiempos.
+            </div>
+          </div>
+
+          <div class="chart-panel">
+            <div class="chart-heading">4. Cambio en inteligencia después de 2 años (Cohorte ABCD)</div>
+            <div class="chart-sub">Efecto estandarizado (β) · Solo los videojuegos mantienen resultado estadísticamente significativo</div>
+
+            <svg id="abcd-svg" viewBox="0 0 640 210" width="100%" style="display:block; overflow:visible;"></svg>
+
+            <div class="fig-footer">
+              <div class="fig-id">FIG. 04</div>
+              <div class="fig-cap">*Videos/TV (trama diagonal) deja de ser significativo al considerar la educación de los padres.</div>
+              <button class="table-toggle" data-target="tbl-abcd">Mostrar tabla de datos ↓</button>
+              <div class="data-table-wrap" id="tbl-abcd"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================
+         BLOQUE EDITORIAL B — LOS 4 ESTUDIOS CIENTÍFICOS (01–04)
+         ================================================================ -->
+    <section class="editorial-index closing" id="sec-estudios" aria-labelledby="heading-estudios">
+      <h2 class="editorial-index-heading" id="heading-estudios">Estudios analizados</h2>
+      <div class="cap-list">
+        <div class="cap-row clickable" data-jump="#sec-waffle" tabindex="0" role="link">
+          <div class="cap-spacer">EE. UU. / Canadá</div>
+          <div class="cap-title">Castelo et al. (2025)</div>
+          <div class="cap-desc">
+            PNAS Nexus · Bloqueo de internet móvil durante 14 días en adultos sanos (467 inscritos, 313 analíticos) · Atención sostenida (gradCPT, d = +0.23) y bienestar mental.
+          </div>
+          <div class="cap-num">01</div>
+        </div>
+
+        <div class="cap-row clickable" data-jump="#sec-dumbbell" tabindex="0" role="link">
+          <div class="cap-spacer">Alemania</div>
+          <div class="cap-title">Becker et al. (2024)</div>
+          <div class="cap-desc">
+            Ensayo controlado de 8 semanas comparando New Super Mario Bros 2D (n = 40), Super Mario 64 3D (n = 43) y lectura en Kindle (n = 44) · Atención sostenida MCCB CPT en cohortes sana y clínica.
+          </div>
+          <div class="cap-num">02</div>
+        </div>
+
+        <div class="cap-row clickable" data-jump="#sec-forest" tabindex="0" role="link">
+          <div class="cap-spacer">Alemania</div>
+          <div class="cap-title">Chiossi et al. (2023)</div>
+          <div class="cap-desc">
+            Experimento controlado de pausas de 10 minutos con TikTok (d = −1.62), YouTube continuo (0.00) o descanso sin pantalla · Memoria prospectiva (n = 15 por rama; requiere cautela por tamaño muestral).
+          </div>
+          <div class="cap-num">03</div>
+        </div>
+
+        <div class="cap-row clickable" data-jump="#sec-abcd" tabindex="0" role="link">
+          <div class="cap-spacer">EE. UU. / Suecia</div>
+          <div class="cap-title">Sauce et al. (2022)</div>
+          <div class="cap-desc">
+            Cohorte longitudinal ABCD (N = 9,855 niños de 9–10 años seguidos 2 años) · Impacto de videojuegos (β = +0.17), videos/TV y redes sociales en inteligencia ajustado por genética y educación parental.
+          </div>
+          <div class="cap-num">04</div>
         </div>
       </div>
+
+      <footer class="site-footer">
+        <span>FOLIO · TABLERO COGNITIVO PANTALLAS</span>
+        <span>DATOS VERIFICADOS CONTRA 4 ESTUDIOS INDEPENDIENTES</span>
+      </footer>
     </section>
 
   </main>
@@ -702,65 +1320,91 @@
 
   <script>
     const FOREST_DATA = [
-      { id: "mario2d", label: "Super Mario 2D (8 sem)", estudio: "Becker 2024", dominio: "Atención", d: 0.36, low: 0.07, high: 0.66, n: 40, tipo: "Mejora",
-        img: "assets/img/mario_2d.jpg", fallback: "assets/img/mario_2d.jpg",
-        plain: "Mayor mejora en atención sostenida.",
-        note: "Jugar 8 semanas mejoró de forma clara la capacidad de mantener la atención." },
-      { id: "mario3d", label: "Super Mario 3D (8 sem)", estudio: "Becker 2024", dominio: "Atención", d: 0.25, low: 0.01, high: 0.50, n: 43, tipo: "Mejora",
-        img: "assets/img/mario_3d.jpg", fallback: "assets/img/mario_3d.jpg",
-        plain: "Mejora moderada en concentración.",
-        note: "Ayudó a mejorar la atención tanto en personas sanas como en el grupo clínico." },
-      { id: "movil", label: "Bloquear internet móvil (2 sem)", estudio: "Castelo 2025", dominio: "Atención", d: 0.23, low: 0.12, high: 0.34, n: 313, tipo: "Mejora",
-        img: "assets/img/movil_bloqueo.jpg", fallback: "assets/img/movil_bloqueo.jpg",
-        plain: "Descansar del celular mejoró el enfoque.",
-        note: "Quienes bloquearon el internet móvil por 2 semanas mejoraron su atención sostenida." },
-      { id: "youtube", label: "YouTube 10 min (video largo)", estudio: "Chiossi 2023", dominio: "Memoria", d: 0.00, low: -0.51, high: 0.51, n: 15, tipo: "Control/Neutro",
-        img: "https://unsplash.com/photos/8LfE0Lywyak/download?force=true&w=400", fallback: "assets/img/youtube.jpg",
-        plain: "No afectó la memoria.",
-        note: "Ver un video continuo de 10 minutos no perjudicó la memoria para tareas pendientes." },
-      { id: "kindle", label: "Leer en Kindle (8 sem)", estudio: "Becker 2024", dominio: "Atención", d: -0.11, low: -0.41, high: 0.19, n: 44, tipo: "Control/Neutro",
-        img: "https://unsplash.com/photos/PkyL3p9Kx8c/download?force=true&w=400", fallback: "assets/img/kindle.jpg",
-        plain: "Sin cambio relevante en atención.",
-        note: "Leer en Kindle funcionó como actividad de comparación y no produjo cambios significativos." },
-      { id: "tiktok", label: "TikTok 10 min (videos cortos)", estudio: "Chiossi 2023", dominio: "Memoria", d: -1.62, low: -2.35, high: -0.89, n: 15, tipo: "Deterioro",
-        img: "https://unsplash.com/photos/lUE6vAPx9tI/download?force=true&w=400", fallback: "assets/img/tiktok.jpg",
-        plain: "Fuerte distracción inmediata.",
-        note: "Solo 10 minutos de videos cortos rápidos perjudicaron mucho el recordar tareas pendientes." }
+      { id: "mario2d", label: "Super Mario 2D (8 sem)", shortTitle: "Super Mario 2D", year: "2024", tag: "MEJ", estudio: "Becker 2024", dominio: "Atención", d: 0.36, low: 0.07, high: 0.66, n: 40, tipo: "Mejora",
+        img: "assets/img/mario_2d.jpg", targetSec: "#sec-forest",
+        plain: "Jugar 8 semanas mejoró la atención sostenida más que leer en un Kindle.",
+        note: "Jugar 8 semanas mejoró de forma clara la capacidad de mantener la atención (d = +0.36, n = 40)." },
+      { id: "mario3d", label: "Super Mario 3D (8 sem)", shortTitle: "Super Mario 3D", year: "2024", tag: "MEJ", estudio: "Becker 2024", dominio: "Atención", d: 0.25, low: 0.01, high: 0.50, n: 43, tipo: "Mejora",
+        img: "assets/img/mario_3d.jpg", targetSec: "#sec-forest",
+        plain: "Mejora moderada y consistente en concentración para personas sanas y grupo clínico.",
+        note: "Ayudó a mejorar la atención tanto en personas sanas como en el grupo clínico (d = +0.25, n = 43)." },
+      { id: "movil", label: "Bloquear internet móvil (2 sem)", shortTitle: "Sin internet móvil", year: "2025", tag: "MEJ", estudio: "Castelo 2025", dominio: "Atención", d: 0.23, low: 0.12, high: 0.34, n: 313, tipo: "Mejora",
+        img: "assets/img/movil_bloqueo.jpg", targetSec: "#sec-waffle",
+        plain: "Dos semanas desconectado mejoraron el enfoque; solo 1 de cada 4 cumplió ≥10 días.",
+        note: "Quienes bloquearon el internet móvil por 2 semanas mejoraron su atención sostenida (d = +0.23, n = 313)." },
+      { id: "youtube", label: "YouTube 10 min (video largo)", shortTitle: "YouTube continuo", year: "2023", tag: "NEU", estudio: "Chiossi 2023", dominio: "Memoria", d: 0.00, low: -0.51, high: 0.51, n: 15, tipo: "Control/Neutro",
+        img: "assets/img/youtube.jpg", targetSec: "#sec-forest",
+        plain: "Ver un video largo de 10 minutos no afectó la memoria de tareas pendientes.",
+        note: "Ver un video continuo de 10 minutos no perjudicó la memoria para tareas pendientes (d = 0.00, n = 15)." },
+      { id: "kindle", label: "Leer en Kindle (8 sem)", shortTitle: "Lectura en Kindle", year: "2024", tag: "NEU", estudio: "Becker 2024", dominio: "Atención", d: -0.11, low: -0.41, high: 0.19, n: 44, tipo: "Control/Neutro",
+        img: "assets/img/kindle.jpg", targetSec: "#sec-dumbbell",
+        plain: "Actividad de comparación durante 8 semanas sin cambios claros en atención.",
+        note: "Leer en Kindle funcionó como actividad de comparación y no produjo cambios significativos (d = −0.11, n = 44)." },
+      { id: "tiktok", label: "TikTok 10 min (videos cortos)", shortTitle: "TikTok 10 min", year: "2023", tag: "DET", estudio: "Chiossi 2023", dominio: "Memoria", d: -1.62, low: -2.35, high: -0.89, n: 15, tipo: "Deterioro",
+        img: "assets/img/tiktok.jpg", targetSec: "#sec-forest",
+        plain: "Diez minutos de videos cortos redujeron drásticamente la memoria de tareas pendientes.",
+        note: "Solo 10 minutos de videos cortos rápidos perjudicaron mucho el recordar tareas pendientes (d = −1.62, n = 15)." }
     ];
 
     const ABCD_DATA = [
-      { id: "videojuegos", label: "Videojuegos", estudio: "Sauce 2022 (ABCD)", dominio: "Inteligencia (2 años)", beta: 0.17, sig: "Significativo", tipo: "Mejora", n: 9855,
-        img: "https://unsplash.com/photos/X6QffKLwyoQ/download?force=true&w=400", fallback: "assets/img/videojuegos.jpg",
-        plain: "Pequeño aumento real a 2 años.",
-        note: "Única actividad con asociación positiva comprobada tras considerar el entorno familiar." },
-      { id: "videos_tv", label: "Videos / TV (n.s.*)", estudio: "Sauce 2022 (ABCD)", dominio: "Inteligencia (2 años)", beta: 0.12, sig: "No sig. tras ajuste*", tipo: "Control/Neutro", n: 9855,
-        img: "https://unsplash.com/photos/ngMtsE5r9eI/download?force=true&w=400", fallback: "assets/img/videos_tv.jpg",
-        plain: "Sin efecto al ajustar por familia.",
-        note: "*Deja de ser significativo cuando se toma en cuenta la educación de los padres." },
-      { id: "redes", label: "Redes sociales (n.s.)", estudio: "Sauce 2022 (ABCD)", dominio: "Inteligencia (2 años)", beta: -0.07, sig: "No significativo", tipo: "Control/Neutro", n: 9855,
-        img: "https://unsplash.com/photos/Tk9m_HP4rgQ/download?force=true&w=400", fallback: "assets/img/redes_sociales.jpg",
-        plain: "Sin efecto comprobado a 2 años.",
-        note: "No mostró un cambio estadísticamente significativo en inteligencia tras 2 años." }
+      { id: "videojuegos", label: "Videojuegos", shortTitle: "Videojuegos (2 años)", year: "2022", tag: "MEJ", estudio: "Sauce 2022 (ABCD)", dominio: "Inteligencia (2 años)", beta: 0.17, sig: "Significativo", tipo: "Mejora", n: 9855,
+        img: "assets/img/videojuegos.jpg", targetSec: "#sec-abcd",
+        plain: "Única pantalla con mejora real en inteligencia tras 2 años en 9,855 niños.",
+        note: "Única actividad con asociación positiva comprobada tras considerar el entorno familiar (β = +0.17)." },
+      { id: "videos_tv", label: "Videos / TV (n.s.*)", shortTitle: "Videos y TV (2 años)", year: "2022", tag: "NEU", estudio: "Sauce 2022 (ABCD)", dominio: "Inteligencia (2 años)", beta: 0.12, sig: "No sig. tras ajuste*", tipo: "Control/Neutro", n: 9855,
+        img: "assets/img/videos_tv.jpg", targetSec: "#sec-abcd",
+        plain: "Pierde significancia estadística al ajustar por la educación de los padres.",
+        note: "*Deja de ser significativo cuando se toma en cuenta la educación de los padres (β = +0.12 n.s.)." },
+      { id: "redes", label: "Redes sociales (n.s.)", shortTitle: "Redes sociales (2 años)", year: "2022", tag: "NEU", estudio: "Sauce 2022 (ABCD)", dominio: "Inteligencia (2 años)", beta: -0.07, sig: "No significativo", tipo: "Control/Neutro", n: 9855,
+        img: "assets/img/redes_sociales.jpg", targetSec: "#sec-abcd",
+        plain: "Sin efecto comprobado sobre la inteligencia en el seguimiento de 2 años.",
+        note: "No mostró un cambio estadísticamente significativo en inteligencia tras 2 años (β = −0.07 n.s.)." }
     ];
 
     const DUMBBELL_DATA = [
-      { id: "s_m2d", label: "Sanos · Mario 2D", cohorte: "Sanos", pre: 47.4, post: 52.5, delta: 5.1, tipo: "Mejora", img: "assets/img/mario_2d.jpg", fallback: "assets/img/mario_2d.jpg" },
-      { id: "s_m3d", label: "Sanos · Mario 3D", cohorte: "Sanos", pre: 50.8, post: 51.9, delta: 1.1, tipo: "Mejora", img: "assets/img/mario_3d.jpg", fallback: "assets/img/mario_3d.jpg" },
-      { id: "s_kdl", label: "Sanos · Kindle", cohorte: "Sanos", pre: 49.8, post: 48.8, delta: -1.0, tipo: "Control/Neutro", img: "https://unsplash.com/photos/PkyL3p9Kx8c/download?force=true&w=400", fallback: "assets/img/kindle.jpg" },
-      { id: "c_m3d", label: "Clínicos · Mario 3D", cohorte: "Clínicos", pre: 41.7, post: 44.0, delta: 2.3, tipo: "Mejora", img: "assets/img/mario_3d.jpg", fallback: "assets/img/mario_3d.jpg" },
-      { id: "c_m2d", label: "Clínicos · Mario 2D", cohorte: "Clínicos", pre: 44.1, post: 44.0, delta: -0.1, tipo: "Control/Neutro", img: "assets/img/mario_2d.jpg", fallback: "assets/img/mario_2d.jpg" },
-      { id: "c_kdl", label: "Clínicos · Kindle", cohorte: "Clínicos", pre: 38.7, post: 37.2, delta: -1.5, tipo: "Deterioro", img: "https://unsplash.com/photos/PkyL3p9Kx8c/download?force=true&w=400", fallback: "assets/img/kindle.jpg" }
+      { id: "s_m2d", label: "Sanos · Mario 2D", cohorte: "Sanos", pre: 47.4, post: 52.5, delta: 5.1, tipo: "Mejora", img: "assets/img/mario_2d.jpg" },
+      { id: "s_m3d", label: "Sanos · Mario 3D", cohorte: "Sanos", pre: 50.8, post: 51.9, delta: 1.1, tipo: "Mejora", img: "assets/img/mario_3d.jpg" },
+      { id: "s_kdl", label: "Sanos · Kindle", cohorte: "Sanos", pre: 49.8, post: 48.8, delta: -1.0, tipo: "Control/Neutro", img: "assets/img/kindle.jpg" },
+      { id: "c_m3d", label: "Clínicos · Mario 3D", cohorte: "Clínicos", pre: 41.7, post: 44.0, delta: 2.3, tipo: "Mejora", img: "assets/img/mario_3d.jpg" },
+      { id: "c_m2d", label: "Clínicos · Mario 2D", cohorte: "Clínicos", pre: 44.1, post: 44.0, delta: -0.1, tipo: "Control/Neutro", img: "assets/img/mario_2d.jpg" },
+      { id: "c_kdl", label: "Clínicos · Kindle", cohorte: "Clínicos", pre: 38.7, post: 37.2, delta: -1.5, tipo: "Deterioro", img: "assets/img/kindle.jpg" }
     ];
 
-    const ALL_STIMULI = [
-      ...FOREST_DATA.map(r => ({ ...r, metricText: `Efecto: ${r.d >= 0 ? '+' : ''}${r.d.toFixed(2)}`, fullStat: `Efecto: d = ${r.d >= 0 ? '+' : ''}${r.d.toFixed(2)} [${r.low.toFixed(2)}, ${r.high.toFixed(2)}] · ${r.n} personas · ${r.dominio}` })),
-      ...ABCD_DATA.map(r => ({ ...r, metricText: `A 2 años: ${r.beta >= 0 ? '+' : ''}${r.beta.toFixed(2)}`, fullStat: `A 2 años: β = ${r.beta >= 0 ? '+' : ''}${r.beta.toFixed(2)} (${r.sig}) · 9,855 niños` }))
+    // Curated narrative sequence for the 9-item Mosaic (Row 1 contrasts Mario 2D, TikTok, and Mobile Block)
+    const GALLERY_ORDER = [
+      "mario2d", "tiktok", "movil",
+      "mario3d", "videojuegos", "youtube",
+      "kindle", "videos_tv", "redes"
     ];
+
+    const STIMULI_BY_ID = {};
+    FOREST_DATA.forEach(r => {
+      const sign = r.d > 0 ? "+" : r.d < 0 ? "−" : "";
+      const absVal = Math.abs(r.d).toFixed(2);
+      STIMULI_BY_ID[r.id] = {
+        ...r,
+        shortMetric: `${sign}${absVal}`,
+        metricText: `Efecto: ${sign}${absVal}`,
+        isForest: true
+      };
+    });
+    ABCD_DATA.forEach(r => {
+      const sign = r.beta > 0 ? "+" : r.beta < 0 ? "−" : "";
+      const absVal = Math.abs(r.beta).toFixed(2);
+      STIMULI_BY_ID[r.id] = {
+        ...r,
+        shortMetric: `β ${sign}${absVal}`,
+        metricText: `A 2 años: β = ${sign}${absVal}`,
+        isForest: false
+      };
+    });
+
+    const ALL_STIMULI = GALLERY_ORDER.map(id => STIMULI_BY_ID[id]);
 
     const COLOR_MAP = { "Mejora": "#2DD4BF", "Control/Neutro": "#C084FC", "Deterioro": "#FB923C" };
-    const TAG_MAP = { "Mejora": "AYUDÓ", "Control/Neutro": "SIN CAMBIO CLARO", "Deterioro": "PERJUDICÓ" };
 
     let activeFilter = "all";
+    let activeView = "mosaic";
     let forestSort = "d_desc";
     let tableSort = { key: "d", asc: false };
     let waffleFilter = "all";
@@ -773,9 +1417,8 @@
     const ttBig = document.getElementById("tt-big");
     const ttBody = document.getElementById("tt-body");
 
-    function showTooltip(e, { img, fallback, kicker, big, body, color }) {
+    function showTooltip(e, { img, kicker, big, body, color }) {
       if (img) {
-        ttImg.onerror = () => { if (fallback && ttImg.src !== fallback) ttImg.src = fallback; };
         ttImg.src = img;
         ttImg.style.display = "block";
         ttImg.style.borderColor = color || "#FAF5FF";
@@ -806,35 +1449,96 @@
       tooltip.setAttribute("aria-hidden", "true");
     }
 
-    function updateSpotlight() {}
+    function jumpToSection(selector, highlightId) {
+      const el = document.querySelector(selector);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (highlightId) {
+          setTimeout(() => {
+            highlightStudy(highlightId);
+            setTimeout(clearHighlight, 2200);
+          }, 480);
+        }
+      }
+    }
 
-    // === GALLERY (SECTION 05) ===
+    // === GALLERY (MOSAIC / GRID / STRIP) ===
+    function setFilter(nextFilter) {
+      activeFilter = nextFilter;
+      document.querySelectorAll("#index-matrix .idx-cell").forEach(btn => {
+        const isActive = btn.dataset.filter === activeFilter;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+      document.querySelectorAll("#toolbar-filters .filter-link").forEach(btn => {
+        const isActive = btn.dataset.filter === activeFilter;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+      renderGallery();
+    }
+
+    function setView(nextView) {
+      activeView = nextView;
+      document.querySelectorAll("#toolbar-views .view-link").forEach(btn => {
+        const isActive = btn.dataset.view === activeView;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+      renderGallery();
+    }
+
     function renderGallery() {
-      const grid = document.getElementById("stimulus-grid");
-      grid.innerHTML = "";
-      ALL_STIMULI.forEach(item => {
+      const canvas = document.getElementById("gallery-canvas");
+      const items = activeFilter === "all"
+        ? ALL_STIMULI
+        : ALL_STIMULI.filter(item => item.tipo === activeFilter);
+
+      canvas.className = `gallery-canvas view-${activeView} count-${items.length}`;
+      canvas.innerHTML = "";
+
+      items.forEach((item, idx) => {
         const col = COLOR_MAP[item.tipo];
-        const muted = activeFilter !== "all" && item.tipo !== activeFilter;
-        const card = document.createElement("div");
-        card.className = `stim-card ${muted ? "muted" : ""}`;
-        card.innerHTML = `
-          <div class="photo-frame" style="width:68px;height:68px;border-color:${col}">
-            <img src="${item.img}" onerror="this.src='${item.fallback}'" alt="${item.label}" />
+        const article = document.createElement("article");
+        article.className = `work-item m-slot-${idx}`;
+        article.setAttribute("tabindex", "0");
+        article.setAttribute("aria-label", `${item.shortTitle} — ${item.metricText}`);
+        article.innerHTML = `
+          <div class="work-media">
+            <img src="${item.img}" alt="${item.label}" loading="${idx < 3 ? 'eager' : 'lazy'}" />
           </div>
-          <div>
-            <div class="stim-title">${item.label}</div>
-            <div class="stim-plain">${item.plain}</div>
-            <div class="stim-metric" style="color:${col}">${item.metricText}</div>
+          <div class="work-caption">
+            <div class="work-head">
+              <div class="work-title">${item.shortTitle}</div>
+              <div class="work-meta">
+                ${item.year} · ${item.tag}<span class="metric-pill" style="color:${col}">${item.shortMetric}</span>
+              </div>
+            </div>
+            <p class="work-desc">${item.plain}</p>
           </div>
         `;
-        card.addEventListener("mouseenter", e => {
-          updateSpotlight(item);
-          showTooltip(e, { img: item.img, fallback: item.fallback, kicker: `${item.estudio} · ${item.dominio}`, big: item.metricText, body: item.note, color: col });
+        article.addEventListener("mouseenter", e => {
+          showTooltip(e, {
+            img: item.img,
+            kicker: `${item.estudio} · ${item.dominio}`,
+            big: item.metricText,
+            body: item.note,
+            color: col
+          });
         });
-        card.addEventListener("mousemove", moveTooltip);
-        card.addEventListener("mouseleave", hideTooltip);
-        card.addEventListener("click", () => updateSpotlight(item));
-        grid.appendChild(card);
+        article.addEventListener("mousemove", moveTooltip);
+        article.addEventListener("mouseleave", hideTooltip);
+        article.addEventListener("click", () => {
+          hideTooltip();
+          jumpToSection(item.targetSec, item.isForest ? item.id : null);
+        });
+        article.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            jumpToSection(item.targetSec, item.isForest ? item.id : null);
+          }
+        });
+        canvas.appendChild(article);
       });
     }
 
@@ -871,11 +1575,11 @@
         html += `
           <g class="forest-row" data-id="${r.id}">
             <rect class="forest-bg" x="0" y="${y - 18}" width="740" height="36" fill="transparent" />
-            <text x="${leftM - 10}" y="${y - 2}" text-anchor="end" fill="#FAF5FF" font-size="12" font-weight="600">${r.label}</text>
+            <text x="${leftM - 10}" y="${y - 2}" text-anchor="end" fill="#FAF5FF" font-size="12" font-weight="500">${r.label}</text>
             <text x="${leftM - 10}" y="${y + 12}" text-anchor="end" fill="#DFCFF0" font-size="10">${r.estudio} · ${r.dominio}</text>
             <line x1="${xLow}" y1="${y}" x2="${xHigh}" y2="${y}" stroke="${col}" stroke-width="3" stroke-linecap="round" />
             <circle class="forest-dot" cx="${xD}" cy="${y}" r="6" fill="${col}" stroke="#3B1E4F" stroke-width="2" />
-            <text x="${740 - rightM + 10}" y="${y + 4}" fill="${col}" font-size="11.5" font-weight="700" font-family="JetBrains Mono">${r.d >= 0 ? '+' : ''}${r.d.toFixed(2)} (n=${r.n})</text>
+            <text x="${740 - rightM + 10}" y="${y + 4}" fill="${col}" font-size="11.5" font-weight="600" font-family="JetBrains Mono">${r.d >= 0 ? '+' : ''}${r.d.toFixed(2)} (n=${r.n})</text>
           </g>
         `;
       });
@@ -885,9 +1589,8 @@
         const item = FOREST_DATA.find(d => d.id === el.dataset.id);
         const col = COLOR_MAP[item.tipo];
         el.addEventListener("mouseenter", e => {
-          updateSpotlight({ ...item, fullStat: `Efecto: d = ${item.d >= 0 ? '+' : ''}${item.d.toFixed(2)} [${item.low.toFixed(2)}, ${item.high.toFixed(2)}] · ${item.n} personas` });
           highlightStudy(item.id);
-          showTooltip(e, { img: item.img, fallback: item.fallback, kicker: `${item.estudio} · ${item.dominio}`, big: `Efecto: ${item.d >= 0 ? '+' : ''}${item.d.toFixed(2)}`, body: item.note, color: col });
+          showTooltip(e, { img: item.img, kicker: `${item.estudio} · ${item.dominio}`, big: `Efecto: ${item.d >= 0 ? '+' : ''}${item.d.toFixed(2)}`, body: item.note, color: col });
         });
         el.addEventListener("mousemove", moveTooltip);
         el.addEventListener("mouseleave", () => { clearHighlight(); hideTooltip(); });
@@ -913,8 +1616,8 @@
           <tbody>
             ${rows.map(r => `
               <tr data-id="${r.id}">
-                <td><strong>${r.label}</strong><br><span style="font-size:0.74rem; color:var(--ink-muted)">${r.plain}</span></td>
-                <td style="font-family:var(--font-mono); font-weight:700; color:${COLOR_MAP[r.tipo]}">${r.d >= 0 ? '+' : ''}${r.d.toFixed(2)}</td>
+                <td><strong>${r.label}</strong><br><span style="font-size:0.75rem; color:var(--ink-muted)">${r.plain}</span></td>
+                <td style="font-family:var(--font-mono); font-weight:600; color:${COLOR_MAP[r.tipo]}">${r.d >= 0 ? '+' : ''}${r.d.toFixed(2)}</td>
                 <td style="font-family:var(--font-mono)">${r.n}</td>
               </tr>
             `).join("")}
@@ -931,21 +1634,27 @@
       });
       container.querySelectorAll("tbody tr").forEach(tr => {
         const item = FOREST_DATA.find(d => d.id === tr.dataset.id);
-        tr.addEventListener("mouseenter", () => {
-          updateSpotlight({ ...item, fullStat: `Efecto: d = ${item.d >= 0 ? '+' : ''}${item.d.toFixed(2)} [${item.low.toFixed(2)}, ${item.high.toFixed(2)}] · ${item.n} personas` });
-          highlightStudy(item.id);
-        });
+        tr.addEventListener("mouseenter", () => highlightStudy(item.id));
         tr.addEventListener("mouseleave", clearHighlight);
       });
     }
 
     function highlightStudy(id) {
-      document.querySelectorAll(".forest-row").forEach(r => r.classList.toggle("muted", r.dataset.id !== id));
-      document.querySelectorAll("#sortable-summary-container tbody tr").forEach(tr => tr.classList.toggle("highlighted", tr.dataset.id === id));
+      document.querySelectorAll(".forest-row").forEach(r => {
+        r.classList.toggle("muted", r.dataset.id !== id);
+        r.classList.toggle("flash", r.dataset.id === id);
+      });
+      document.querySelectorAll("#sortable-summary-container tbody tr").forEach(tr => {
+        tr.classList.toggle("highlighted", tr.dataset.id === id);
+      });
     }
     function clearHighlight() {
-      document.querySelectorAll(".forest-row").forEach(r => r.classList.remove("muted"));
-      document.querySelectorAll("#sortable-summary-container tbody tr").forEach(tr => tr.classList.remove("highlighted"));
+      document.querySelectorAll(".forest-row").forEach(r => {
+        r.classList.remove("muted", "flash");
+      });
+      document.querySelectorAll("#sortable-summary-container tbody tr").forEach(tr => {
+        tr.classList.remove("highlighted");
+      });
     }
 
     // === WAFFLE 10x10 ===
@@ -965,7 +1674,7 @@
         cell.className = `waffle-cell ${cat} ${waffleFilter !== "all" && waffleFilter !== cat ? "dim" : ""}`;
         cell.addEventListener("mouseenter", e => {
           const info = WAFFLE_INFO[cat];
-          showTooltip(e, { img: "assets/img/movil_bloqueo.jpg", fallback: "assets/img/movil_bloqueo.jpg", kicker: "Reto sin internet móvil", big: info.kpi, body: info.desc.replace(/<[^>]+>/g, ""), color: info.color });
+          showTooltip(e, { img: "assets/img/movil_bloqueo.jpg", kicker: "Reto sin internet móvil", big: info.kpi, body: info.desc.replace(/<[^>]+>/g, ""), color: info.color });
         });
         cell.addEventListener("mousemove", moveTooltip);
         cell.addEventListener("mouseleave", hideTooltip);
@@ -1006,11 +1715,11 @@
         html += `
           <g class="dumbbell-row" data-id="${r.id}">
             <rect class="db-bg" x="0" y="${y - 16}" width="700" height="32" fill="transparent" />
-            <text x="${leftM - 10}" y="${y + 4}" text-anchor="end" fill="#FAF5FF" font-size="12" font-weight="600">${r.label}</text>
+            <text x="${leftM - 10}" y="${y + 4}" text-anchor="end" fill="#FAF5FF" font-size="12" font-weight="500">${r.label}</text>
             <line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="3" />
             <circle cx="${x1}" cy="${y}" r="5.5" fill="#4B2862" stroke="${col}" stroke-width="2.4" />
             <circle cx="${x2}" cy="${y}" r="6.5" fill="${col}" stroke="#3B1E4F" stroke-width="1.5" />
-            <text x="${700 - rightM + 10}" y="${y + 4}" fill="${col}" font-size="12" font-weight="700" font-family="JetBrains Mono">${r.delta >= 0 ? '+' : ''}${r.delta.toFixed(1)}</text>
+            <text x="${700 - rightM + 10}" y="${y + 4}" fill="${col}" font-size="12" font-weight="600" font-family="JetBrains Mono">${r.delta >= 0 ? '+' : ''}${r.delta.toFixed(1)}</text>
           </g>
         `;
       });
@@ -1021,7 +1730,7 @@
         const item = DUMBBELL_DATA.find(d => d.id === el.dataset.id);
         const col = COLOR_MAP[item.tipo];
         el.addEventListener("mouseenter", e => {
-          showTooltip(e, { img: item.img, fallback: item.fallback, kicker: `8 semanas · ${item.cohorte}`, big: `${item.pre.toFixed(1)} → ${item.post.toFixed(1)}`, body: `Cambio en puntaje de atención: ${item.delta >= 0 ? '+' : ''}${item.delta.toFixed(1)} puntos.`, color: col });
+          showTooltip(e, { img: item.img, kicker: `8 semanas · ${item.cohorte}`, big: `${item.pre.toFixed(1)} → ${item.post.toFixed(1)}`, body: `Cambio en puntaje de atención: ${item.delta >= 0 ? '+' : ''}${item.delta.toFixed(1)} puntos.`, color: col });
         });
         el.addEventListener("mousemove", moveTooltip);
         el.addEventListener("mouseleave", hideTooltip);
@@ -1054,9 +1763,9 @@
         const labelX = r.beta >= 0 ? barX + barW + 8 : barX - 8, anchor = r.beta >= 0 ? "start" : "end";
         html += `
           <g class="abcd-row" data-id="${r.id}" style="cursor:pointer;">
-            <text x="${leftM - 12}" y="${y + 4}" text-anchor="end" fill="#FAF5FF" font-size="12.5" font-weight="600">${r.label}</text>
+            <text x="${leftM - 12}" y="${y + 4}" text-anchor="end" fill="#FAF5FF" font-size="12.5" font-weight="500">${r.label}</text>
             <rect class="anim-bar" x="${barX}" y="${y - 13}" width="${barW}" height="26" fill="${fill}" stroke="${stroke}" stroke-width="1.2" />
-            <text x="${labelX}" y="${y + 4}" text-anchor="${anchor}" fill="${stroke}" font-size="12" font-weight="700" font-family="JetBrains Mono">β = ${r.beta >= 0 ? '+' : ''}${r.beta.toFixed(2)}</text>
+            <text x="${labelX}" y="${y + 4}" text-anchor="${anchor}" fill="${stroke}" font-size="12" font-weight="600" font-family="JetBrains Mono">β = ${r.beta >= 0 ? '+' : ''}${r.beta.toFixed(2)}</text>
           </g>
         `;
       });
@@ -1066,8 +1775,7 @@
         const item = ABCD_DATA.find(d => d.id === el.dataset.id);
         const col = COLOR_MAP[item.tipo];
         el.addEventListener("mouseenter", e => {
-          updateSpotlight({ ...item, fullStat: `A 2 años: β = ${item.beta >= 0 ? '+' : ''}${item.beta.toFixed(2)} (${item.sig}) · 9,855 niños` });
-          showTooltip(e, { img: item.img, fallback: item.fallback, kicker: `Seguimiento a 2 años · ${item.sig}`, big: `β = ${item.beta >= 0 ? '+' : ''}${item.beta.toFixed(2)}`, body: item.note, color: col });
+          showTooltip(e, { img: item.img, kicker: `Seguimiento a 2 años · ${item.sig}`, big: `β = ${item.beta >= 0 ? '+' : ''}${item.beta.toFixed(2)}`, body: item.note, color: col });
         });
         el.addEventListener("mousemove", moveTooltip);
         el.addEventListener("mouseleave", hideTooltip);
@@ -1084,14 +1792,22 @@
     }
 
     // === CONTROLS ===
-    document.querySelectorAll("#filter-type-bar .seg-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#filter-type-bar .seg-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeFilter = btn.dataset.filter;
-        renderGallery();
+    document.querySelectorAll("#index-matrix .idx-cell, #toolbar-filters .filter-link").forEach(btn => {
+      btn.addEventListener("click", () => setFilter(btn.dataset.filter));
+    });
+    document.querySelectorAll("#toolbar-views .view-link").forEach(btn => {
+      btn.addEventListener("click", () => setView(btn.dataset.view));
+    });
+    document.querySelectorAll(".cap-row.clickable").forEach(row => {
+      row.addEventListener("click", () => jumpToSection(row.dataset.jump));
+      row.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          jumpToSection(row.dataset.jump);
+        }
       });
     });
+
     document.querySelectorAll("#forest-sort-bar .seg-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#forest-sort-bar .seg-btn").forEach(b => b.classList.remove("active"));
