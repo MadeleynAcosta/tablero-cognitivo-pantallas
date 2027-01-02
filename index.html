@@ -915,23 +915,35 @@
 <body>
 
   <header class="topbar">
-    <a href="#top" class="topbar-brand">
-      folio <span>Pantallas y Mente</span>
-    </a>
-    <nav class="topbar-nav" aria-label="Navegación principal">
-      <a href="#sec-graficos">Gráficos</a>
-      <a href="#sec-galeria">Actividades</a>
-      <a href="#sec-conclusiones">Conclusiones</a>
-      <a href="#sec-estudios">Estudios</a>
-      <span class="topbar-meta">4 ESTUDIOS · 9 ACTIVIDADES</span>
-    </nav>
+    <div class="topbar-brand">
+      folio <span>Pantallas y Mente · Historia Visual</span>
+    </div>
+    <div class="topbar-meta">
+      4 ESTUDIOS CIENTÍFICOS · 9 ACTIVIDADES REALES
+    </div>
   </header>
 
   <main class="container" id="top">
 
-    <!-- 4 Hallazgos ejecutivos en lenguaje cotidiano -->
-    <section aria-label="Indicadores principales" style="margin-top: 32px;">
-      <div class="kpi-strip">
+    <!-- 01 — HISTORIA PRINCIPAL (LINEAL Y CLARA) -->
+    <section class="spread" id="sec-01">
+      <div class="hero-linear">
+        <div class="sec-kicker">01 — El punto clave</div>
+        <h1 class="hero-title" style="font-size: clamp(2.2rem, 4.2vw, 3.4rem); font-weight: 800; line-height: 1.07; letter-spacing: -0.03em; margin-bottom: 18px;">¿De verdad todas las pantallas hacen mal a la mente?</h1>
+        <div class="hairline"></div>
+        <p class="lead">
+          Solemos escuchar que «pasar mucho tiempo frente a una pantalla» daña la concentración.
+          Pero al revisar cuatro estudios científicos recientes, el resultado es mucho más claro:
+          <strong>no importa solo cuánto tiempo miras una pantalla, sino qué haces en ella.</strong>
+        </p>
+        <p class="lead" style="margin-top:12px;">
+          Un videojuego que te obliga a pensar y resolver retos no afecta al cerebro igual que
+          deslizar videos cortos sin parar durante 10 minutos.
+        </p>
+      </div>
+
+      <!-- 4 Hallazgos en lenguaje cotidiano -->
+      <div class="kpi-strip" style="margin-top: 38px; margin-bottom: 0;">
         <div class="kpi-cell">
           <div class="kpi-num" style="color: var(--teal);">+0.36</div>
           <div class="kpi-lbl"><strong>Lo que más ayudó:</strong> jugar Super Mario 2D durante 8 semanas mejoró la atención.</div>
@@ -952,13 +964,13 @@
     </section>
 
     <!-- ================================================================
-         01 — QUÉ AYUDA Y QUÉ DISTRAE (FOREST PLOT + TABLA)
+         02 — QUÉ AYUDA Y QUÉ DISTRAE (FOREST PLOT + TABLA)
          ================================================================ -->
     <div id="sec-graficos">
       <section class="spread" id="sec-forest">
         <div class="hero-linear" style="margin-bottom: 28px;">
-          <div class="sec-kicker">01 — ¿Qué ayuda y qué distrae?</div>
-          <h1 class="sec-title">No es la pantalla: es si te mantiene activo o en piloto automático.</h1>
+          <div class="sec-kicker">02 — ¿Qué ayuda y qué distrae?</div>
+          <h2 class="sec-title">No es la pantalla: es si te mantiene activo o en piloto automático.</h2>
           <div class="hairline"></div>
           <p class="lead">
             Cuando una actividad exige atención activa —como avanzar niveles en <strong>Super Mario</strong>— o cuando
@@ -1013,7 +1025,7 @@
       <section class="spread" id="sec-waffle">
         <div class="spread-grid">
           <div>
-            <div class="sec-kicker">02 — El reto de desconectarse</div>
+            <div class="sec-kicker">03 — El reto de desconectarse</div>
             <h2 class="sec-title">Apagar el internet del celular ayuda, pero a 3 de cada 4 les cuesta lograrlo.</h2>
             <div class="hairline"></div>
             <p class="lead">
@@ -1106,7 +1118,7 @@
           </div>
 
           <div>
-            <div class="sec-kicker">03 — Videojuegos frente a lectura</div>
+            <div class="sec-kicker">04 — Videojuegos frente a lectura</div>
             <h2 class="sec-title">Jugar Super Mario entrenó mejor la atención que leer en un Kindle.</h2>
             <div class="hairline"></div>
             <p class="lead">
@@ -1119,12 +1131,12 @@
       </section>
 
       <!-- ================================================================
-           04 — LA MIRADA A LARGO PLAZO (ABCD)
+           05 — LA MIRADA A LARGO PLAZO (ABCD)
            ================================================================ -->
       <section class="spread" id="sec-abcd">
         <div class="spread-grid">
           <div>
-            <div class="sec-kicker">04 — ¿Y qué pasa después de 2 años?</div>
+            <div class="sec-kicker">05 — ¿Y qué pasa después de 2 años?</div>
             <h2 class="sec-title">A largo plazo, solo los videojuegos mostraron una mejora real.</h2>
             <div class="hairline"></div>
             <p class="lead">
@@ -1157,109 +1169,21 @@
     </div>
 
     <!-- ================================================================
-         ACTIVIDADES EVALUADAS (GALERÍA MOSAICO 8-BIT)
+         06 — ACTIVIDADES EVALUADAS (TODAS DEL MISMO TAMAÑO, 8-BIT)
          ================================================================ -->
-    <section class="gallery-section" id="sec-galeria" aria-label="Galería de las 9 actividades reales evaluadas" style="padding-top: 40px;">
-      <div class="gallery-toolbar" style="margin-top: 0;">
+    <section class="gallery-section" id="sec-galeria" aria-label="Galería de las 9 actividades reales evaluadas" style="padding-top: 48px; padding-bottom: 36px;">
+      <div class="gallery-toolbar" style="margin-top: 0; grid-template-columns: auto 1fr;">
         <div class="toolbar-label">Actividades evaluadas<sup>9</sup></div>
 
-        <div class="toolbar-filters" id="toolbar-filters" role="group" aria-label="Filtrar por efecto cognitivo">
+        <div class="toolbar-filters" id="toolbar-filters" role="group" aria-label="Filtrar por efecto cognitivo" style="justify-content: flex-end;">
           <button class="filter-link active" data-filter="all" aria-pressed="true">Todas<sup>9</sup></button>
           <button class="filter-link" data-filter="Mejora" aria-pressed="false">Ayudaron<sup>4</sup></button>
           <button class="filter-link" data-filter="Control/Neutro" aria-pressed="false">Sin cambio<sup>4</sup></button>
           <button class="filter-link" data-filter="Deterioro" aria-pressed="false">Perjudicaron<sup>1</sup></button>
         </div>
-
-        <div class="toolbar-views" id="toolbar-views">
-          <span class="view-link active" aria-current="true">Mosaico</span>
-        </div>
       </div>
 
-      <div class="gallery-canvas view-mosaic count-9" id="gallery-canvas" style="margin-top: 28px;"></div>
-    </section>
-
-    <!-- ================================================================
-         BLOQUE EDITORIAL A — CONCLUSIONES CLAVE (01–03)
-         ================================================================ -->
-    <section class="editorial-index" id="sec-conclusiones" aria-labelledby="heading-conclusiones">
-      <h2 class="editorial-index-heading" id="heading-conclusiones">Conclusiones clave</h2>
-      <div class="cap-list">
-        <div class="cap-row clickable" data-jump="#sec-dumbbell" tabindex="0" role="link">
-          <div class="cap-spacer">Ver gráfico →</div>
-          <div class="cap-title">Atención activa</div>
-          <div class="cap-desc">
-            Jugar <strong>Super Mario 2D (+0.36)</strong> y <strong>3D (+0.25)</strong> durante 8 semanas entrenó la atención sostenida mejor que leer en un Kindle, y los videojuegos fueron la única pantalla asociada a un aumento real en inteligencia a 2 años (<strong>β = +0.17</strong>).
-          </div>
-          <div class="cap-num">01</div>
-        </div>
-
-        <div class="cap-row clickable" data-jump="#sec-waffle" tabindex="0" role="link">
-          <div class="cap-spacer">Ver gráfico →</div>
-          <div class="cap-title">Desconexión móvil</div>
-          <div class="cap-desc">
-            Bloquear el internet del celular durante 2 semanas mejoró la atención sostenida (<strong>+0.23</strong>, equivalente a revertir ~10 años de declive por edad), aunque casi la mitad no instaló el bloqueo y solo <strong>1 de cada 4</strong> cumplió al menos 10 días.
-          </div>
-          <div class="cap-num">02</div>
-        </div>
-
-        <div class="cap-row clickable" data-jump="#sec-forest" tabindex="0" role="link">
-          <div class="cap-spacer">Ver gráfico →</div>
-          <div class="cap-title">Scroll corto</div>
-          <div class="cap-desc">
-            Solo <strong>10 minutos en TikTok</strong> afectaron fuertemente la memoria para recordar tareas pendientes justo después (<strong>d = −1.62</strong>, n = 15), mientras que ver un video continuo en <strong>YouTube (0.00)</strong> no provocó ese deterioro.
-          </div>
-          <div class="cap-num">03</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-         BLOQUE EDITORIAL B — LOS 4 ESTUDIOS CIENTÍFICOS (01–04)
-         ================================================================ -->
-    <section class="editorial-index closing" id="sec-estudios" aria-labelledby="heading-estudios">
-      <h2 class="editorial-index-heading" id="heading-estudios">Estudios analizados</h2>
-      <div class="cap-list">
-        <div class="cap-row clickable" data-jump="#sec-waffle" tabindex="0" role="link">
-          <div class="cap-spacer">EE. UU. / Canadá</div>
-          <div class="cap-title">Castelo et al. (2025)</div>
-          <div class="cap-desc">
-            PNAS Nexus · Bloqueo de internet móvil durante 14 días en adultos sanos (467 inscritos, 313 analíticos) · Atención sostenida (gradCPT, d = +0.23) y bienestar mental.
-          </div>
-          <div class="cap-num">01</div>
-        </div>
-
-        <div class="cap-row clickable" data-jump="#sec-dumbbell" tabindex="0" role="link">
-          <div class="cap-spacer">Alemania</div>
-          <div class="cap-title">Becker et al. (2024)</div>
-          <div class="cap-desc">
-            Ensayo controlado de 8 semanas comparando New Super Mario Bros 2D (n = 40), Super Mario 64 3D (n = 43) y lectura en Kindle (n = 44) · Atención sostenida MCCB CPT en cohortes sana y clínica.
-          </div>
-          <div class="cap-num">02</div>
-        </div>
-
-        <div class="cap-row clickable" data-jump="#sec-forest" tabindex="0" role="link">
-          <div class="cap-spacer">Alemania</div>
-          <div class="cap-title">Chiossi et al. (2023)</div>
-          <div class="cap-desc">
-            Experimento controlado de pausas de 10 minutos con TikTok (d = −1.62), YouTube continuo (0.00) o descanso sin pantalla · Memoria prospectiva (n = 15 por rama; requiere cautela por tamaño muestral).
-          </div>
-          <div class="cap-num">03</div>
-        </div>
-
-        <div class="cap-row clickable" data-jump="#sec-abcd" tabindex="0" role="link">
-          <div class="cap-spacer">EE. UU. / Suecia</div>
-          <div class="cap-title">Sauce et al. (2022)</div>
-          <div class="cap-desc">
-            Cohorte longitudinal ABCD (N = 9,855 niños de 9–10 años seguidos 2 años) · Impacto de videojuegos (β = +0.17), videos/TV y redes sociales en inteligencia ajustado por genética y educación parental.
-          </div>
-          <div class="cap-num">04</div>
-        </div>
-      </div>
-
-      <footer class="site-footer">
-        <span>FOLIO · TABLERO COGNITIVO PANTALLAS</span>
-        <span>DATOS VERIFICADOS CONTRA 4 ESTUDIOS INDEPENDIENTES</span>
-      </footer>
+      <div class="gallery-canvas view-grid count-9" id="gallery-canvas" style="margin-top: 28px;"></div>
     </section>
 
   </main>
@@ -1362,7 +1286,7 @@
     const COLOR_MAP = { "Mejora": "#2DD4BF", "Control/Neutro": "#C084FC", "Deterioro": "#FB923C" };
 
     let activeFilter = "all";
-    let activeView = "mosaic";
+    let activeView = "grid";
     let forestSort = "d_desc";
     let tableSort = { key: "d", asc: false };
     let waffleFilter = "all";
